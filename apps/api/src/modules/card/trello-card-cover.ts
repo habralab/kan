@@ -9,14 +9,18 @@ import {
 
 import type { CardCoverPreviewStorage } from "./card-cover-preview.js";
 import {
+  acquireTrelloMediaSlot,
+  isValidTrelloMediaSize,
+  readTrelloImage,
+  stripTrelloMediaCredentials,
+} from "../import/trello-media.js";
+import {
   deleteCardCoverObjects,
   ensureCardCoverPreviews,
 } from "./card-cover-preview.js";
 
 const logger = createLogger("trello-card-cover");
 
-const maxSourceBytes = 50 * 1024 * 1024;
-const maxConcurrentImports = 2;
 const maxRedirects = 3;
 const trelloHosts = new Set(["api.trello.com", "trello.com"]);
 const trelloBackgroundHosts = new Set([
@@ -28,33 +32,7 @@ const trelloRedirectHosts = new Set([
   ...trelloBackgroundHosts,
   "trello-attachments.s3.amazonaws.com",
 ]);
-const allowedContentTypes = new Set([
-  "application/octet-stream",
-  "binary/octet-stream",
-  "image/avif",
-  "image/gif",
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-]);
 const redirectStatuses = new Set([301, 302, 303, 307, 308]);
-
-let activeImports = 0;
-const pendingImports: (() => void)[] = [];
-
-const acquireImportSlot = async () => {
-  if (activeImports === maxConcurrentImports) {
-    await new Promise<void>((resolve) => pendingImports.push(resolve));
-  } else {
-    activeImports += 1;
-  }
-
-  return () => {
-    const next = pendingImports.shift();
-    if (next) next();
-    else activeImports -= 1;
-  };
-};
 
 const createStorage = (): CardCoverPreviewStorage => ({
   headObject: getObjectMetadata,
@@ -62,12 +40,6 @@ const createStorage = (): CardCoverPreviewStorage => ({
   putObject,
   deleteObject,
 });
-
-const stripCredentials = (url: URL) => {
-  for (const key of ["key", "token"]) {
-    if (url.searchParams.has(key)) url.searchParams.delete(key);
-  }
-};
 
 const assertSourceUrl = (source: TrelloCardCoverSource) => {
   let url: URL;
@@ -82,7 +54,7 @@ const assertSourceUrl = (source: TrelloCardCoverSource) => {
   if (url.username || url.password)
     throw new Error("Trello card cover URL must not contain credentials");
 
-  stripCredentials(url);
+  stripTrelloMediaCredentials(url);
 
   if (source.kind === "uploaded-background") {
     if (!trelloBackgroundHosts.has(url.hostname))
@@ -166,38 +138,12 @@ const fetchSource = async (args: {
     )
       throw new Error("Trello card cover redirected to an untrusted host");
 
-    stripCredentials(nextUrl);
+    stripTrelloMediaCredentials(nextUrl);
     leftInitialOrigin ||= nextUrl.origin !== initialUrl.origin;
     currentUrl = nextUrl;
   }
 
   throw new Error("Trello card cover redirect failed");
-};
-
-const readBoundedBody = async (response: Response) => {
-  if (!response.body) throw new Error("Trello card cover response has no body");
-
-  const chunks: Uint8Array[] = [];
-  let totalBytes = 0;
-  const stream = response.body as unknown as AsyncIterable<Uint8Array>;
-
-  for await (const chunk of stream) {
-    totalBytes += chunk.byteLength;
-    if (totalBytes > maxSourceBytes)
-      throw new Error("Trello card cover exceeds the 50 MiB limit");
-    chunks.push(chunk);
-  }
-
-  if (totalBytes === 0) throw new Error("Trello card cover is empty");
-
-  const body = new Uint8Array(totalBytes);
-  let offset = 0;
-  for (const chunk of chunks) {
-    body.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-
-  return body;
 };
 
 export const importTrelloCardCover = async (args: {
@@ -210,15 +156,12 @@ export const importTrelloCardCover = async (args: {
   fetcher?: typeof fetch;
   storage?: CardCoverPreviewStorage;
 }) => {
-  if (
-    typeof args.source.bytes === "number" &&
-    (args.source.bytes <= 0 || args.source.bytes > maxSourceBytes)
-  )
+  if (!isValidTrelloMediaSize(args.source.bytes))
     throw new Error("Trello card cover size is invalid or exceeds 50 MiB");
 
   const fetcher = args.fetcher ?? fetch;
   const storage = args.storage ?? createStorage();
-  const releaseImportSlot = await acquireImportSlot();
+  const releaseImportSlot = await acquireTrelloMediaSlot();
 
   try {
     const response = await fetchSource({
@@ -227,27 +170,10 @@ export const importTrelloCardCover = async (args: {
       token: args.token,
       fetcher,
     });
-    const responseContentType = response.headers
-      .get("content-type")
-      ?.split(";", 1)[0]
-      ?.trim()
-      .toLowerCase();
-    try {
-      if (!response.ok)
-        throw new Error(`Trello card cover returned HTTP ${response.status}`);
-
-      const declaredLength = Number(response.headers.get("content-length"));
-      if (declaredLength > maxSourceBytes)
-        throw new Error("Trello card cover exceeds the 50 MiB limit");
-
-      if (responseContentType && !allowedContentTypes.has(responseContentType))
-        throw new Error("Trello card cover is not a supported raster image");
-    } catch (error) {
-      await response.body?.cancel();
-      throw error;
-    }
-
-    const body = await readBoundedBody(response);
+    const { body, contentType: responseContentType } = await readTrelloImage(
+      response,
+      "Trello card cover",
+    );
 
     try {
       await storage.putObject(

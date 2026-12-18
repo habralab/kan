@@ -11,6 +11,7 @@ import {
   customFieldFilterTokensSchema,
   customFieldValueSchema,
 } from "../../custom-field/dto/custom-field.dto.js";
+import { boardBackgroundSchema } from "./board-background.dto.js";
 
 const slugSchema = z
   .string()
@@ -105,6 +106,7 @@ export const BoardListQuerySchema = z.object({
 export class BoardListQueryDto extends createZodDto(BoardListQuerySchema) {}
 
 export const BoardListItemSchema = z.object({
+  background: boardBackgroundSchema,
   publicId: z.string(),
   name: z.string(),
   favorite: z.boolean(),
@@ -163,6 +165,7 @@ const boardDetailCardSchema = z.object({
 });
 
 export const BoardDetailSchema = z.object({
+  background: boardBackgroundSchema,
   publicId: z.string(),
   name: z.string(),
   slug: z.string(),
@@ -259,6 +262,7 @@ export const BoardBySlugQuerySchema = z.object(boardFilterQuery);
 export class BoardBySlugQueryDto extends createZodDto(BoardBySlugQuerySchema) {}
 
 export const BoardBySlugSchema = z.object({
+  background: boardBackgroundSchema,
   publicId: z.string(),
   name: z.string(),
   slug: z.string(),
@@ -327,6 +331,7 @@ export const CreateBoardSchema = z.object({
 export class CreateBoardDto extends createZodDto(CreateBoardSchema) {}
 
 export const BoardSummarySchema = z.object({
+  background: boardBackgroundSchema,
   publicId: z.string(),
   name: z.string(),
   slug: z.string(),

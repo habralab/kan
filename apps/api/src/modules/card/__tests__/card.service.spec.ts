@@ -481,7 +481,7 @@ describe("CardService.update", () => {
     vi.spyOn(listRepo, "getByPublicId").mockResolvedValue({
       ...list,
       workspaceId: 99,
-    } as never);
+    });
 
     await expect(
       service.update({
@@ -504,8 +504,8 @@ describe("CardService.update", () => {
       card_other12: { ...existing, id: 6 },
       card_elsewhr: { ...existing, id: 7, listId: 8 },
     };
-    vi.spyOn(cardRepo, "getByPublicId").mockImplementation(
-      (_db, publicId) => Promise.resolve(cardsByPublicId[publicId]) as never,
+    vi.spyOn(cardRepo, "getByPublicId").mockImplementation((_db, publicId) =>
+      Promise.resolve(cardsByPublicId[publicId]),
     );
     const update = vi.spyOn(cardRepo, "update");
     const reorder = vi.spyOn(cardRepo, "reorder");
@@ -612,7 +612,7 @@ describe("CardService.update", () => {
       id: 8,
       publicId: "list_other12",
       boardId: 3,
-    } as never);
+    });
     vi.spyOn(cardRepo, "reorder").mockResolvedValue(updated);
     vi.spyOn(cardRepo, "getAssignees").mockResolvedValue([
       { id: 11 },

@@ -21,6 +21,7 @@ import { decryptToken } from "@kan/server/utils/encryption";
 import { assertPermission } from "@kan/server/utils/permissions";
 import {
   formatTrelloCustomFields,
+  getTrelloBoardBackground,
   getTrelloCardCoverSource,
   getTrelloCoverColour,
   getTrelloLabelColour,
@@ -47,6 +48,10 @@ import type {
 } from "./import.types.js";
 import { assertFound } from "../../common/assert-found.util.js";
 import { db } from "../../common/session.util.js";
+import {
+  cleanupTrelloBoardBackground,
+  importTrelloBoardBackground,
+} from "../board/trello-board-background.js";
 import {
   cleanupTrelloCardCover,
   importTrelloCardCover,
@@ -325,19 +330,62 @@ const prepareTrelloBoardCovers = async (
   return covers;
 };
 
+type ImportedBoardBackground =
+  | { kind: "colour"; colourCode: string }
+  | { kind: "image"; imageKey: string }
+  | null;
+
+const prepareTrelloBoardBackground = async (
+  data: TrelloBoard,
+  ctx: {
+    bucket: string | undefined;
+    workspacePublicId: string;
+    boardPublicId: string;
+  },
+): Promise<ImportedBoardBackground> => {
+  const source = getTrelloBoardBackground(data.prefs);
+  if (!source || source.kind === "colour") return source;
+
+  const { bucket, workspacePublicId, boardPublicId } = ctx;
+  if (bucket) {
+    try {
+      const imageKey = await importTrelloBoardBackground({
+        bucket,
+        boardPublicId,
+        sourceUrl: source.url,
+        targetKey: `${workspacePublicId}/board-backgrounds/${boardPublicId}/${generateUID()}-trello-background`,
+      });
+      return { kind: "image", imageKey };
+    } catch {
+      log.warn(
+        { trelloBoardId: data.id },
+        "Failed to import a Trello board background image",
+      );
+    }
+  }
+
+  return source.fallbackColourCode
+    ? { kind: "colour", colourCode: source.fallbackColourCode }
+    : null;
+};
+
 // One transaction per board, so a failure leaves nothing half-imported.
 const importTrelloBoard = (
   data: TrelloBoard,
   comments: TrelloComment[],
-  ctx: { userId: string; workspaceId: number; importId: number | undefined },
+  ctx: {
+    userId: string;
+    workspaceId: number;
+    importId: number | undefined;
+    boardPublicId: string;
+    background: ImportedBoardBackground;
+  },
   cardPublicIds: Map<TrelloBoard["cards"][number], string>,
   covers: Awaited<ReturnType<typeof prepareTrelloBoardCovers>>,
 ) =>
   db.transaction(async (tx) => {
     const txDb = tx as unknown as typeof db;
-    const { userId, workspaceId, importId } = ctx;
-
-    const boardPublicId = generateUID();
+    const { userId, workspaceId, importId, boardPublicId, background } = ctx;
     const newBoard = await boardRepo.create(txDb, {
       publicId: boardPublicId,
       name: clip(data.name, NAME_MAX),
@@ -345,6 +393,7 @@ const importTrelloBoard = (
       createdBy: userId,
       importId,
       workspaceId,
+      background,
     });
     if (!newBoard?.id) throw new Error("Failed to create board");
     const boardId = newBoard.id;
@@ -587,7 +636,7 @@ export class ImportService {
           const boardUrl = `${trelloUrl()}/boards/${boardId}`;
           const auth = `key=${apiKey}&token=${token}`;
           const data = await fetchTrello<TrelloBoard>(
-            `${boardUrl}?${auth}&lists=open&cards=open&card_fields=${TRELLO_CARD_FIELDS}&card_attachments=cover&card_attachment_fields=name,url,bytes,isUpload&labels=all&labels_limit=1000&checklists=all&customFields=true&card_customFieldItems=true&actions=commentCard&actions_limit=${TRELLO_ACTION_LIMIT}`,
+            `${boardUrl}?${auth}&fields=name,prefs&lists=open&cards=open&card_fields=${TRELLO_CARD_FIELDS}&card_attachments=cover&card_attachment_fields=name,url,bytes,isUpload&labels=all&labels_limit=1000&checklists=all&customFields=true&card_customFieldItems=true&actions=commentCard&actions_limit=${TRELLO_ACTION_LIMIT}`,
           );
           boardName = shortName(data.name);
           const comments = await fetchTrelloComments(
@@ -600,6 +649,7 @@ export class ImportService {
               .filter((card) => listIds.has(card.idList))
               .map((card) => [card, generateUID()]),
           );
+          const boardPublicId = generateUID();
           const covers = bucket
             ? await prepareTrelloBoardCovers(data, cardPublicIds, {
                 bucket,
@@ -607,27 +657,48 @@ export class ImportService {
                 apiKey,
                 token,
               })
-            : new Map();
+            : new Map<string, never>();
+          let background: ImportedBoardBackground = null;
           try {
+            background = await prepareTrelloBoardBackground(data, {
+              bucket,
+              workspacePublicId: workspace.publicId,
+              boardPublicId,
+            });
             await importTrelloBoard(
               data,
               comments,
-              { userId, workspaceId: workspace.id, importId },
+              {
+                userId,
+                workspaceId: workspace.id,
+                importId,
+                boardPublicId,
+                background,
+              },
               cardPublicIds,
               covers,
             );
           } catch (error) {
-            if (bucket)
-              await mapWithConcurrency(
-                [...covers.values()],
-                TRELLO_COVER_CONCURRENCY,
-                ({ publicId, s3Key }) =>
-                  cleanupTrelloCardCover({
+            if (bucket) {
+              await Promise.all([
+                background?.kind === "image" &&
+                  cleanupTrelloBoardBackground({
                     bucket,
-                    attachmentPublicId: publicId,
-                    s3Key,
+                    boardPublicId,
+                    s3Key: background.imageKey,
                   }),
-              );
+                mapWithConcurrency(
+                  [...covers.values()],
+                  TRELLO_COVER_CONCURRENCY,
+                  ({ publicId, s3Key }) =>
+                    cleanupTrelloCardCover({
+                      bucket,
+                      attachmentPublicId: publicId,
+                      s3Key,
+                    }),
+                ),
+              ]);
+            }
             throw error;
           }
           return null;

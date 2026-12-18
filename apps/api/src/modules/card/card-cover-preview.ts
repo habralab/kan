@@ -215,9 +215,7 @@ export const ensureCardCoverPreviews = async (args: {
     const sourceContentType =
       metadata.format === "heif" && metadata.compression === "av1"
         ? "image/avif"
-        : metadata.format
-          ? supportedFormats.get(metadata.format)
-          : undefined;
+        : supportedFormats.get(metadata.format);
 
     if (!sourceContentType)
       throw new CardCoverPreviewError(

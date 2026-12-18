@@ -1,4 +1,5 @@
 import type {
+  TrelloBoardBackgroundPrefs,
   TrelloCardCoverData,
   TrelloCustomField,
   TrelloCustomFieldItem,
@@ -7,6 +8,7 @@ import type {
 export interface TrelloBoard {
   id: string;
   name: string;
+  prefs?: TrelloBoardBackgroundPrefs | null;
   labels: TrelloLabel[];
   lists: TrelloList[];
   cards: TrelloCard[];

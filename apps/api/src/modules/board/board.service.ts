@@ -51,6 +51,9 @@ import {
 } from "../card/card-cover-preview.js";
 import { formatCardCover } from "../card/card-cover.js";
 import { parseCustomFieldFilterTokens } from "../custom-field/dto/custom-field.dto.js";
+import { cloneBoardBackgroundObjects } from "./board-background-preview.js";
+import { withBoardBackground } from "./board-background.js";
+import { cleanBoardBackground } from "./board-background.service.js";
 
 const withCover = <T extends Parameters<typeof formatCardCover>[0]>(
   card: T,
@@ -93,13 +96,18 @@ export class BoardService {
 
     const isAdmin = await isWorkspaceAdmin(db, userId, workspace.id);
 
-    const result = boardRepo.getAllByWorkspaceId(db, workspace.id, userId, {
-      type: input.type,
-      archived: input.archived ?? false,
-      isWorkspaceAdmin: isAdmin,
-    });
+    const result = await boardRepo.getAllByWorkspaceId(
+      db,
+      workspace.id,
+      userId,
+      {
+        type: input.type,
+        archived: input.archived ?? false,
+        isWorkspaceAdmin: isAdmin,
+      },
+    );
 
-    return result;
+    return result.map(withBoardBackground);
   }
 
   async byId(input: {
@@ -205,7 +213,7 @@ export class BoardService {
 
     if (!(await canSeeMemberEmails(db, userId, board.workspaceId)))
       return toJson({
-        ...result,
+        ...withBoardBackground(result),
         lists,
         members: members.map(withoutEmails),
         workspace: {
@@ -215,7 +223,7 @@ export class BoardService {
       });
 
     return toJson({
-      ...result,
+      ...withBoardBackground(result),
       lists,
       members,
       workspace: workspaceWithAvatarUrls,
@@ -271,7 +279,7 @@ export class BoardService {
       );
 
     return toJson({
-      ...result,
+      ...withBoardBackground(result),
       lists: result.lists.map((list) => ({
         ...list,
         cards: list.cards.map(withCover),
@@ -295,9 +303,15 @@ export class BoardService {
 
     const attachmentPublicIds = [...new Set(input.attachmentPublicIds)];
     const widths = [...new Set(input.widths)];
+    interface Variant {
+      width: (typeof widths)[number];
+      url: string;
+    }
+    const urls = Object.fromEntries<Variant[]>(
+      attachmentPublicIds.map((id) => [id, []]),
+    );
     const bucket = process.env.NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME;
-    if (!bucket)
-      return Object.fromEntries(attachmentPublicIds.map((id) => [id, []]));
+    if (!bucket) return urls;
     const attachments =
       await cardAttachmentRepo.getSelectedCoverAttachmentsByBoardPublicId(db, {
         boardPublicId: input.boardPublicId,
@@ -305,32 +319,31 @@ export class BoardService {
       });
     const selected = new Set(attachments.map(({ publicId }) => publicId));
 
-    return Object.fromEntries(
-      await Promise.all(
-        attachmentPublicIds.map(async (id) => {
-          if (!selected.has(id)) return [id, []] as const;
-          const variants = await Promise.all(
-            widths.map(async (width) => {
-              const key = getCardCoverPreviewKey(id, width);
-              try {
-                const metadata = await inspectStoredObject(bucket, key);
-                if (
-                  metadata?.contentType !== "image/webp" ||
-                  !metadata.contentLength ||
-                  metadata.contentLength <= 0
-                )
-                  return null;
-                const url = await generateAttachmentUrl(key);
-                return url ? { width, url } : null;
-              } catch {
+    await Promise.all(
+      attachmentPublicIds.map(async (id) => {
+        if (!selected.has(id)) return;
+        const variants = await Promise.all(
+          widths.map(async (width) => {
+            const key = getCardCoverPreviewKey(id, width);
+            try {
+              const metadata = await inspectStoredObject(bucket, key);
+              if (
+                metadata?.contentType !== "image/webp" ||
+                !metadata.contentLength ||
+                metadata.contentLength <= 0
+              )
                 return null;
-              }
-            }),
-          );
-          return [id, variants.filter((variant) => variant !== null)] as const;
-        }),
-      ),
+              const url = await generateAttachmentUrl(key);
+              return url ? { width, url } : null;
+            } catch {
+              return null;
+            }
+          }),
+        );
+        urls[id] = variants.filter((variant) => variant !== null);
+      }),
     );
+    return urls;
   }
 
   async create(input: {
@@ -409,17 +422,46 @@ export class BoardService {
       if (!isSlugUnique || input.type === "template")
         slug = `${slug}-${generateUID()}`;
 
-      const result = await boardRepo.createFromSnapshot(db, {
-        source: sourceBoard,
-        workspaceId: workspace.id,
-        createdBy: userId,
-        slug,
-        name: input.name,
-        type: input.type ?? "regular",
-        sourceBoardId: sourceBoardInfo.id,
-      });
+      const publicId = generateUID();
+      const sourceKey = sourceBoard.backgroundImageKey;
+      const bucket = process.env.NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME;
+      if (sourceKey && !bucket)
+        throw new InternalServerErrorException(
+          "Attachments bucket not configured",
+        );
+      const imageKey = sourceKey
+        ? `${workspace.publicId}/board-backgrounds/${publicId}/${sourceKey.split("/").at(-1) || "background"}`
+        : null;
+      if (bucket && sourceKey && imageKey) {
+        await cloneBoardBackgroundObjects({
+          bucket,
+          sourceKey,
+          targetBoardPublicId: publicId,
+          targetKey: imageKey,
+        });
+      }
 
-      return this.summary(result.publicId);
+      try {
+        await boardRepo.createFromSnapshot(db, {
+          source: sourceBoard,
+          publicId,
+          workspaceId: workspace.id,
+          createdBy: userId,
+          slug,
+          name: input.name,
+          type: input.type ?? "regular",
+          sourceBoardId: sourceBoardInfo.id,
+          backgroundColourCode: imageKey
+            ? null
+            : sourceBoard.backgroundColourCode,
+          backgroundImageKey: imageKey,
+        });
+      } catch (error) {
+        if (bucket && imageKey)
+          await cleanBoardBackground(bucket, publicId, imageKey);
+        throw error;
+      }
+      return this.summary(publicId);
     }
 
     let slug = generateSlug(input.name);
@@ -557,10 +599,12 @@ export class BoardService {
     return this.summary(input.boardPublicId);
   }
 
-  private summary(boardPublicId: string) {
-    return assertFound(
-      boardRepo.getSummaryByPublicId(db, boardPublicId),
-      `Board not found`,
+  private async summary(boardPublicId: string) {
+    return withBoardBackground(
+      await assertFound(
+        boardRepo.getSummaryByPublicId(db, boardPublicId),
+        `Board not found`,
+      ),
     );
   }
 

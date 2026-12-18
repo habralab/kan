@@ -25,8 +25,9 @@ import { generateUID } from "@kan/shared/utils";
 import { assertFound } from "../../common/assert-found.util.js";
 import { invalidCursor, offsetCursor } from "../../common/pagination.js";
 import { db } from "../../common/session.util.js";
-
 // Paging stops here so a vague query can't make the database rank everything.
+import { withBoardBackground } from "../board/board-background.js";
+
 const MAX_SEARCH_RESULTS = 200;
 
 const isCloudEnv = () => process.env.NEXT_PUBLIC_KAN_ENV === "cloud";
@@ -195,7 +196,7 @@ export class WorkspaceService {
 
     await assertPermission(db, input.userId, result.id, "workspace:view");
 
-    return result;
+    return { ...result, boards: result.boards.map(withBoardBackground) };
   }
 
   async create(input: {

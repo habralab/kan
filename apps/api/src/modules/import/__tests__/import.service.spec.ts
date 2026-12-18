@@ -15,6 +15,7 @@ import * as encryption from "@kan/server/utils/encryption";
 import * as permissions from "@kan/server/utils/permissions";
 import * as trelloToken from "@kan/server/utils/trello-token";
 
+import * as trelloBackground from "../../board/trello-board-background.js";
 import * as trelloCover from "../../card/trello-card-cover.js";
 import { clip, ImportService } from "../import.service.js";
 
@@ -245,6 +246,104 @@ describe("ImportService.importTrelloBoards", () => {
       } else {
         expect(cleanup).not.toHaveBeenCalled();
       }
+    },
+  );
+
+  it.each([
+    "image",
+    "unavailable image",
+    "unconfigured bucket",
+    "board rollback",
+  ] as const)(
+    "imports Trello board background preferences with %s",
+    async (outcome) => {
+      vi.stubEnv(
+        "NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME",
+        outcome === "unconfigured bucket" ? undefined : "test-bucket",
+      );
+      const large = "https://d2k1ftgv7pobq7.cloudfront.net/large.png";
+      const fetchBoard = vi.fn().mockResolvedValue(
+        jsonResponse({
+          ...trelloBoard,
+          prefs: {
+            backgroundColor: "#026AA7",
+            backgroundImage:
+              "https://d2k1ftgv7pobq7.cloudfront.net/original.png",
+            backgroundImageScaled: [
+              {
+                width: 0,
+                height: 9000,
+                url: "https://example.test/invalid.png",
+              },
+              {
+                width: 100,
+                height: 56,
+                url: "https://d2k1ftgv7pobq7.cloudfront.net/small.png",
+              },
+              { width: 1920, height: 1080, url: large },
+            ],
+          },
+        }),
+      );
+      vi.stubGlobal("fetch", fetchBoard);
+      const importImage = vi.spyOn(
+        trelloBackground,
+        "importTrelloBoardBackground",
+      );
+      if (outcome === "unavailable image")
+        importImage.mockRejectedValue(new Error("Unavailable"));
+      else
+        importImage.mockImplementation(({ targetKey }) =>
+          Promise.resolve(targetKey),
+        );
+
+      const cleanup = vi
+        .spyOn(trelloBackground, "cleanupTrelloBoardBackground")
+        .mockResolvedValue(undefined);
+      if (outcome === "board rollback")
+        vi.mocked(checklistRepo.bulkCreateItems).mockRejectedValue(
+          new Error("Checklist insert failed"),
+        );
+
+      const result = await service.importTrelloBoards({
+        boardIds: ["tb1"],
+        workspacePublicId: "workspace_12345",
+        userId: "user_1",
+      });
+
+      const boardUrl = new URL(fetchBoard.mock.calls[0]?.[0] as string);
+      expect(boardUrl.searchParams.get("fields")?.split(",")).toContain(
+        "prefs",
+      );
+
+      const board = vi.mocked(boardRepo.create).mock.calls[0]?.[1];
+      if (outcome === "unconfigured bucket") {
+        expect(importImage).not.toHaveBeenCalled();
+      } else {
+        expect(importImage).toHaveBeenCalledExactlyOnceWith({
+          bucket: "test-bucket",
+          boardPublicId: board?.publicId,
+          sourceUrl: large,
+          targetKey: expect.stringContaining(
+            `workspace_12345/board-backgrounds/${board?.publicId}/`,
+          ),
+        });
+      }
+      const imageKey = importImage.mock.calls[0]?.[0].targetKey;
+      expect(board?.background).toEqual(
+        outcome === "unavailable image" || outcome === "unconfigured bucket"
+          ? { kind: "colour", colourCode: "#026AA7" }
+          : { kind: "image", imageKey },
+      );
+
+      expect(result.boardsCreated).toBe(outcome === "board rollback" ? 0 : 1);
+      if (outcome === "board rollback")
+        expect(cleanup).toHaveBeenCalledExactlyOnceWith({
+          bucket: "test-bucket",
+          boardPublicId: board?.publicId,
+          s3Key: imageKey,
+        });
+      else expect(cleanup).not.toHaveBeenCalled();
     },
   );
 

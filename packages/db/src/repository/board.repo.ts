@@ -86,6 +86,8 @@ export const getAllByWorkspaceId = async (
     columns: {
       publicId: true,
       name: true,
+      backgroundColourCode: true,
+      backgroundImageKey: true,
     },
     with: {
       userFavorites: {
@@ -326,6 +328,8 @@ export const getByPublicId = async (
       slug: true,
       visibility: true,
       isArchived: true,
+      backgroundColourCode: true,
+      backgroundImageKey: true,
     },
     with: {
       userFavorites: {
@@ -682,6 +686,8 @@ export const getBySlug = async (
       name: true,
       slug: true,
       visibility: true,
+      backgroundColourCode: true,
+      backgroundImageKey: true,
     },
     with: {
       workspace: {
@@ -852,6 +858,32 @@ export const getCoverAccessByPublicId = async (
   return result;
 };
 
+export const getBackgroundsByPublicIds = async (
+  db: dbClient,
+  boardPublicIds: string[],
+) => {
+  if (boardPublicIds.length === 0) return [];
+
+  return db
+    .select({
+      id: boards.id,
+      type: boards.type,
+      publicId: boards.publicId,
+      workspaceId: boards.workspaceId,
+      visibility: boards.visibility,
+      backgroundImageKey: boards.backgroundImageKey,
+    })
+    .from(boards)
+    .innerJoin(workspaces, eq(workspaces.id, boards.workspaceId))
+    .where(
+      and(
+        inArray(boards.publicId, boardPublicIds),
+        isNull(boards.deletedAt),
+        isNull(workspaces.deletedAt),
+      ),
+    );
+};
+
 export const getWithListIdsByPublicId = (
   db: dbClient,
   boardPublicId: string,
@@ -874,6 +906,17 @@ export const getWithListIdsByPublicId = (
   });
 };
 
+type BoardBackgroundInput =
+  | { kind: "colour"; colourCode: string }
+  | { kind: "image"; imageKey: string }
+  | null;
+
+const backgroundValues = (background: BoardBackgroundInput) => ({
+  backgroundColourCode:
+    background?.kind === "colour" ? background.colourCode : null,
+  backgroundImageKey: background?.kind === "image" ? background.imageKey : null,
+});
+
 export const create = async (
   db: dbClient,
   boardInput: {
@@ -885,6 +928,7 @@ export const create = async (
     slug: string;
     type?: "regular" | "template";
     sourceBoardId?: number;
+    background?: BoardBackgroundInput;
   },
 ) => {
   return db.transaction(async (tx) => {
@@ -901,6 +945,7 @@ export const create = async (
         slug: boardInput.slug,
         type,
         sourceBoardId: boardInput.sourceBoardId,
+        ...backgroundValues(boardInput.background ?? null),
       })
       .returning({
         id: boards.id,
@@ -928,6 +973,7 @@ export const update = async (
     visibility: BoardVisibilityStatus | undefined;
     boardPublicId: string;
     isArchived?: boolean;
+    background?: BoardBackgroundInput;
   },
 ) => {
   const [result] = await db
@@ -940,6 +986,8 @@ export const update = async (
       ...(boardInput.isArchived !== undefined && {
         isArchived: boardInput.isArchived,
       }),
+      ...(boardInput.background !== undefined &&
+        backgroundValues(boardInput.background)),
     })
     .where(eq(boards.publicId, boardInput.boardPublicId))
     .returning({
@@ -949,6 +997,45 @@ export const update = async (
 
   return result;
 };
+
+export const replaceBackground = (
+  db: dbClient,
+  args: { boardPublicId: string; background: BoardBackgroundInput },
+) =>
+  db.transaction(async (tx) => {
+    const [board] = await tx
+      .select({
+        id: boards.id,
+        publicId: boards.publicId,
+        backgroundColourCode: boards.backgroundColourCode,
+        backgroundImageKey: boards.backgroundImageKey,
+      })
+      .from(boards)
+      .where(
+        and(eq(boards.publicId, args.boardPublicId), isNull(boards.deletedAt)),
+      )
+      .for("update");
+
+    if (!board) return undefined;
+
+    const next = backgroundValues(args.background);
+    const imageChanged = board.backgroundImageKey !== next.backgroundImageKey;
+    if (
+      imageChanged ||
+      board.backgroundColourCode !== next.backgroundColourCode
+    ) {
+      await tx
+        .update(boards)
+        .set({ ...next, updatedAt: new Date() })
+        .where(eq(boards.id, board.id));
+    }
+
+    return {
+      id: board.id,
+      publicId: board.publicId,
+      previousImageKey: imageChanged ? board.backgroundImageKey : null,
+    };
+  });
 
 export const softDelete = async (
   db: dbClient,
@@ -1012,6 +1099,7 @@ export const getWorkspaceAndBoardIdByBoardPublicId = async (
       type: true,
       visibility: true,
       deletedAt: true,
+      backgroundImageKey: true,
     },
     where: eq(boards.publicId, boardPublicId),
   });
@@ -1027,6 +1115,8 @@ export const getSummaryByPublicId = (db: dbClient, boardPublicId: string) =>
       slug: true,
       visibility: true,
       isArchived: true,
+      backgroundColourCode: true,
+      backgroundImageKey: true,
     },
     where: and(eq(boards.publicId, boardPublicId), isNull(boards.deletedAt)),
   });
@@ -1132,6 +1222,9 @@ export const createFromSnapshot = async (
     };
     workspaceId: number;
     createdBy: string;
+    publicId?: string;
+    backgroundColourCode?: string | null;
+    backgroundImageKey?: string | null;
     slug: string;
     name?: string;
     type: "regular" | "template";
@@ -1142,13 +1235,15 @@ export const createFromSnapshot = async (
     const [newBoard] = await tx
       .insert(boards)
       .values({
-        publicId: generateUID(),
+        publicId: args.publicId ?? generateUID(),
         name: args.name ?? args.source.name,
         slug: args.slug,
         createdBy: args.createdBy,
         workspaceId: args.workspaceId,
         type: args.type,
         sourceBoardId: args.sourceBoardId,
+        backgroundColourCode: args.backgroundColourCode,
+        backgroundImageKey: args.backgroundImageKey,
       })
       .returning({
         id: boards.id,

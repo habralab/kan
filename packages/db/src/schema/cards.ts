@@ -1,21 +1,29 @@
+import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import { relations, sql } from "drizzle-orm";
 import {
   bigint,
   bigserial,
+  boolean,
+  check,
   customType,
   index,
   integer,
+  jsonb,
   pgEnum,
   pgTable,
   primaryKey,
   text,
   timestamp,
+  uniqueIndex,
   uuid,
   varchar,
 } from "drizzle-orm/pg-core";
 
+import type { CardReminderCustom } from "@kan/shared/utils";
+
 import { boards } from "./boards";
 import { checklists } from "./checklists";
+import { cardCustomFieldValues } from "./custom-fields";
 import { imports } from "./imports";
 import { labels } from "./labels";
 import { lists } from "./lists";
@@ -45,12 +53,25 @@ export const activityTypes = [
   "card.updated.checklist.item.updated",
   "card.updated.checklist.item.completed",
   "card.updated.checklist.item.uncompleted",
+  "card.updated.checklist.item.dueDate.added",
+  "card.updated.checklist.item.dueDate.updated",
+  "card.updated.checklist.item.dueDate.removed",
+  "card.updated.checklist.item.assignee.assigned",
+  "card.updated.checklist.item.assignee.unassigned",
   "card.updated.checklist.item.deleted",
   "card.updated.attachment.added",
   "card.updated.attachment.removed",
   "card.updated.dueDate.added",
   "card.updated.dueDate.updated",
   "card.updated.dueDate.removed",
+  "card.updated.startDate.added",
+  "card.updated.startDate.updated",
+  "card.updated.startDate.removed",
+  "card.updated.recurrence.updated",
+  "card.updated.recurrence.advanced",
+  "card.updated.cover",
+  "card.updated.completed",
+  "card.updated.uncompleted",
   "card.archived",
   "card.unarchived",
   "card.deleted",
@@ -59,6 +80,15 @@ export const activityTypes = [
 export type ActivityType = (typeof activityTypes)[number];
 
 export const activityTypeEnum = pgEnum("card_activity_type", activityTypes);
+
+export const cardCoverSizeEnum = pgEnum("card_cover_size", ["normal", "full"]);
+
+export const cardRecurrenceRuleEnum = pgEnum("card_recurrence_rule", [
+  "daily",
+  "weekdays",
+  "weekly",
+  "monthly",
+]);
 
 export const cards = pgTable(
   "card",
@@ -90,6 +120,22 @@ export const cards = pgTable(
       () => imports.id,
     ),
     dueDate: timestamp("dueDate"),
+    startDate: timestamp("startDate"),
+    completed: boolean("completed").default(false).notNull(),
+    coverColourCode: varchar("coverColourCode", { length: 7 }),
+    coverAttachmentId: bigint("coverAttachmentId", {
+      mode: "number",
+    }).references((): AnyPgColumn => cardAttachments.id, {
+      onDelete: "set null",
+    }),
+    coverSize: cardCoverSizeEnum("coverSize").notNull().default("normal"),
+    dueDateHasTime: boolean("dueDateHasTime").notNull().default(false),
+    dueReminderMinutes: integer("dueReminderMinutes"),
+    dueReminderCustom: jsonb("dueReminderCustom").$type<CardReminderCustom>(),
+    dueReminderAt: timestamp("dueReminderAt", { withTimezone: true }),
+    recurrenceRule: cardRecurrenceRuleEnum("recurrenceRule"),
+    recurrenceTimezone: varchar("recurrenceTimezone", { length: 255 }),
+    recurrenceAnchorDate: timestamp("recurrenceAnchorDate"),
     // Title words rank above description words; tags are stripped from the HTML description.
     searchVector: tsvector("searchVector").generatedAlwaysAs(
       sql`setweight(to_tsvector('simple', coalesce("title", '')), 'A') || setweight(to_tsvector('simple', regexp_replace(coalesce("description", ''), '<[^>]+>', ' ', 'g')), 'B')`,
@@ -97,6 +143,23 @@ export const cards = pgTable(
   },
   (table) => [
     index("card_list_number_idx").on(table.listId, table.cardNumber),
+    index("card_cover_attachment_idx").on(table.coverAttachmentId),
+    check(
+      "card_cover_colour_code_check",
+      sql`${table.coverColourCode} IS NULL OR ${table.coverColourCode} ~ '^#[0-9A-Fa-f]{6}$'`,
+    ),
+    check(
+      "card_cover_source_check",
+      sql`${table.coverColourCode} IS NULL OR ${table.coverAttachmentId} IS NULL`,
+    ),
+    check(
+      "card_recurrence_configuration_check",
+      sql`(${table.recurrenceRule} IS NULL AND ${table.recurrenceTimezone} IS NULL AND ${table.recurrenceAnchorDate} IS NULL) OR (${table.recurrenceRule} IS NOT NULL AND ${table.dueDate} IS NOT NULL AND ${table.recurrenceTimezone} IS NOT NULL AND ${table.recurrenceAnchorDate} IS NOT NULL)`,
+    ),
+    check(
+      "card_due_reminder_configuration_check",
+      sql`(${table.dueReminderMinutes} IS NULL AND ${table.dueReminderCustom} IS NULL AND ${table.dueReminderAt} IS NULL) OR (${table.dueDate} IS NOT NULL AND ((${table.dueReminderMinutes} IS NOT NULL AND ${table.dueReminderMinutes} >= 0 AND ${table.dueReminderCustom} IS NULL AND ${table.dueDateHasTime} AND ${table.dueReminderAt} IS NOT NULL) OR (${table.dueReminderMinutes} IS NULL AND ${table.dueReminderCustom} IS NOT NULL)))`,
+    ),
     index("card_search_vector_idx").using("gin", table.searchVector),
     index("card_list_position_idx")
       .on(table.listId, table.position)
@@ -104,6 +167,29 @@ export const cards = pgTable(
     index("card_archived_at_idx")
       .on(table.archivedAt)
       .where(sql`${table.archivedAt} is not null`),
+  ],
+).enableRLS();
+
+export const cardReminderDeliveries = pgTable(
+  "card_reminder_delivery",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    cardId: bigint("cardId", { mode: "number" })
+      .notNull()
+      .references(() => cards.id, { onDelete: "cascade" }),
+    userId: uuid("userId")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    reminderAt: timestamp("reminderAt", { withTimezone: true }).notNull(),
+    claimUntil: timestamp("claimUntil", { withTimezone: true }),
+    sentAt: timestamp("sentAt", { withTimezone: true }),
+  },
+  (table) => [
+    uniqueIndex("card_reminder_delivery_unique_idx").on(
+      table.cardId,
+      table.userId,
+      table.reminderAt,
+    ),
   ],
 ).enableRLS();
 
@@ -139,6 +225,12 @@ export const cardsRelations = relations(cards, ({ one, many }) => ({
   activities: many(cardActivities),
   checklists: many(checklists),
   attachments: many(cardAttachments),
+  customFieldValues: many(cardCustomFieldValues),
+  coverAttachment: one(cardAttachments, {
+    fields: [cards.coverAttachmentId],
+    references: [cardAttachments.id],
+    relationName: "cardCoverAttachment",
+  }),
 }));
 
 export const cardActivities = pgTable(
@@ -184,6 +276,9 @@ export const cardActivities = pgTable(
     toComment: text("toComment"),
     fromDueDate: timestamp("fromDueDate"),
     toDueDate: timestamp("toDueDate"),
+    toDueDateHasTime: boolean("toDueDateHasTime").notNull().default(false),
+    fromStartDate: timestamp("fromStartDate"),
+    toStartDate: timestamp("toStartDate"),
     sourceBoardId: bigint("sourceBoardId", { mode: "number" }).references(
       () => boards.id,
       { onDelete: "set null" },

@@ -14,6 +14,19 @@ export interface DueDateFilter {
   hasNoDueDate?: boolean;
 }
 
+export const isValidViewerTimeZone = (timeZone: string): boolean => {
+  if (!/^(?:UTC|[A-Za-z_]+(?:\/[A-Za-z0-9_+\-]+)+)$/.test(timeZone)) {
+    return false;
+  }
+
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone }).format();
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 export const convertDueDateFiltersToRanges = (
   filters: DueDateFilterKey[],
 ): DueDateFilter[] => {

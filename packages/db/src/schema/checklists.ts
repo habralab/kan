@@ -14,6 +14,7 @@ import {
 import { cards } from "./cards";
 import { positionKey } from "./position";
 import { users } from "./users";
+import { workspaceMembers } from "./workspaces";
 
 export const checklists = pgTable(
   "card_checklist",
@@ -70,6 +71,12 @@ export const checklistItems = pgTable(
     publicId: varchar("publicId", { length: 12 }).notNull().unique(),
     title: varchar("title", { length: 500 }).notNull(),
     completed: boolean("completed").notNull().default(false),
+    dueDate: timestamp("dueDate"),
+    dueDateHasTime: boolean("dueDateHasTime").notNull().default(false),
+    assigneeId: bigint("assigneeId", { mode: "number" }).references(
+      () => workspaceMembers.id,
+      { onDelete: "set null" },
+    ),
     index: integer("index").notNull().default(0),
     position: positionKey("position"),
     checklistId: bigint("checklistId", { mode: "number" })
@@ -101,6 +108,11 @@ export const checklistItemsRelations = relations(checklistItems, ({ one }) => ({
     fields: [checklistItems.checklistId],
     references: [checklists.id],
     relationName: "checklistItemsChecklist",
+  }),
+  assignee: one(workspaceMembers, {
+    fields: [checklistItems.assigneeId],
+    references: [workspaceMembers.id],
+    relationName: "checklistItemAssignee",
   }),
   createdBy: one(users, {
     fields: [checklistItems.createdBy],

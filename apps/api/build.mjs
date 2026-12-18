@@ -1,5 +1,6 @@
-import { readFile } from "node:fs/promises";
-import { builtinModules } from "node:module";
+import { access, cp, readFile } from "node:fs/promises";
+import { builtinModules, createRequire } from "node:module";
+import { join } from "node:path";
 import { transform } from "@swc/core";
 import { build } from "esbuild";
 
@@ -48,8 +49,9 @@ const localRequire = {
   },
 };
 
-// Optional Nest/driver integrations that are lazily required and not installed.
+// Native packages and optional integrations stay outside the JS bundle.
 const external = [
+  "sharp",
   "@nestjs/websockets",
   "class-transformer",
   "class-validator",
@@ -81,8 +83,8 @@ await build({
   logLevel: "warning",
 });
 
-// The image ships no node_modules, so any package still required at runtime
-// would crash. Only optional ones (in try/catch or unused paths) may remain.
+// The image ships the native closure below. Other external imports must be
+// optional and either lazy or protected by try/catch.
 const allowed = [
   ...external.map((e) => e.replace("/*", "/")),
   "ws", // pglite's socket fallback, local dev only
@@ -109,3 +111,59 @@ if (leftover.length) {
     `Unbundled runtime requires: ${[...new Set(leftover)].join(", ")}`,
   );
 }
+
+// Copy the exact dependency tree selected by the frozen install on the
+// runtime platform. Nested copies preserve versions even with pnpm hoisting.
+async function copyRuntimePackage(
+  name,
+  requireFrom,
+  destination,
+  optional = false,
+) {
+  for (const root of requireFrom.resolve.paths(name) ?? []) {
+    const source = join(root, name);
+    const manifest = join(source, "package.json");
+    try {
+      await access(manifest);
+    } catch (error) {
+      if (error.code === "ENOENT") continue;
+      throw error;
+    }
+
+    const target = join(destination, name);
+    const { dependencies = {}, optionalDependencies = {} } = JSON.parse(
+      await readFile(manifest, "utf8"),
+    );
+    await cp(source, target, {
+      recursive: true,
+      dereference: true,
+      filter: (entry) => entry !== join(source, "node_modules"),
+    });
+    const nestedRequire = createRequire(manifest);
+    for (const dependency of Object.keys(dependencies)) {
+      if (!(dependency in optionalDependencies)) {
+        await copyRuntimePackage(
+          dependency,
+          nestedRequire,
+          join(target, "node_modules"),
+        );
+      }
+    }
+    for (const dependency of Object.keys(optionalDependencies)) {
+      await copyRuntimePackage(
+        dependency,
+        nestedRequire,
+        join(target, "node_modules"),
+        true,
+      );
+    }
+    return;
+  }
+  if (!optional) throw new Error(`Missing production dependency: ${name}`);
+}
+
+await copyRuntimePackage(
+  "sharp",
+  createRequire(import.meta.url),
+  "dist/node_modules",
+);

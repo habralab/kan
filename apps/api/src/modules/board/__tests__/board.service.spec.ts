@@ -25,6 +25,7 @@ const board = {
 
 const card = (dueDate: Date | null) => ({
   publicId: "card_1",
+  checklists: [],
   title: "Card",
   dueDate,
   memberPublicIds: ["m2"],

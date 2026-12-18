@@ -24,6 +24,7 @@ import {
 } from "@dnd-kit/sortable";
 import { t } from "@lingui/core/macro";
 import { keepPreviousData, useMutation } from "@tanstack/react-query";
+import { format, isValid, parseISO } from "date-fns";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useForm } from "react-hook-form";
@@ -36,6 +37,7 @@ import {
 
 import {
   useGetBoard,
+  useGetBoardCalendarChecklistItems,
   useTimeTrackingGetActiveTimer,
   useTimeTrackingGetBoardCardTotals,
   useTimeTrackingGetSettings,
@@ -44,6 +46,7 @@ import {
 } from "@kan/api-client/hooks";
 import { env } from "@kan/shared/env";
 
+import type { shiftCalendarDates } from "./calendar-dates";
 import type { BoardView } from "./components/ViewToggle";
 import type { DragData } from "./dnd/types";
 import type { BoardCard, BoardList } from "./types";
@@ -76,16 +79,15 @@ import { formatToArray, isPlaceholderPublicId } from "~/utils/helpers";
 import { useTimeTrackingChanges } from "~/utils/timeTrackingQueries";
 import { BoardLabelsModal } from "~/views/boards/components/BoardLabels";
 import { DeleteCardConfirmation } from "~/views/card/components/DeleteCardConfirmation";
-import { findCardInList } from "./boardUpdates";
 import { BoardBackgroundForm } from "./components/BoardBackgroundForm";
 import BoardDropdown from "./components/BoardDropdown";
 import CalendarView from "./components/CalendarView";
 import { CardContextMenu } from "./components/CardContextMenu";
+import { CardCoverImagesProvider } from "./components/CardCoverImages";
 import { CardDueDateModal } from "./components/CardDueDateModal";
 import CardList from "./components/CardList";
 import CardPreview from "./components/CardPreview";
 import { CustomFieldManager } from "./components/custom-fields/custom-field-manager";
-import { CardCoverImagesProvider } from "./components/CardCoverImages";
 import { DeleteBoardConfirmation } from "./components/DeleteBoardConfirmation";
 import { DeleteListConfirmation } from "./components/DeleteListConfirmation";
 import Filters from "./components/Filters";
@@ -233,6 +235,41 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     view === "calendar" && isFreeCloudPlan,
   );
 
+  const calendarScope =
+    router.query.calendarScope === "week" ? "week" : "month";
+  const calendarDate = useMemo(() => {
+    const value = router.query.calendarDate;
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      return new Date();
+    }
+
+    const date = parseISO(value);
+    return isValid(date) ? date : new Date();
+  }, [router.query.calendarDate]);
+
+  const handleCalendarPeriodChange = (
+    nextScope: "month" | "week",
+    date: Date,
+  ) => {
+    const nextQuery = { ...router.query };
+    if (nextScope === "week") {
+      nextQuery.calendarScope = "week";
+    } else {
+      delete nextQuery.calendarScope;
+    }
+    nextQuery.calendarDate = format(date, "yyyy-MM-dd");
+
+    void router.push({ pathname: router.pathname, query: nextQuery });
+  };
+
+  const { data: calendarChecklistItems = [] } =
+    useGetBoardCalendarChecklistItems(boardId ?? "", {
+      query: {
+        enabled: !!boardId && view === "calendar" && !isFreeCloudPlan,
+        select: (result) => result.data,
+      },
+    });
+
   const handleViewChange = (nextView: BoardView) => {
     const nextQuery = { ...router.query };
     if (nextView === "calendar") {
@@ -244,6 +281,11 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     void router.push({ pathname: router.pathname, query: nextQuery });
   };
 
+  const completion = formatToArray(router.query.completion);
+  const viewerTimeZone =
+    typeof window === "undefined"
+      ? undefined
+      : Intl.DateTimeFormat().resolvedOptions().timeZone;
   const queryParams = {
     boardPublicId: boardId ?? "",
     members: formatToArray(router.query.members),
@@ -251,9 +293,14 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     lists: formatToArray(router.query.lists),
     ...(semanticFilters.length > 0 && {
       dueDateFilters: semanticFilters,
+      viewerTimeZone,
     }),
     ...(customFieldFilters.length > 0 && {
       customFields: customFieldFilters,
+    }),
+    ...(completion.length === 1 && {
+      completed:
+        completion[0] === "complete" ? ("true" as const) : ("false" as const),
     }),
     type: boardType,
     cardView: "summary" as const,
@@ -492,14 +539,14 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
 
   const handleCalendarCardDrop = (
     cardPublicId: string,
-    dueDate: Date,
+    dates: ReturnType<typeof shiftCalendarDates>,
     onSettled: () => void,
   ) => {
     if (!canEditCard || isFreeCloudPlan) {
       onSettled();
       return;
     }
-    quickActions.setDueDate.mutate({ cardPublicId, dueDate }, { onSettled });
+    quickActions.setDueDate.mutate({ cardPublicId, ...dates }, { onSettled });
   };
 
   const getCardHref = (cardPublicId: string) =>
@@ -921,18 +968,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
           modalSize="sm"
           isVisible={isOpen && modalContentType === "CARD_DUE_DATE"}
         >
-          <CardDueDateModal
-            dueDate={
-              boardData && findCardInList(boardData, entityId)?.card.dueDate
-            }
-            weekStartsOn={workspace.weekStartDay}
-            onSelect={(dueDate) =>
-              quickActions.setDueDate.mutate({
-                cardPublicId: entityId,
-                dueDate,
-              })
-            }
-          />
+          <CardDueDateModal cardPublicId={entityId} />
         </Modal>
         <Modal
           modalSize="sm"
@@ -1094,6 +1130,10 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             boardData && (
               <CalendarView
                 lists={boardData.lists}
+                checklistItems={calendarChecklistItems}
+                scope={calendarScope}
+                currentDate={calendarDate}
+                onPeriodChange={handleCalendarPeriodChange}
                 cardPrefix={boardData.workspace.cardPrefix}
                 weekStartsOn={workspace.weekStartDay}
                 isTemplate={!!isTemplate}
@@ -1193,6 +1233,18 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                                 }
                                 customFields={boardData.customFields}
                                 runningCardPublicId={runningCardPublicId}
+                                completionPendingCardId={
+                                  quickActions.setCompletion.isPending
+                                    ? quickActions.setCompletion.variables
+                                        .cardPublicId
+                                    : undefined
+                                }
+                                onToggleCompletion={(cardPublicId, completed) =>
+                                  quickActions.setCompletion.mutate({
+                                    cardPublicId,
+                                    completed: !completed,
+                                  })
+                                }
                               />
                             </List>
                           ))}

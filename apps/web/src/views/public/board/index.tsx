@@ -58,6 +58,11 @@ export default function PublicBoardView() {
     | "no-due-date"
   )[];
 
+  const completion = formatToArray(router.query.completion);
+  const viewerTimeZone =
+    typeof window === "undefined"
+      ? undefined
+      : Intl.DateTimeFormat().resolvedOptions().timeZone;
   const { data, isLoading } = useGetPublicBoardBySlug(
     workspaceSlug ?? "",
     boardSlug ?? "",
@@ -65,7 +70,10 @@ export default function PublicBoardView() {
       members: formatToArray(router.query.members),
       labels: formatToArray(router.query.labels),
       lists: formatToArray(router.query.lists),
-      ...(dueDateFilters.length > 0 && { dueDateFilters }),
+      ...(dueDateFilters.length > 0 && { dueDateFilters, viewerTimeZone }),
+      ...(completion.length === 1 && {
+        completed: completion[0] === "complete" ? "true" : "false",
+      }),
       ...(customFieldFilters.length > 0 && {
         customFields: customFieldFilters,
       }),
@@ -125,7 +133,10 @@ export default function PublicBoardView() {
   ]);
 
   return (
-    <CardCoverImagesProvider key={data?.publicId} boardPublicId={data?.publicId ?? ""}>
+    <CardCoverImagesProvider
+      key={data?.publicId}
+      boardPublicId={data?.publicId ?? ""}
+    >
       <PageHead
         title={`${data?.name ?? t`Board`} | ${data?.workspace.name ?? t`Workspace`}`}
       />
@@ -248,6 +259,9 @@ export default function PublicBoardView() {
                               comments={card.comments}
                               attachments={card.attachments}
                               dueDate={card.dueDate ?? null}
+                              startDate={card.startDate}
+                              dueDateHasTime={card.dueDateHasTime}
+                              completed={card.completed}
                             />
                           </Link>
                         );

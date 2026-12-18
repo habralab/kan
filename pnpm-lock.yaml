@@ -82,6 +82,9 @@ importers:
       '@kan/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@kan/jobs':
+        specifier: workspace:*
+        version: link:../../packages/jobs
       '@kan/logger':
         specifier: workspace:^
         version: link:../../packages/logger

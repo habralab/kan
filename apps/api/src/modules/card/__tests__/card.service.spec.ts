@@ -42,7 +42,21 @@ const list = {
   boardName: "Board",
 };
 
+const unscheduled = {
+  startDate: null,
+  dueDateHasTime: false,
+  completed: false,
+  dueReminderMinutes: null,
+  dueReminderCustom: null,
+  dueReminderAt: null,
+  recurrenceRule: null,
+  recurrenceTimezone: null,
+  recurrenceAnchorDate: null,
+};
+
 const cardDetail = {
+  checklists: [],
+  ...unscheduled,
   publicId: "card_1234567",
   dueDate: new Date("2026-03-01T00:00:00.000Z"),
   attachments: [],
@@ -168,7 +182,7 @@ describe("archived cards", () => {
   const fullCard = {
     id: 5,
     publicId: "card_1234567",
-    list: { publicId: "list_1234567", name: "To do" },
+    list: { publicId: "list_1234567", name: "To do", boardId: 2 },
   };
   const input = {
     cardPublicId: "card_1234567",
@@ -450,18 +464,20 @@ describe("CardService.update", () => {
     description: null,
     dueDate: null,
     listId: 7,
+    ...unscheduled,
     coverAttachment: null,
     coverColourCode: null,
     coverSize: "normal" as const,
     archivedAt: null,
     deletedAt: null,
-    list: { publicId: "list_1234567", name: "To do" },
+    list: { publicId: "list_1234567", name: "To do", boardId: 2 },
   };
   const updated = {
     id: 5,
     publicId: "card_1234567",
     title: "Old",
     description: null,
+    ...unscheduled,
     dueDate: new Date("2026-04-01T00:00:00.000Z"),
   };
 
@@ -603,6 +619,7 @@ describe("CardService.update", () => {
     expect(reorder).toHaveBeenCalledWith(
       expect.anything(),
       expect.objectContaining({ updates: { title: "New" } }),
+      undefined,
     );
   });
 
@@ -915,7 +932,8 @@ describe("paused members", () => {
       listId: 7,
       archivedAt: null,
       deletedAt: null,
-      list: { publicId: "list_1234567", name: "To do" },
+      list: { publicId: "list_1234567", name: "To do", boardId: 2 },
+      ...unscheduled,
       coverAttachment: null,
       coverColourCode: null,
       coverSize: "normal" as const,

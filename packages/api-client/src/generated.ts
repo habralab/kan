@@ -415,10 +415,47 @@ export type BoardDetailDtoOutputListsItemCardsItemAttachmentsItem = {
   publicId: string;
 };
 
+export type BoardDetailDtoOutputListsItemCardsItemChecklistsItemItemsItemAssigneeStatus = typeof BoardDetailDtoOutputListsItemCardsItemChecklistsItemItemsItemAssigneeStatus[keyof typeof BoardDetailDtoOutputListsItemCardsItemChecklistsItemItemsItemAssigneeStatus];
+
+
+export const BoardDetailDtoOutputListsItemCardsItemChecklistsItemItemsItemAssigneeStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type BoardDetailDtoOutputListsItemCardsItemChecklistsItemItemsItemAssigneeUser = {
+  /** @nullable */
+  name: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type BoardDetailDtoOutputListsItemCardsItemChecklistsItemItemsItemAssignee = {
+  publicId: string;
+  email?: string;
+  status: BoardDetailDtoOutputListsItemCardsItemChecklistsItemItemsItemAssigneeStatus;
+  /** @nullable */
+  user: BoardDetailDtoOutputListsItemCardsItemChecklistsItemItemsItemAssigneeUser;
+} | null;
+
 export type BoardDetailDtoOutputListsItemCardsItemChecklistsItemItemsItem = {
   publicId: string;
   title: string;
   completed: boolean;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  dueDateHasTime: boolean;
+  /** @nullable */
+  assignee: BoardDetailDtoOutputListsItemCardsItemChecklistsItemItemsItemAssignee;
   index: number;
 };
 
@@ -531,6 +568,13 @@ export type BoardDetailDtoOutputListsItemCardsItem = {
      * @nullable
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
+  startDate: string | null;
+  dueDateHasTime: boolean;
+  completed: boolean;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
   dueDate: string | null;
   /** The card's labels, found in the board's labels. */
   labelPublicIds: string[];
@@ -573,6 +617,24 @@ export interface BoardDetailDtoOutput {
   members: BoardDetailDtoOutputMembersItem[];
   lists: BoardDetailDtoOutputListsItem[];
   allLists: BoardDetailDtoOutputAllListsItem[];
+}
+
+export interface CalendarChecklistItemDtoOutput {
+  /**
+     * @minLength 12
+     * @maxLength 12
+     */
+  publicId: string;
+  title: string;
+  completed: boolean;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  dueDate: string;
+  dueDateHasTime: boolean;
+  /**
+     * @minLength 12
+     * @maxLength 12
+     */
+  cardPublicId: string;
 }
 
 export type ArchivedCardsDtoOutputResultsItemCover = {
@@ -846,10 +908,47 @@ export type BoardBySlugDtoOutputListsItemCardsItemAttachmentsItem = {
   publicId: string;
 };
 
+export type BoardBySlugDtoOutputListsItemCardsItemChecklistsItemItemsItemAssigneeStatus = typeof BoardBySlugDtoOutputListsItemCardsItemChecklistsItemItemsItemAssigneeStatus[keyof typeof BoardBySlugDtoOutputListsItemCardsItemChecklistsItemItemsItemAssigneeStatus];
+
+
+export const BoardBySlugDtoOutputListsItemCardsItemChecklistsItemItemsItemAssigneeStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type BoardBySlugDtoOutputListsItemCardsItemChecklistsItemItemsItemAssigneeUser = {
+  /** @nullable */
+  name: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type BoardBySlugDtoOutputListsItemCardsItemChecklistsItemItemsItemAssignee = {
+  publicId: string;
+  email?: string;
+  status: BoardBySlugDtoOutputListsItemCardsItemChecklistsItemItemsItemAssigneeStatus;
+  /** @nullable */
+  user: BoardBySlugDtoOutputListsItemCardsItemChecklistsItemItemsItemAssigneeUser;
+} | null;
+
 export type BoardBySlugDtoOutputListsItemCardsItemChecklistsItemItemsItem = {
   publicId: string;
   title: string;
   completed: boolean;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  dueDateHasTime: boolean;
+  /** @nullable */
+  assignee: BoardBySlugDtoOutputListsItemCardsItemChecklistsItemItemsItemAssignee;
   index: number;
 };
 
@@ -936,6 +1035,13 @@ export type BoardBySlugDtoOutputListsItemCardsItem = {
   /** @nullable */
   description: string | null;
   index: number;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  startDate: string | null;
+  dueDateHasTime: boolean;
+  completed: boolean;
   /**
      * @nullable
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
@@ -1087,6 +1193,36 @@ export interface UpdateBoardMemberRoleDto {
   role: UpdateBoardMemberRoleDtoRole;
 }
 
+/**
+ * How to advance a completed card. Use null to stop repeating.
+ * @nullable
+ */
+export type CreateCardDtoRecurrenceRule = typeof CreateCardDtoRecurrenceRule[keyof typeof CreateCardDtoRecurrenceRule] | null;
+
+
+export const CreateCardDtoRecurrenceRule = {
+  daily: 'daily',
+  weekdays: 'weekdays',
+  weekly: 'weekly',
+  monthly: 'monthly',
+} as const;
+
+/**
+ * Send at a local time a specified number of days before the deadline. Use null to clear.
+ * @nullable
+ */
+export type CreateCardDtoDueReminderCustom = {
+  /**
+     * @minimum 0
+     * @maximum 365
+     */
+  daysBefore: number;
+  /** @pattern ^([01]\d|2[0-3]):[0-5]\d$ */
+  time: string;
+  /** @maxLength 255 */
+  timezone: string;
+} | null;
+
 export type CreateCardDtoCustomFieldValuesItemValue = {
   type: 'text';
   /**
@@ -1140,6 +1276,37 @@ export const CreateCardDtoPosition = {
 
 export interface CreateCardDto {
   /**
+     * Start date in ISO 8601, or null to clear it.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  startDate?: string | null;
+  /** Include the deadline time. Supply dueDate when changing this setting. */
+  dueDateHasTime?: boolean;
+  /**
+     * How to advance a completed card. Use null to stop repeating.
+     * @nullable
+     */
+  recurrenceRule?: CreateCardDtoRecurrenceRule;
+  /**
+     * IANA timezone for the recurrence rule, for example Europe/Lisbon.
+     * @maxLength 255
+     * @nullable
+     */
+  recurrenceTimezone?: string | null;
+  /**
+     * Minutes before a timed deadline. Use null to clear the reminder.
+     * @minimum 0
+     * @maximum 10080
+     * @nullable
+     */
+  dueReminderMinutes?: number | null;
+  /**
+     * Send at a local time a specified number of days before the deadline. Use null to clear.
+     * @nullable
+     */
+  dueReminderCustom?: CreateCardDtoDueReminderCustom;
+  /**
      * Initial custom field values. Use null to skip a field's default.
      * @maxItems 50
      */
@@ -1179,6 +1346,34 @@ export interface CreateCardDto {
      */
   dueDate?: string | null;
 }
+
+/**
+ * @nullable
+ */
+export type CardDetailDtoOutputRecurrenceRule = typeof CardDetailDtoOutputRecurrenceRule[keyof typeof CardDetailDtoOutputRecurrenceRule] | null;
+
+
+export const CardDetailDtoOutputRecurrenceRule = {
+  daily: 'daily',
+  weekdays: 'weekdays',
+  weekly: 'weekly',
+  monthly: 'monthly',
+} as const;
+
+/**
+ * @nullable
+ */
+export type CardDetailDtoOutputDueReminderCustom = {
+  /**
+     * @minimum 0
+     * @maximum 365
+     */
+  daysBefore: number;
+  /** @pattern ^([01]\d|2[0-3]):[0-5]\d$ */
+  time: string;
+  /** @maxLength 255 */
+  timezone: string;
+} | null;
 
 export type CardDetailDtoOutputCover = {
   kind: 'colour';
@@ -1266,10 +1461,47 @@ export type CardDetailDtoOutputAttachmentsItem = {
   downloadUrl: string | null;
 };
 
+export type CardDetailDtoOutputChecklistsItemItemsItemAssigneeStatus = typeof CardDetailDtoOutputChecklistsItemItemsItemAssigneeStatus[keyof typeof CardDetailDtoOutputChecklistsItemItemsItemAssigneeStatus];
+
+
+export const CardDetailDtoOutputChecklistsItemItemsItemAssigneeStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type CardDetailDtoOutputChecklistsItemItemsItemAssigneeUser = {
+  /** @nullable */
+  name: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type CardDetailDtoOutputChecklistsItemItemsItemAssignee = {
+  publicId: string;
+  email?: string;
+  status: CardDetailDtoOutputChecklistsItemItemsItemAssigneeStatus;
+  /** @nullable */
+  user: CardDetailDtoOutputChecklistsItemItemsItemAssigneeUser;
+} | null;
+
 export type CardDetailDtoOutputChecklistsItemItemsItem = {
   publicId: string;
   title: string;
   completed: boolean;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  dueDateHasTime: boolean;
+  /** @nullable */
+  assignee: CardDetailDtoOutputChecklistsItemItemsItemAssignee;
   index: number;
 };
 
@@ -1456,6 +1688,33 @@ export type CardDetailDtoOutputMembersItem = {
 };
 
 export interface CardDetailDtoOutput {
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  startDate: string | null;
+  dueDateHasTime: boolean;
+  completed: boolean;
+  /** @nullable */
+  recurrenceRule: CardDetailDtoOutputRecurrenceRule;
+  /**
+     * @maxLength 255
+     * @nullable
+     */
+  recurrenceTimezone: string | null;
+  /**
+     * @minimum 0
+     * @maximum 10080
+     * @nullable
+     */
+  dueReminderMinutes: number | null;
+  /** @nullable */
+  dueReminderCustom: CardDetailDtoOutputDueReminderCustom;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueReminderAt: string | null;
   publicId: string;
   title: string;
   /** @nullable */
@@ -1484,7 +1743,70 @@ export interface CardDetailDtoOutput {
   members: CardDetailDtoOutputMembersItem[];
 }
 
+/**
+ * How to advance a completed card. Use null to stop repeating.
+ * @nullable
+ */
+export type UpdateCardDtoRecurrenceRule = typeof UpdateCardDtoRecurrenceRule[keyof typeof UpdateCardDtoRecurrenceRule] | null;
+
+
+export const UpdateCardDtoRecurrenceRule = {
+  daily: 'daily',
+  weekdays: 'weekdays',
+  weekly: 'weekly',
+  monthly: 'monthly',
+} as const;
+
+/**
+ * Send at a local time a specified number of days before the deadline. Use null to clear.
+ * @nullable
+ */
+export type UpdateCardDtoDueReminderCustom = {
+  /**
+     * @minimum 0
+     * @maximum 365
+     */
+  daysBefore: number;
+  /** @pattern ^([01]\d|2[0-3]):[0-5]\d$ */
+  time: string;
+  /** @maxLength 255 */
+  timezone: string;
+} | null;
+
 export interface UpdateCardDto {
+  /**
+     * Start date in ISO 8601, or null to clear it.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  startDate?: string | null;
+  /** Include the deadline time. Supply dueDate when changing this setting. */
+  dueDateHasTime?: boolean;
+  /**
+     * How to advance a completed card. Use null to stop repeating.
+     * @nullable
+     */
+  recurrenceRule?: UpdateCardDtoRecurrenceRule;
+  /**
+     * IANA timezone for the recurrence rule, for example Europe/Lisbon.
+     * @maxLength 255
+     * @nullable
+     */
+  recurrenceTimezone?: string | null;
+  /**
+     * Minutes before a timed deadline. Use null to clear the reminder.
+     * @minimum 0
+     * @maximum 10080
+     * @nullable
+     */
+  dueReminderMinutes?: number | null;
+  /**
+     * Send at a local time a specified number of days before the deadline. Use null to clear.
+     * @nullable
+     */
+  dueReminderCustom?: UpdateCardDtoDueReminderCustom;
+  /** Mark the card as complete or incomplete. Complete a recurring card in a separate update. */
+  completed?: boolean;
   /**
      * New card title.
      * @minLength 1
@@ -1740,6 +2062,17 @@ export type ActivitiesResponseDtoOutputResultsItem = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   toDueDate: string | null;
+  toDueDateHasTime: boolean;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  fromStartDate: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  toStartDate: string | null;
   /** @nullable */
   fromList: ActivitiesResponseDtoOutputResultsItemFromList;
   /** @nullable */
@@ -1768,10 +2101,47 @@ export interface ActivitiesResponseDtoOutput {
   nextCursor: string | null;
 }
 
+export type ChecklistDetailResponseDtoOutputItemsItemAssigneeStatus = typeof ChecklistDetailResponseDtoOutputItemsItemAssigneeStatus[keyof typeof ChecklistDetailResponseDtoOutputItemsItemAssigneeStatus];
+
+
+export const ChecklistDetailResponseDtoOutputItemsItemAssigneeStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type ChecklistDetailResponseDtoOutputItemsItemAssigneeUser = {
+  /** @nullable */
+  name: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ChecklistDetailResponseDtoOutputItemsItemAssignee = {
+  publicId: string;
+  email?: string;
+  status: ChecklistDetailResponseDtoOutputItemsItemAssigneeStatus;
+  /** @nullable */
+  user: ChecklistDetailResponseDtoOutputItemsItemAssigneeUser;
+} | null;
+
 export type ChecklistDetailResponseDtoOutputItemsItem = {
   publicId: string;
   title: string;
   completed: boolean;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  dueDateHasTime: boolean;
+  /** @nullable */
+  assignee: ChecklistDetailResponseDtoOutputItemsItemAssignee;
   /** Zero-based position in the checklist. */
   index: number;
 };
@@ -1801,10 +2171,47 @@ export interface CreateChecklistItemDto {
   title: string;
 }
 
+export type ChecklistItemResponseDtoOutputAssigneeStatus = typeof ChecklistItemResponseDtoOutputAssigneeStatus[keyof typeof ChecklistItemResponseDtoOutputAssigneeStatus];
+
+
+export const ChecklistItemResponseDtoOutputAssigneeStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type ChecklistItemResponseDtoOutputAssigneeUser = {
+  /** @nullable */
+  name: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ChecklistItemResponseDtoOutputAssignee = {
+  publicId: string;
+  email?: string;
+  status: ChecklistItemResponseDtoOutputAssigneeStatus;
+  /** @nullable */
+  user: ChecklistItemResponseDtoOutputAssigneeUser;
+} | null;
+
 export interface ChecklistItemResponseDtoOutput {
   publicId: string;
   title: string;
   completed: boolean;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  dueDateHasTime: boolean;
+  /** @nullable */
+  assignee: ChecklistItemResponseDtoOutputAssignee;
 }
 
 export interface UpdateChecklistItemDto {
@@ -1816,6 +2223,21 @@ export interface UpdateChecklistItemDto {
   title?: string;
   /** Whether the item is done. */
   completed?: boolean;
+  /**
+     * The item's due date in ISO 8601, or null to clear it.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate?: string | null;
+  /** Whether the due date specifies a time. Requires dueDate. */
+  dueDateHasTime?: boolean;
+  /**
+     * Public ID of a workspace member, or null to unassign.
+     * @minLength 12
+     * @maxLength 12
+     * @nullable
+     */
+  assigneePublicId?: string | null;
   /**
      * Zero-based position within the checklist.
      * @minimum 0
@@ -4355,6 +4777,9 @@ export type GetBoardParams = {
   dueDateFilters?: GetBoardDueDateFiltersItem[];
   /** @maxItems 2500 */
   customFields?: string[];
+  completed?: GetBoardCompleted;
+  /** @maxLength 255 */
+  viewerTimeZone?: string;
   type?: GetBoardType;
   cardView?: GetBoardCardView;
 };
@@ -4369,6 +4794,14 @@ export const GetBoardDueDateFiltersItem = {
   'next-week': 'next-week',
   'next-month': 'next-month',
   'no-due-date': 'no-due-date',
+} as const;
+
+export type GetBoardCompleted = typeof GetBoardCompleted[keyof typeof GetBoardCompleted];
+
+
+export const GetBoardCompleted = {
+  true: 'true',
+  false: 'false',
 } as const;
 
 export type GetBoardType = typeof GetBoardType[keyof typeof GetBoardType];
@@ -4445,6 +4878,9 @@ export type GetPublicBoardBySlugParams = {
   dueDateFilters?: GetPublicBoardBySlugDueDateFiltersItem[];
   /** @maxItems 2500 */
   customFields?: string[];
+  completed?: GetPublicBoardBySlugCompleted;
+  /** @maxLength 255 */
+  viewerTimeZone?: string;
 };
 
 export type GetPublicBoardBySlugDueDateFiltersItem = typeof GetPublicBoardBySlugDueDateFiltersItem[keyof typeof GetPublicBoardBySlugDueDateFiltersItem];
@@ -4457,6 +4893,14 @@ export const GetPublicBoardBySlugDueDateFiltersItem = {
   'next-week': 'next-week',
   'next-month': 'next-month',
   'no-due-date': 'no-due-date',
+} as const;
+
+export type GetPublicBoardBySlugCompleted = typeof GetPublicBoardBySlugCompleted[keyof typeof GetPublicBoardBySlugCompleted];
+
+
+export const GetPublicBoardBySlugCompleted = {
+  true: 'true',
+  false: 'false',
 } as const;
 
 export type GetCardActivitiesParams = {
@@ -5993,6 +6437,125 @@ export const useDeleteBoard = <TError = ApiError,
       return useMutation(getDeleteBoardMutationOptions(options), queryClient);
     }
 
+export type getBoardCalendarChecklistItemsResponse200 = {
+  data: CalendarChecklistItemDtoOutput[]
+  status: 200
+}
+
+export type getBoardCalendarChecklistItemsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getBoardCalendarChecklistItemsResponseSuccess = (getBoardCalendarChecklistItemsResponse200) & {
+  headers: Headers;
+};
+export type getBoardCalendarChecklistItemsResponseError = (getBoardCalendarChecklistItemsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetBoardCalendarChecklistItemsUrl = (boardPublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/calendar-checklist-items`
+}
+
+/**
+ * @summary Get checklist items with dates for the board calendar
+ */
+export const getBoardCalendarChecklistItems = async (boardPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getBoardCalendarChecklistItemsResponseSuccess> => {
+
+  return customFetch<getBoardCalendarChecklistItemsResponseSuccess>(getGetBoardCalendarChecklistItemsUrl(boardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetBoardCalendarChecklistItemsQueryKey = (boardPublicId: string,) => {
+    return [
+    `/boards/${boardPublicId}/calendar-checklist-items`
+    ] as const;
+    }
+
+
+export const getGetBoardCalendarChecklistItemsQueryOptions = <TData = Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>, TError = ApiError>(boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetBoardCalendarChecklistItemsQueryKey(boardPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>> = ({ signal }) => getBoardCalendarChecklistItems(boardPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetBoardCalendarChecklistItemsQueryResult = NonNullable<Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>>
+export type GetBoardCalendarChecklistItemsQueryError = ApiError
+
+
+/** @summary Get checklist items with dates for the board calendar */
+export function useGetBoardCalendarChecklistItems<TData = Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>, TError = ApiError>(
+ boardPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>,
+          TError,
+          Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get checklist items with dates for the board calendar */
+export function useGetBoardCalendarChecklistItems<TData = Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>,
+          TError,
+          Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get checklist items with dates for the board calendar */
+export function useGetBoardCalendarChecklistItems<TData = Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get checklist items with dates for the board calendar */
+export function useGetBoardCalendarChecklistItems<TData = Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardCalendarChecklistItems>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetBoardCalendarChecklistItemsQueryOptions(boardPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
 export type getArchivedCardsResponse200 = {
   data: ArchivedCardsDtoOutput
   status: 200
@@ -6538,7 +7101,9 @@ export const getGetPublicBoardBySlugUrl = (workspaceSlug: string,
       return;
     }
 
-
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
   });
 
   const stringifiedParams = normalizedParams.toString();

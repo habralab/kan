@@ -52,6 +52,7 @@ export interface TrelloChecklist {
 }
 
 export interface TrelloCheckItem {
+  due?: string | null;
   id: string;
   name: string;
   state: "complete" | "incomplete";
@@ -109,6 +110,8 @@ export interface TrelloCard extends TrelloCardCoverData {
   idList: string;
   pos?: number;
   due?: string | null;
+  start?: string | null;
+  dueComplete?: boolean;
   labels: TrelloLabel[];
   idChecklists: string[];
   checkItemStates: TrelloCheckItemState[];

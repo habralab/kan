@@ -1,12 +1,115 @@
-import { and, asc, count, eq, isNull } from "drizzle-orm";
+import { and, asc, count, eq, isNotNull, isNull } from "drizzle-orm";
 import { generateKeyBetween } from "fractional-indexing";
 
 import type { dbClient } from "@kan/db/client";
-import { cards, checklistItems, checklists } from "@kan/db/schema";
+import {
+  boards,
+  cards,
+  checklistItems,
+  checklists,
+  lists,
+  workspaceMembers,
+} from "@kan/db/schema";
 import { generateUID } from "@kan/shared/utils";
 
 import type { Slot } from "./position";
 import { appendPositions, neighbours } from "./position";
+
+export const checklistItemColumns = {
+  publicId: true,
+  title: true,
+  completed: true,
+  dueDate: true,
+  dueDateHasTime: true,
+} as const;
+
+export const checklistItemAssignee = {
+  columns: { publicId: true, email: true, status: true },
+  with: { user: { columns: { name: true } } },
+} as const;
+
+const checklistItemFields = {
+  publicId: checklistItems.publicId,
+  title: checklistItems.title,
+  completed: checklistItems.completed,
+  dueDate: checklistItems.dueDate,
+  dueDateHasTime: checklistItems.dueDateHasTime,
+};
+
+interface SchedulingFields {
+  dueDate?: Date | null;
+  dueDateHasTime?: boolean;
+  assigneeId?: number | null;
+}
+
+type ItemUpdate = SchedulingFields & {
+  title?: string;
+  completed?: boolean;
+};
+
+const dateValues = (input: SchedulingFields) => ({
+  dueDate: input.dueDate,
+  dueDateHasTime:
+    input.dueDate === undefined
+      ? undefined
+      : input.dueDate !== null && (input.dueDateHasTime ?? false),
+});
+
+const itemUpdates = (input: ItemUpdate) => ({
+  title: input.title,
+  completed: input.completed,
+  ...dateValues(input),
+  assigneeId: input.assigneeId,
+  updatedAt: new Date(),
+});
+
+export const getCalendarItemsByBoardPublicId = async (
+  db: dbClient,
+  boardPublicId: string,
+) => {
+  const rows = await db
+    .select({ ...checklistItemFields, cardPublicId: cards.publicId })
+    .from(checklistItems)
+    .innerJoin(checklists, eq(checklistItems.checklistId, checklists.id))
+    .innerJoin(cards, eq(checklists.cardId, cards.id))
+    .innerJoin(lists, eq(cards.listId, lists.id))
+    .innerJoin(boards, eq(lists.boardId, boards.id))
+    .where(
+      and(
+        eq(boards.publicId, boardPublicId),
+        isNull(boards.deletedAt),
+        isNull(lists.deletedAt),
+        isNull(cards.deletedAt),
+        isNull(checklists.deletedAt),
+        isNull(checklistItems.deletedAt),
+        isNotNull(checklistItems.dueDate),
+      ),
+    )
+    .orderBy(
+      asc(checklistItems.dueDate),
+      asc(checklistItems.position),
+      asc(checklistItems.id),
+    );
+
+  return rows.filter(
+    (item): item is typeof item & { dueDate: Date } => item.dueDate !== null,
+  );
+};
+
+export const getAssignableWorkspaceMember = (
+  db: dbClient,
+  workspaceId: number,
+  publicId: string,
+) =>
+  db.query.workspaceMembers.findFirst({
+    columns: { ...checklistItemAssignee.columns, id: true },
+    with: checklistItemAssignee.with,
+    where: and(
+      eq(workspaceMembers.publicId, publicId),
+      eq(workspaceMembers.workspaceId, workspaceId),
+      isNull(workspaceMembers.deletedAt),
+    ),
+  });
 
 const checklistSiblings = (cardId: number) => ({
   table: checklists,
@@ -80,7 +183,7 @@ export const createItem = async (
     title: string;
     createdBy: string;
     completed?: boolean;
-  },
+  } & SchedulingFields,
 ) => {
   return db.transaction(async (tx) => {
     const [result] = await tx
@@ -97,12 +200,12 @@ export const createItem = async (
           )),
         ),
         completed: checklistItemInput.completed ?? false,
+        ...dateValues(checklistItemInput),
+        assigneeId: checklistItemInput.assigneeId,
       })
       .returning({
         id: checklistItems.id,
-        publicId: checklistItems.publicId,
-        title: checklistItems.title,
-        completed: checklistItems.completed,
+        ...checklistItemFields,
       });
 
     return result;
@@ -141,7 +244,8 @@ export const getChecklistByPublicId = async (
 
 export const getItemsByChecklistId = (db: dbClient, checklistId: number) =>
   db.query.checklistItems.findMany({
-    columns: { publicId: true, title: true, completed: true },
+    columns: checklistItemColumns,
+    with: { assignee: checklistItemAssignee },
     where: and(
       eq(checklistItems.checklistId, checklistId),
       isNull(checklistItems.deletedAt),
@@ -159,6 +263,7 @@ export const getChecklistItemByPublicIdWithChecklist = async (
       isNull(checklistItems.deletedAt),
     ),
     with: {
+      assignee: checklistItemAssignee,
       checklist: {
         with: {
           card: {
@@ -177,26 +282,22 @@ export const getChecklistItemByPublicIdWithChecklist = async (
     },
   });
 
-  return item?.checklist.card.deletedAt ? undefined : item;
+  return item?.checklist.deletedAt || item?.checklist.card.deletedAt
+    ? undefined
+    : item;
 };
 
 export const updateItemById = async (
   db: dbClient,
-  args: { id: number; title?: string; completed?: boolean },
+  args: { id: number } & ItemUpdate,
 ) => {
   const [result] = await db
     .update(checklistItems)
-    .set({
-      ...(args.title !== undefined ? { title: args.title } : {}),
-      ...(args.completed !== undefined ? { completed: args.completed } : {}),
-      updatedAt: new Date(),
-    })
-    .where(eq(checklistItems.id, args.id))
-    .returning({
-      publicId: checklistItems.publicId,
-      title: checklistItems.title,
-      completed: checklistItems.completed,
-    });
+    .set(itemUpdates(args))
+    .where(
+      and(eq(checklistItems.id, args.id), isNull(checklistItems.deletedAt)),
+    )
+    .returning(checklistItemFields);
 
   return result;
 };
@@ -292,13 +393,13 @@ export const bulkCreate = async (
 
 export const bulkCreateItems = async (
   db: dbClient,
-  checklistItemInput: {
+  checklistItemInput: ({
     checklistId: number;
     title: string;
     createdBy: string;
     index: number;
     completed: boolean;
-  }[],
+  } & SchedulingFields)[],
 ) => {
   if (checklistItemInput.length === 0) return [];
 
@@ -313,22 +414,24 @@ export const bulkCreateItems = async (
       ({ index: _index, ...item }, i) => ({
         publicId: generateUID(),
         ...item,
+        ...dateValues(item),
         position: keys[i],
       }),
     );
 
-    return tx.insert(checklistItems).values(allValuesToInsert).returning({
-      id: checklistItems.id,
-      publicId: checklistItems.publicId,
-      title: checklistItems.title,
-      completed: checklistItems.completed,
-    });
+    return tx
+      .insert(checklistItems)
+      .values(allValuesToInsert)
+      .returning({
+        id: checklistItems.id,
+        ...checklistItemFields,
+      });
   });
 };
 
 export const reorderItem = async (
   db: dbClient,
-  args: { itemId: number; slot: Slot },
+  args: { itemId: number; slot: Slot; changes?: ItemUpdate },
 ) => {
   return db.transaction(async (tx) => {
     const item = await tx.query.checklistItems.findFirst({
@@ -345,6 +448,7 @@ export const reorderItem = async (
     const [updated] = await tx
       .update(checklistItems)
       .set({
+        ...(args.changes && itemUpdates(args.changes)),
         position: generateKeyBetween(
           ...(await neighbours(
             tx,
@@ -354,12 +458,13 @@ export const reorderItem = async (
           )),
         ),
       })
-      .where(eq(checklistItems.id, args.itemId))
-      .returning({
-        publicId: checklistItems.publicId,
-        title: checklistItems.title,
-        completed: checklistItems.completed,
-      });
+      .where(
+        and(
+          eq(checklistItems.id, args.itemId),
+          isNull(checklistItems.deletedAt),
+        ),
+      )
+      .returning(checklistItemFields);
 
     if (!updated)
       throw new Error(`Failed to update checklist item with ID ${args.itemId}`);

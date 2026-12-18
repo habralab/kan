@@ -167,6 +167,7 @@ export const getIdByPublicId = async (db: dbClient, boardPublicId: string) => {
 interface DueDateFilter {
   startDate?: Date;
   endDate?: Date;
+  timedEndDate?: Date;
   hasNoDueDate?: boolean;
 }
 
@@ -185,7 +186,22 @@ const buildDueDateWhere = (filters: DueDateFilter[]) => {
         if (filter.startDate)
           conditions.push(gte(cards.dueDate, filter.startDate));
 
-        if (filter.endDate) conditions.push(lt(cards.dueDate, filter.endDate));
+        if (filter.endDate && filter.timedEndDate) {
+          conditions.push(
+            or(
+              and(
+                eq(cards.dueDateHasTime, false),
+                lt(cards.dueDate, filter.endDate),
+              ),
+              and(
+                eq(cards.dueDateHasTime, true),
+                lt(cards.dueDate, filter.timedEndDate),
+              ),
+            ),
+          );
+        } else if (filter.endDate) {
+          conditions.push(lt(cards.dueDate, filter.endDate));
+        }
       }
 
       return conditions.length > 0 ? and(...conditions) : undefined;
@@ -251,6 +267,7 @@ async function listIndexes(
     labels: string[];
     members: string[];
     dueDate: unknown[];
+    completed?: boolean;
     customFields?: BoardCustomFieldFilter[];
   },
 ) {
@@ -263,6 +280,7 @@ async function listIndexes(
       filters.labels.length ||
       filters.members.length ||
       filters.dueDate.length ||
+      filters.completed !== undefined ||
       filters.customFields?.length
     )
   )
@@ -287,6 +305,7 @@ export const getByPublicId = async (
     labels: string[];
     lists: string[];
     dueDate: DueDateFilter[];
+    completed?: boolean;
     customFields?: BoardCustomFieldFilter[];
     type: "regular" | "template" | undefined;
     cardView?: "full" | "summary";
@@ -389,6 +408,14 @@ export const getByPublicId = async (
               description: includeCardDetails,
               listId: true,
               dueDate: true,
+              startDate: true,
+              completed: true,
+              dueDateHasTime: true,
+              dueReminderMinutes: true,
+              dueReminderCustom: true,
+              recurrenceRule: true,
+              recurrenceTimezone: true,
+              recurrenceAnchorDate: true,
               cardNumber: true,
               coverColourCode: true,
               coverSize: true,
@@ -443,12 +470,24 @@ export const getByPublicId = async (
                         publicId: true,
                         title: true,
                         completed: true,
+                        dueDate: true,
+                        dueDateHasTime: true,
                       },
                       where: isNull(checklistItems.deletedAt),
                       orderBy: [
                         asc(checklistItems.position),
                         asc(checklistItems.id),
                       ],
+                      with: {
+                        assignee: {
+                          columns: {
+                            publicId: true,
+                            email: true,
+                            status: true,
+                          },
+                          with: { user: { columns: { name: true } } },
+                        },
+                      },
                     },
                   },
                 },
@@ -468,6 +507,9 @@ export const getByPublicId = async (
               cardPublicIdWhere(customFieldCardIds ?? undefined),
               activeCard,
               buildDueDateWhere(filters.dueDate),
+              filters.completed === undefined
+                ? undefined
+                : eq(cards.completed, filters.completed),
             ),
             orderBy: [asc(cards.position), asc(cards.id)],
           },
@@ -670,6 +712,7 @@ export const getBySlug = async (
     labels: string[];
     lists: string[];
     dueDate: DueDateFilter[];
+    completed?: boolean;
     customFields?: BoardCustomFieldFilter[];
   },
 ) => {
@@ -721,6 +764,14 @@ export const getBySlug = async (
               description: true,
               listId: true,
               dueDate: true,
+              startDate: true,
+              completed: true,
+              dueDateHasTime: true,
+              dueReminderMinutes: true,
+              dueReminderCustom: true,
+              recurrenceRule: true,
+              recurrenceTimezone: true,
+              recurrenceAnchorDate: true,
               cardNumber: true,
               coverColourCode: true,
               coverSize: true,
@@ -757,12 +808,20 @@ export const getBySlug = async (
                       publicId: true,
                       title: true,
                       completed: true,
+                      dueDate: true,
+                      dueDateHasTime: true,
                     },
                     where: isNull(checklistItems.deletedAt),
                     orderBy: [
                       asc(checklistItems.position),
                       asc(checklistItems.id),
                     ],
+                    with: {
+                      assignee: {
+                        columns: { publicId: true, email: true, status: true },
+                        with: { user: { columns: { name: true } } },
+                      },
+                    },
                   },
                 },
               },
@@ -772,6 +831,9 @@ export const getBySlug = async (
               cardPublicIdWhere(customFieldCardIds ?? undefined),
               activeCard,
               buildDueDateWhere(filters.dueDate),
+              filters.completed === undefined
+                ? undefined
+                : eq(cards.completed, filters.completed),
             ),
             orderBy: [asc(cards.position), asc(cards.id)],
           },
@@ -1215,6 +1277,8 @@ export const createFromSnapshot = async (
               title: string;
               completed: boolean;
               index: number;
+              dueDate?: Date | null;
+              dueDateHasTime?: boolean;
             }[];
           }[];
         }[];
@@ -1620,6 +1684,10 @@ export const createFromSnapshot = async (
                     null,
                   )),
                   completed: !!checklistItem.completed,
+                  dueDate: checklistItem.dueDate ?? null,
+                  dueDateHasTime: checklistItem.dueDate
+                    ? (checklistItem.dueDateHasTime ?? false)
+                    : false,
                 }));
 
               if (itemValues.length) {

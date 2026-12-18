@@ -134,6 +134,9 @@ describe("ChecklistTools", () => {
     mockChecklistService.createItem.mockResolvedValue({
       publicId: "item_1",
       title: "Do the thing",
+      dueDate: null,
+      dueDateHasTime: false,
+      assignee: null,
       completed: false,
     });
 
@@ -146,6 +149,9 @@ describe("ChecklistTools", () => {
     expect(result).toEqual({
       publicId: "item_1",
       title: "Do the thing",
+      dueDate: null,
+      dueDateHasTime: false,
+      assignee: null,
       completed: false,
     });
     expect(mockChecklistService.createItem).toHaveBeenCalledWith({
@@ -159,6 +165,9 @@ describe("ChecklistTools", () => {
     mockChecklistService.updateItem.mockResolvedValue({
       publicId: "item_12345",
       title: "Do the thing",
+      dueDate: null,
+      dueDateHasTime: false,
+      assignee: null,
       completed: true,
     });
 
@@ -171,14 +180,15 @@ describe("ChecklistTools", () => {
     expect(result).toEqual({
       publicId: "item_12345",
       title: "Do the thing",
+      dueDate: null,
+      dueDateHasTime: false,
+      assignee: null,
       completed: true,
     });
     expect(mockChecklistService.updateItem).toHaveBeenCalledWith({
       checklistItemPublicId: "item_12345",
       userId: "user_1",
-      title: undefined,
       completed: true,
-      index: undefined,
     });
   });
 

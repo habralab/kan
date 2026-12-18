@@ -8,6 +8,8 @@ interface CardPreviewProps {
   timeTrackingTotalSeconds?: number;
   isTimerRunning?: boolean;
   customFields: BoardDetail["customFields"];
+  onToggleCompletion?: () => void;
+  isCompletionPending?: boolean;
 }
 
 export default function CardPreview({
@@ -16,6 +18,8 @@ export default function CardPreview({
   timeTrackingTotalSeconds,
   isTimerRunning,
   customFields,
+  onToggleCompletion,
+  isCompletionPending,
 }: CardPreviewProps) {
   return (
     <Card
@@ -31,6 +35,11 @@ export default function CardPreview({
       comments={card.comments}
       attachments={card.attachments}
       dueDate={card.dueDate ?? null}
+      startDate={card.startDate}
+      dueDateHasTime={card.dueDateHasTime}
+      completed={card.completed}
+      onToggleCompletion={onToggleCompletion}
+      isCompletionPending={isCompletionPending}
       timeTrackingTotalSeconds={timeTrackingTotalSeconds}
       isTimerRunning={isTimerRunning}
       customFields={customFields}

@@ -13,6 +13,7 @@ import * as boardLabelRepo from "@kan/db/repository/boardLabel.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import * as activityRepo from "@kan/db/repository/cardActivity.repo";
 import * as cardAttachmentRepo from "@kan/db/repository/cardAttachment.repo";
+import * as checklistRepo from "@kan/db/repository/checklist.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
 import * as timeTrackingRepo from "@kan/db/repository/timeTracking.repo";
@@ -50,6 +51,7 @@ import {
   inspectStoredObject,
 } from "../card/card-cover-preview.js";
 import { formatCardCover } from "../card/card-cover.js";
+import { serializeChecklistItem } from "../checklist/dto/checklist.dto.js";
 import { parseCustomFieldFilterTokens } from "../custom-field/dto/custom-field.dto.js";
 import { cloneBoardBackgroundObjects } from "./board-background-preview.js";
 import { withBoardBackground } from "./board-background.js";
@@ -116,6 +118,8 @@ export class BoardService {
     labels?: string[];
     lists?: string[];
     customFields?: string[];
+    completed?: boolean;
+    viewerTimeZone?: string;
     dueDateFilters?: (
       | "overdue"
       | "today"
@@ -143,7 +147,10 @@ export class BoardService {
     await assertBoardAccess(db, userId, board);
 
     const dueDateFilters = input.dueDateFilters
-      ? convertDueDateFiltersToRanges(input.dueDateFilters)
+      ? convertDueDateFiltersToRanges(
+          input.dueDateFilters,
+          input.viewerTimeZone,
+        )
       : [];
 
     const result = await boardRepo.getByPublicId(
@@ -155,6 +162,7 @@ export class BoardService {
         labels: input.labels ?? [],
         lists: input.lists ?? [],
         dueDate: dueDateFilters,
+        completed: input.completed,
         customFields: getCustomFieldFilters(input.customFields),
         type: input.type,
         cardView: input.cardView,
@@ -206,12 +214,22 @@ export class BoardService {
       ),
     );
 
+    const showEmails = await canSeeMemberEmails(db, userId, board.workspaceId);
     const lists = result.lists.map((list) => ({
       ...list,
-      cards: list.cards.map(withCover),
+      cards: list.cards.map((card) => ({
+        ...withCover(card),
+        checklists: card.checklists.map((checklist) => ({
+          ...checklist,
+          items: checklist.items.map((item) => ({
+            ...serializeChecklistItem(item, showEmails),
+            index: item.index,
+          })),
+        })),
+      })),
     }));
 
-    if (!(await canSeeMemberEmails(db, userId, board.workspaceId)))
+    if (!showEmails)
       return toJson({
         ...withBoardBackground(result),
         lists,
@@ -237,6 +255,8 @@ export class BoardService {
     labels?: string[];
     lists?: string[];
     customFields?: string[];
+    completed?: boolean;
+    viewerTimeZone?: string;
     dueDateFilters?: (
       | "overdue"
       | "today"
@@ -257,7 +277,10 @@ export class BoardService {
       );
 
     const dueDateFilters = input.dueDateFilters
-      ? convertDueDateFiltersToRanges(input.dueDateFilters)
+      ? convertDueDateFiltersToRanges(
+          input.dueDateFilters,
+          input.viewerTimeZone,
+        )
       : [];
 
     const result = await boardRepo.getBySlug(
@@ -269,6 +292,7 @@ export class BoardService {
         labels: input.labels ?? [],
         lists: input.lists ?? [],
         dueDate: dueDateFilters,
+        completed: input.completed,
         customFields: getCustomFieldFilters(input.customFields),
       },
     );
@@ -282,9 +306,36 @@ export class BoardService {
       ...withBoardBackground(result),
       lists: result.lists.map((list) => ({
         ...list,
-        cards: list.cards.map(withCover),
+        cards: list.cards.map((card) => ({
+          ...withCover(card),
+          checklists: card.checklists.map((checklist) => ({
+            ...checklist,
+            items: checklist.items.map((item) => ({
+              ...serializeChecklistItem(item, false),
+              index: item.index,
+            })),
+          })),
+        })),
       })),
     });
+  }
+
+  async calendarChecklistItems(input: {
+    boardPublicId: string;
+    userId: string;
+  }) {
+    const board = await assertFound(
+      boardRepo.getWorkspaceAndBoardIdByBoardPublicId(db, input.boardPublicId),
+      "Board not found",
+    );
+    await assertPermission(db, input.userId, board.workspaceId, "board:view");
+    await assertBoardAccess(db, input.userId, board);
+    return toJson(
+      await checklistRepo.getCalendarItemsByBoardPublicId(
+        db,
+        input.boardPublicId,
+      ),
+    );
   }
 
   async coverUrls(

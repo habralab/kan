@@ -22,6 +22,8 @@ interface CardListProps {
   timeTrackingTotalsByCard: ReadonlyMap<string, number>;
   runningCardPublicId: string | null;
   customFields: BoardDetail["customFields"];
+  completionPendingCardId?: string;
+  onToggleCompletion: (cardPublicId: string, completed: boolean) => void;
 }
 
 export default function CardList({
@@ -34,6 +36,8 @@ export default function CardList({
   timeTrackingTotalsByCard,
   runningCardPublicId,
   customFields,
+  completionPendingCardId,
+  onToggleCompletion,
 }: CardListProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
@@ -100,6 +104,8 @@ export default function CardList({
               )}
               isTimerRunning={runningCardPublicId === card.publicId}
               customFields={customFields}
+              isCompletionPending={completionPendingCardId === card.publicId}
+              onToggleCompletion={onToggleCompletion}
             />
           ))}
         </SortableContext>

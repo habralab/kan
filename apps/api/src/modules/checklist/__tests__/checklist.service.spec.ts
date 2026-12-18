@@ -27,7 +27,12 @@ const checklist = {
   },
 };
 
+const noDueDate = { dueDate: null, dueDateHasTime: false };
+const noSchedule = { ...noDueDate, assignee: null };
+
 const item = {
+  ...noSchedule,
+  assigneeId: null,
   id: 1,
   publicId: "item_12345",
   title: "Do the thing",
@@ -47,6 +52,7 @@ beforeEach(() => {
   vi.restoreAllMocks();
   vi.spyOn(permissions, "assertPermission").mockResolvedValue(undefined);
   vi.spyOn(permissions, "assertBoardAccess").mockResolvedValue(undefined);
+  vi.spyOn(permissions, "canSeeMemberEmails").mockResolvedValue(false);
   vi.spyOn(activityRepo, "create").mockResolvedValue(undefined);
   service = new ChecklistService();
 });
@@ -148,6 +154,7 @@ describe("ChecklistService.createItem", () => {
     );
     vi.spyOn(checklistRepo, "createItem").mockResolvedValue({
       id: 1,
+      ...noDueDate,
       publicId: "item_12345",
       title: "Do the thing",
       completed: false,
@@ -160,7 +167,7 @@ describe("ChecklistService.createItem", () => {
     });
 
     expect(result).toEqual({
-      id: 1,
+      ...noSchedule,
       publicId: "item_12345",
       title: "Do the thing",
       completed: false,
@@ -184,6 +191,7 @@ describe("ChecklistService.updateItem", () => {
       "getChecklistItemByPublicIdWithChecklist",
     ).mockResolvedValue(item as never);
     vi.spyOn(checklistRepo, "updateItemById").mockResolvedValue({
+      ...noDueDate,
       publicId: "item_12345",
       title: "Do the thing",
       completed: true,
@@ -197,6 +205,7 @@ describe("ChecklistService.updateItem", () => {
     });
 
     expect(result).toEqual({
+      ...noSchedule,
       publicId: "item_12345",
       title: "Do the thing",
       completed: true,
@@ -215,6 +224,7 @@ describe("ChecklistService.updateItem", () => {
       "getChecklistItemByPublicIdWithChecklist",
     ).mockResolvedValue(item as never);
     const reorder = vi.spyOn(checklistRepo, "reorderItem").mockResolvedValue({
+      ...noDueDate,
       publicId: "item_12345",
       title: "Do the thing",
       completed: false,
@@ -230,6 +240,88 @@ describe("ChecklistService.updateItem", () => {
       expect.anything(),
       expect.objectContaining({ itemId: 1, slot: { index: 2 } }),
     );
+  });
+
+  it("saves due dates and assignment with the requested reorder and logs both changes", async () => {
+    const dueDate = new Date("2026-12-20T15:00:00Z");
+    const assignee = {
+      id: 23,
+      publicId: "member_12345",
+      status: "active" as const,
+      email: "private@example.test",
+      user: { name: "Checklist assignee" },
+    };
+    vi.spyOn(
+      checklistRepo,
+      "getChecklistItemByPublicIdWithChecklist",
+    ).mockResolvedValue(item as never);
+    const getAssignee = vi
+      .spyOn(checklistRepo, "getAssignableWorkspaceMember")
+      .mockResolvedValue(assignee);
+    const reorder = vi.spyOn(checklistRepo, "reorderItem").mockResolvedValue({
+      publicId: item.publicId,
+      title: item.title,
+      completed: false,
+      dueDate,
+      dueDateHasTime: true,
+    });
+
+    const result = await service.updateItem({
+      checklistItemPublicId: item.publicId,
+      userId: "user_1",
+      index: 2,
+      dueDate,
+      dueDateHasTime: true,
+      assigneePublicId: assignee.publicId,
+    });
+
+    expect(getAssignee).toHaveBeenCalledWith(
+      expect.anything(),
+      1,
+      assignee.publicId,
+    );
+    expect(reorder).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        slot: { index: 2 },
+        changes: expect.objectContaining({
+          dueDate,
+          dueDateHasTime: true,
+          assigneeId: assignee.id,
+        }),
+      }),
+    );
+    expect(result).toMatchObject({
+      dueDate: dueDate.toISOString(),
+      dueDateHasTime: true,
+      assignee: { publicId: assignee.publicId, user: assignee.user },
+    });
+    expect(result.assignee).not.toHaveProperty("email");
+    expect(activityRepo.create).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        type: "card.updated.checklist.item.dueDate.added",
+        toDueDate: dueDate,
+        toDueDateHasTime: true,
+      }),
+    );
+    expect(activityRepo.create).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        type: "card.updated.checklist.item.assignee.assigned",
+        workspaceMemberId: assignee.id,
+      }),
+    );
+  });
+
+  it("rejects due date precision without a due date", async () => {
+    await expect(
+      service.updateItem({
+        checklistItemPublicId: item.publicId,
+        userId: "user_1",
+        dueDateHasTime: true,
+      }),
+    ).rejects.toThrow("dueDate is required when dueDateHasTime is provided");
   });
 
   it("rejects an anchor item from another checklist", async () => {
@@ -275,8 +367,18 @@ describe("ChecklistService.get", () => {
       card: { ...checklist.card, publicId: "card_1234567" },
     } as never);
     vi.spyOn(checklistRepo, "getItemsByChecklistId").mockResolvedValue([
-      { publicId: "item_1234567", title: "First", completed: true },
-      { publicId: "item_7654321", title: "Second", completed: false },
+      {
+        ...noSchedule,
+        publicId: "item_1234567",
+        title: "First",
+        completed: true,
+      },
+      {
+        ...noSchedule,
+        publicId: "item_7654321",
+        title: "Second",
+        completed: false,
+      },
     ]);
 
     const result = await service.get({
@@ -289,8 +391,15 @@ describe("ChecklistService.get", () => {
       name: "Steps",
       cardPublicId: "card_1234567",
       items: [
-        { publicId: "item_1234567", title: "First", completed: true, index: 0 },
         {
+          ...noSchedule,
+          publicId: "item_1234567",
+          title: "First",
+          completed: true,
+          index: 0,
+        },
+        {
+          ...noSchedule,
           publicId: "item_7654321",
           title: "Second",
           completed: false,

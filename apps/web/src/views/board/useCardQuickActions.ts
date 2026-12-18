@@ -11,6 +11,7 @@ import {
 } from "@kan/api-client/hooks";
 
 import type { BoardDetail, BoardQueryParams } from "~/utils/boardCache";
+import type { UpdateCardInput } from "~/utils/cardMutations";
 import { usePopup } from "~/providers/popup";
 import { useBoardCache } from "~/utils/boardCache";
 import { useCardCache } from "~/utils/cardCache";
@@ -96,16 +97,34 @@ export function useCardQuickActions(queryParams: BoardQueryParams) {
     ),
   });
 
+  type DateUpdate = Pick<
+    UpdateCardInput,
+    "cardPublicId" | "dueDate" | "startDate" | "dueDateHasTime"
+  >;
   const setDueDate = useMutation({
-    mutationFn: (input: CardInput & { dueDate: Date | null }) =>
-      updateCardFromInput(input),
-    ...options<CardInput & { dueDate: Date | null }>(
-      (board, { cardPublicId, dueDate }) =>
+    mutationFn: (input: DateUpdate) => updateCardFromInput(input),
+    ...options<DateUpdate>(
+      (board, { cardPublicId, dueDate, startDate, dueDateHasTime }) =>
         updateCardOnBoard(board, cardPublicId, (card) => ({
           ...card,
-          dueDate: dueDate?.toISOString() ?? null,
+          ...(dueDate !== undefined && {
+            dueDate: dueDate?.toISOString() ?? null,
+            dueDateHasTime: !!dueDate && dueDateHasTime === true,
+          }),
+          ...(startDate !== undefined && {
+            startDate: startDate?.toISOString() ?? null,
+          }),
         })),
     ),
+  });
+
+  const setCompletion = useMutation({
+    mutationFn: ({
+      cardPublicId,
+      completed,
+    }: CardInput & { completed: boolean }) =>
+      updateCardFromInput({ cardPublicId, completed }),
+    ...options<CardInput & { completed: boolean }>((board) => board),
   });
 
   const moveToList = useMutation({
@@ -145,5 +164,12 @@ export function useCardQuickActions(queryParams: BoardQueryParams) {
       }),
   });
 
-  return { setLabel, setMember, setDueDate, moveToList, duplicate };
+  return {
+    setLabel,
+    setMember,
+    setDueDate,
+    setCompletion,
+    moveToList,
+    duplicate,
+  };
 }

@@ -2,10 +2,13 @@ import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 
 import { memberStatuses } from "@kan/db/schema";
+import { isValidViewerTimeZone } from "@kan/shared/utils";
 
 import { nextCursor, paginationQuery } from "../../../common/pagination.js";
 import { EMAIL_VISIBILITY } from "../../board-member/dto/board-member.dto.js";
 import { cardCoverSchema } from "../../card/dto/card-cover.dto.js";
+import { cardScheduleFields } from "../../card/dto/card-schedule.dto.js";
+import { ChecklistItemResponseSchema } from "../../checklist/dto/checklist.dto.js";
 import {
   customFieldDefinitionSchema,
   customFieldFilterTokensSchema,
@@ -42,6 +45,15 @@ const boardFilterQuery = {
   lists: queryArray(z.array(z.string().min(12)).optional()),
   dueDateFilters: queryArray(z.array(dueDateFilterSchema).optional()),
   customFields: customFieldFilterTokensSchema.optional(),
+  completed: z
+    .enum(["true", "false"])
+    .transform((value) => value === "true")
+    .optional(),
+  viewerTimeZone: z
+    .string()
+    .max(255)
+    .refine(isValidViewerTimeZone, "Invalid IANA timezone")
+    .optional(),
 };
 
 const coverWidth = z.union([z.literal(320), z.literal(640), z.literal(1280)]);
@@ -81,14 +93,7 @@ const checklistSchema = z.object({
   publicId: z.string(),
   name: z.string(),
   index: z.number(),
-  items: z.array(
-    z.object({
-      publicId: z.string(),
-      title: z.string(),
-      completed: z.boolean(),
-      index: z.number(),
-    }),
-  ),
+  items: z.array(ChecklistItemResponseSchema.extend({ index: z.number() })),
 });
 
 const allListsSchema = z.array(
@@ -141,6 +146,7 @@ const boardDetailCardSchema = z.object({
   description: z.string().nullable(),
   index: z.number(),
   cardNumber: z.number().nullable(),
+  ...cardScheduleFields,
   dueDate: z.iso.datetime().nullable(),
   labelPublicIds: z
     .array(z.string())
@@ -225,6 +231,17 @@ export const BoardDetailSchema = z.object({
 
 export class BoardDetailDto extends createZodDto(BoardDetailSchema) {}
 
+export class CalendarChecklistItemDto extends createZodDto(
+  z.object({
+    publicId: z.string().length(12),
+    title: z.string(),
+    completed: z.boolean(),
+    dueDate: z.iso.datetime(),
+    dueDateHasTime: z.boolean(),
+    cardPublicId: z.string().length(12),
+  }),
+) {}
+
 export const ArchivedCardsQuerySchema = z.object({
   ...paginationQuery(50),
   query: z
@@ -285,6 +302,7 @@ export const BoardBySlugSchema = z.object({
           title: z.string(),
           description: z.string().nullable(),
           index: z.number(),
+          ...cardScheduleFields,
           dueDate: z.iso.datetime().nullable(),
           labelPublicIds: z
             .array(z.string())

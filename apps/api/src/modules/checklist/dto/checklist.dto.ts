@@ -1,6 +1,7 @@
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 
+import { memberStatuses } from "@kan/db/schema";
 import { stripHtml } from "@kan/shared/utils";
 
 export const ChecklistResponseSchema = z.object({
@@ -28,11 +29,50 @@ export class DeleteChecklistResponseDto extends createZodDto(
   DeleteChecklistResponseSchema,
 ) {}
 
+const checklistItemAssigneeSchema = z.object({
+  publicId: z.string(),
+  email: z.string().optional(),
+  status: z.enum(memberStatuses),
+  user: z.object({ name: z.string().nullable() }).nullable(),
+});
+
 export const ChecklistItemResponseSchema = z.object({
   publicId: z.string(),
   title: z.string(),
   completed: z.boolean(),
+  dueDate: z.iso.datetime().nullable(),
+  dueDateHasTime: z.boolean(),
+  assignee: checklistItemAssigneeSchema.nullable(),
 });
+
+export const serializeChecklistItem = (
+  item: Omit<
+    z.infer<typeof ChecklistItemResponseSchema>,
+    "dueDate" | "assignee"
+  > & {
+    dueDate: Date | null;
+    assignee?: z.infer<typeof checklistItemAssigneeSchema> | null;
+  },
+  showEmails: boolean,
+): z.infer<typeof ChecklistItemResponseSchema> => {
+  const { publicId, title, completed, dueDate, dueDateHasTime, assignee } =
+    item;
+  return {
+    publicId,
+    title,
+    completed,
+    dueDate: dueDate?.toISOString() ?? null,
+    dueDateHasTime,
+    assignee: assignee
+      ? {
+          publicId: assignee.publicId,
+          ...(showEmails ? { email: assignee.email } : {}),
+          status: assignee.status,
+          user: assignee.user,
+        }
+      : null,
+  };
+};
 
 export class ChecklistItemResponseDto extends createZodDto(
   ChecklistItemResponseSchema,
@@ -73,6 +113,22 @@ export const UpdateChecklistItemSchema = z.object({
     .optional()
     .describe("New checklist item text."),
   completed: z.boolean().optional().describe("Whether the item is done."),
+  dueDate: z.iso
+    .datetime()
+    .transform((value) => new Date(value))
+    .nullable()
+    .optional()
+    .describe("The item's due date in ISO 8601, or null to clear it."),
+  dueDateHasTime: z
+    .boolean()
+    .optional()
+    .describe("Whether the due date specifies a time. Requires dueDate."),
+  assigneePublicId: z
+    .string()
+    .length(12)
+    .nullable()
+    .optional()
+    .describe("Public ID of a workspace member, or null to unassign."),
   index: z
     .number()
     .int()

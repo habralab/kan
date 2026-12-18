@@ -14,6 +14,7 @@ import {
 import { generateKeyBetween } from "fractional-indexing";
 
 import type { dbClient } from "@kan/db/client";
+import type { CardRecurrenceRule, CardReminderCustom } from "@kan/shared/utils";
 import {
   cardActivities,
   cardAttachments,
@@ -29,7 +30,11 @@ import {
   workspaceMembers,
   workspaces,
 } from "@kan/db/schema";
-import { generateUID } from "@kan/shared/utils";
+import {
+  customReminderForOccurrence,
+  generateUID,
+  getNextRecurringCardDates,
+} from "@kan/shared/utils";
 
 import type { CustomFieldValueInput } from "./custom-field.repo";
 import type { DbTransaction, Siblings, Slot } from "./position";
@@ -85,6 +90,14 @@ export const create = async (
     workspaceId: number;
     position: "start" | "end" | Slot;
     dueDate?: Date | null;
+    startDate?: Date | null;
+    dueDateHasTime?: boolean;
+    dueReminderMinutes?: number | null;
+    dueReminderCustom?: CardReminderCustom | null;
+    dueReminderAt?: Date | null;
+    recurrenceRule?: CardRecurrenceRule | null;
+    recurrenceTimezone?: string | null;
+    recurrenceAnchorDate?: Date | null;
     coverColourCode?: string | null;
     coverSize?: "normal" | "full";
     customFieldValues?: {
@@ -92,6 +105,12 @@ export const create = async (
       value: CustomFieldValueInput | null;
     }[];
     copyCustomFieldsFrom?: { cardPublicId: string; boardId: number };
+  },
+  options?: {
+    afterCreate?: (
+      transaction: DbTransaction,
+      card: { id: number; publicId: string },
+    ) => Promise<void>;
   },
 ) => {
   return db.transaction(async (tx) => {
@@ -147,8 +166,18 @@ export const create = async (
         position,
         cardNumber,
         dueDate: cardInput.dueDate ?? null,
+        startDate: cardInput.startDate ?? null,
         coverColourCode: cardInput.coverColourCode ?? null,
         coverSize: cardInput.coverSize ?? "normal",
+        dueDateHasTime: cardInput.dueDate
+          ? (cardInput.dueDateHasTime ?? false)
+          : false,
+        dueReminderMinutes: cardInput.dueReminderMinutes ?? null,
+        dueReminderCustom: cardInput.dueReminderCustom ?? null,
+        dueReminderAt: cardInput.dueReminderAt ?? null,
+        recurrenceRule: cardInput.recurrenceRule ?? null,
+        recurrenceTimezone: cardInput.recurrenceTimezone ?? null,
+        recurrenceAnchorDate: cardInput.recurrenceAnchorDate ?? null,
       })
       .returning({
         id: cards.id,
@@ -179,6 +208,8 @@ export const create = async (
         values: cardInput.customFieldValues ?? [],
       });
     }
+
+    await options?.afterCreate?.(tx, result[0]);
 
     return result[0];
   });
@@ -339,10 +370,39 @@ interface CardFieldUpdates {
   title?: string;
   description?: string | null;
   dueDate?: Date | null;
+  startDate?: Date | null;
+  completed?: boolean;
+  dueDateHasTime?: boolean;
+  dueReminderMinutes?: number | null;
+  dueReminderCustom?: CardReminderCustom | null;
+  dueReminderAt?: Date | null;
+  recurrenceRule?: CardRecurrenceRule | null;
+  recurrenceTimezone?: string | null;
+  recurrenceAnchorDate?: Date | null;
 }
 
+const cardFieldValues = (cardInput: CardFieldUpdates) => ({
+  title: cardInput.title,
+  description: cardInput.description,
+  dueDate: cardInput.dueDate,
+  startDate: cardInput.startDate,
+  completed: cardInput.completed,
+  dueDateHasTime:
+    cardInput.dueDate === null
+      ? false
+      : cardInput.dueDate !== undefined
+        ? (cardInput.dueDateHasTime ?? false)
+        : undefined,
+  dueReminderMinutes: cardInput.dueReminderMinutes,
+  dueReminderCustom: cardInput.dueReminderCustom,
+  dueReminderAt: cardInput.dueReminderAt,
+  recurrenceRule: cardInput.recurrenceRule,
+  recurrenceTimezone: cardInput.recurrenceTimezone,
+  recurrenceAnchorDate: cardInput.recurrenceAnchorDate,
+});
+
 export const update = async (
-  db: dbClient,
+  db: Pick<dbClient, "update">,
   cardInput: CardFieldUpdates,
   args: {
     cardPublicId: string;
@@ -351,9 +411,7 @@ export const update = async (
   const [result] = await db
     .update(cards)
     .set({
-      title: cardInput.title,
-      description: cardInput.description,
-      dueDate: cardInput.dueDate !== undefined ? cardInput.dueDate : undefined,
+      ...cardFieldValues(cardInput),
       updatedAt: new Date(),
     })
     .where(and(eq(cards.publicId, args.cardPublicId), isNull(cards.deletedAt)))
@@ -363,10 +421,139 @@ export const update = async (
       title: cards.title,
       description: cards.description,
       dueDate: cards.dueDate,
+      startDate: cards.startDate,
+      completed: cards.completed,
+      dueDateHasTime: cards.dueDateHasTime,
+      dueReminderMinutes: cards.dueReminderMinutes,
+      dueReminderCustom: cards.dueReminderCustom,
+      dueReminderAt: cards.dueReminderAt,
+      recurrenceRule: cards.recurrenceRule,
+      recurrenceTimezone: cards.recurrenceTimezone,
+      recurrenceAnchorDate: cards.recurrenceAnchorDate,
     });
 
   return result;
 };
+
+export const completeRecurringOccurrence = async (
+  db: dbClient,
+  input: {
+    cardPublicId: string;
+    expectedDueDate: Date;
+    createdBy: string;
+  },
+  options?: {
+    afterAdvance?: (
+      transaction: DbTransaction,
+      card: { publicId: string; dueReminderAt: Date | null },
+    ) => Promise<void>;
+  },
+) =>
+  db.transaction(async (tx) => {
+    const [card] = await tx
+      .select({
+        id: cards.id,
+        publicId: cards.publicId,
+        title: cards.title,
+        description: cards.description,
+        dueDate: cards.dueDate,
+        startDate: cards.startDate,
+        completed: cards.completed,
+        dueDateHasTime: cards.dueDateHasTime,
+        dueReminderMinutes: cards.dueReminderMinutes,
+        dueReminderCustom: cards.dueReminderCustom,
+        dueReminderAt: cards.dueReminderAt,
+        recurrenceRule: cards.recurrenceRule,
+        recurrenceTimezone: cards.recurrenceTimezone,
+        recurrenceAnchorDate: cards.recurrenceAnchorDate,
+      })
+      .from(cards)
+      .where(
+        and(eq(cards.publicId, input.cardPublicId), isNull(cards.deletedAt)),
+      )
+      .for("update");
+
+    if (!card) return undefined;
+
+    if (
+      card.completed ||
+      !card.dueDate ||
+      card.dueDate.getTime() !== input.expectedDueDate.getTime() ||
+      !card.recurrenceRule ||
+      !card.recurrenceTimezone ||
+      !card.recurrenceAnchorDate
+    ) {
+      return { card, advanced: false as const };
+    }
+
+    const nextDates = getNextRecurringCardDates({
+      dueDate: card.dueDate,
+      startDate: card.startDate,
+      recurrenceAnchorDate: card.recurrenceAnchorDate,
+      recurrenceRule: card.recurrenceRule,
+      recurrenceTimezone: card.recurrenceTimezone,
+    });
+    const dueReminderAt = card.dueReminderCustom
+      ? customReminderForOccurrence(
+          nextDates.dueDate,
+          card.dueDateHasTime,
+          card.dueReminderCustom,
+        )
+      : card.dueDateHasTime && card.dueReminderMinutes !== null
+        ? new Date(
+            nextDates.dueDate.getTime() - card.dueReminderMinutes * 60_000,
+          )
+        : null;
+    const [updatedCard] = await tx
+      .update(cards)
+      .set({
+        dueDate: nextDates.dueDate,
+        startDate: nextDates.startDate,
+        dueReminderAt,
+        completed: false,
+        updatedAt: new Date(),
+      })
+      .where(eq(cards.id, card.id))
+      .returning({
+        id: cards.id,
+        publicId: cards.publicId,
+        title: cards.title,
+        description: cards.description,
+        dueDate: cards.dueDate,
+        startDate: cards.startDate,
+        completed: cards.completed,
+        dueDateHasTime: cards.dueDateHasTime,
+        dueReminderMinutes: cards.dueReminderMinutes,
+        dueReminderCustom: cards.dueReminderCustom,
+        dueReminderAt: cards.dueReminderAt,
+        recurrenceRule: cards.recurrenceRule,
+        recurrenceTimezone: cards.recurrenceTimezone,
+        recurrenceAnchorDate: cards.recurrenceAnchorDate,
+      });
+
+    if (!updatedCard) throw new Error("Unable to advance recurring card");
+
+    await tx.insert(cardActivities).values({
+      publicId: generateUID(),
+      type: "card.updated.recurrence.advanced",
+      cardId: card.id,
+      createdBy: input.createdBy,
+      fromDueDate: card.dueDate,
+      toDueDate: updatedCard.dueDate,
+      toDueDateHasTime: updatedCard.dueDateHasTime,
+      fromStartDate: card.startDate,
+      toStartDate: updatedCard.startDate,
+    });
+
+    await options?.afterAdvance?.(tx, updatedCard);
+
+    return {
+      card: updatedCard,
+      advanced: true as const,
+      previousDueDate: card.dueDate,
+      previousStartDate: card.startDate,
+    };
+  });
 
 export const updateCover = async (
   db: dbClient,
@@ -450,6 +637,15 @@ export const getByPublicId = async (db: dbClient, cardPublicId: string) => {
       description: true,
       listId: true,
       dueDate: true,
+      startDate: true,
+      completed: true,
+      dueDateHasTime: true,
+      dueReminderMinutes: true,
+      dueReminderCustom: true,
+      dueReminderAt: true,
+      recurrenceRule: true,
+      recurrenceTimezone: true,
+      recurrenceAnchorDate: true,
       archivedAt: true,
       deletedAt: true,
       coverColourCode: true,
@@ -461,6 +657,7 @@ export const getByPublicId = async (db: dbClient, cardPublicId: string) => {
         columns: {
           publicId: true,
           name: true,
+          boardId: true,
         },
       },
     },
@@ -494,6 +691,9 @@ export const bulkCreate = async (
     index: number;
     importId?: number;
     dueDate?: Date | null;
+    startDate?: Date | null;
+    completed?: boolean;
+    dueDateHasTime?: boolean;
     coverColourCode?: string | null;
     coverSize?: "normal" | "full";
   }[],
@@ -545,6 +745,9 @@ export const bulkCreate = async (
       cardNumber: number;
       importId?: number;
       dueDate: Date | null;
+      startDate: Date | null;
+      completed: boolean;
+      dueDateHasTime: boolean;
       coverColourCode: string | null;
       coverSize: "normal" | "full";
     }[] = [];
@@ -572,6 +775,9 @@ export const bulkCreate = async (
           cardNumber,
           importId: it.importId,
           dueDate: it.dueDate ?? null,
+          startDate: it.startDate ?? null,
+          completed: it.completed ?? false,
+          dueDateHasTime: it.dueDate ? (it.dueDateHasTime ?? false) : false,
           coverColourCode: it.coverColourCode ?? null,
           coverSize: it.coverSize ?? "normal",
         });
@@ -651,6 +857,15 @@ export const getWithListAndMembersByPublicId = async (
       title: true,
       description: true,
       dueDate: true,
+      startDate: true,
+      completed: true,
+      dueDateHasTime: true,
+      dueReminderMinutes: true,
+      dueReminderCustom: true,
+      dueReminderAt: true,
+      recurrenceRule: true,
+      recurrenceTimezone: true,
+      recurrenceAnchorDate: true,
       createdBy: true,
       cardNumber: true,
       listId: true,
@@ -696,9 +911,18 @@ export const getWithListAndMembersByPublicId = async (
               publicId: true,
               title: true,
               completed: true,
+              dueDate: true,
+              dueDateHasTime: true,
+              assigneeId: true,
             },
             where: isNull(checklistItems.deletedAt),
             orderBy: [asc(checklistItems.position), asc(checklistItems.id)],
+            with: {
+              assignee: {
+                columns: { publicId: true, email: true, status: true },
+                with: { user: { columns: { name: true } } },
+              },
+            },
           },
         },
       },
@@ -813,6 +1037,12 @@ export const reorder = async (
     updates?: CardFieldUpdates;
     actorUserId?: string;
   },
+  options?: {
+    afterReorder?: (
+      transaction: DbTransaction,
+      card: { publicId: string; dueReminderAt: Date | null },
+    ) => Promise<void>;
+  },
 ) => {
   return db.transaction(async (tx) => {
     // Writers take a shared lock on the card before resolving its board.
@@ -877,8 +1107,10 @@ export const reorder = async (
     await tx
       .update(cards)
       .set({
-        ...args.updates,
-        ...(args.updates && { updatedAt: new Date() }),
+        ...(args.updates && {
+          ...cardFieldValues(args.updates),
+          updatedAt: new Date(),
+        }),
         listId,
         position,
       })
@@ -891,9 +1123,20 @@ export const reorder = async (
         title: true,
         description: true,
         dueDate: true,
+        startDate: true,
+        completed: true,
+        dueDateHasTime: true,
+        dueReminderMinutes: true,
+        dueReminderCustom: true,
+        dueReminderAt: true,
+        recurrenceRule: true,
+        recurrenceTimezone: true,
+        recurrenceAnchorDate: true,
       },
       where: eq(cards.id, card.id),
     });
+
+    if (updatedCard) await options?.afterReorder?.(tx, updatedCard);
 
     return updatedCard;
   });

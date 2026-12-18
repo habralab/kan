@@ -19,6 +19,7 @@
   "dependencies": {
     "@kan/auth": "workspace:*",
     "@kan/db": "workspace:*",
+    "@kan/jobs": "workspace:*",
     "@kan/logger": "workspace:^",
     "@kan/server": "workspace:*",
     "@kan/shared": "workspace:^",

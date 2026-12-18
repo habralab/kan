@@ -150,7 +150,7 @@ export class ChecklistTools {
   @Tool({
     name: "update_checklist_item",
     description:
-      "Update a checklist item's title or completed state, or move it (index, afterItemPublicId or beforeItemPublicId), on behalf of the current user.",
+      "Update a checklist item's title, completed state, due date, or assignee, or move it (index, afterItemPublicId or beforeItemPublicId).",
     parameters: UpdateChecklistItemWithIdSchema,
   })
   @McpResponse(ChecklistItemResponseDto)

@@ -1,16 +1,18 @@
-import type { CardDetail } from "~/utils/cardCache";
 import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
-import { format, isBefore, isSameYear, startOfDay } from "date-fns";
+import { isSameYear } from "date-fns";
 import { HiOutlinePaperClip } from "react-icons/hi";
 import {
   HiBars3BottomLeft,
   HiChatBubbleLeft,
+  HiCheckCircle,
+  HiOutlineCheckCircle,
   HiOutlineClock,
   HiOutlinePlayCircle,
 } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
 
+import type { CardDetail } from "~/utils/cardCache";
 import Avatar from "~/components/Avatar";
 import Badge from "~/components/Badge";
 import CircularProgress from "~/components/CircularProgress";
@@ -19,6 +21,7 @@ import { useLocalisation } from "~/hooks/useLocalisation";
 import { useCardCoverDisplay } from "~/providers/card-cover-display";
 import { getContrastingTextColour } from "~/utils/cardCovers";
 import { getCardCoverImageAttributes } from "~/utils/cardCoverUrls";
+import { formatCardDate, getCardDeadlineState } from "~/utils/cardDates";
 import { getAvatarUrl } from "~/utils/helpers";
 import { formatDuration } from "~/utils/timeTracking";
 import { useCardCoverImage } from "./CardCoverImages";
@@ -37,6 +40,11 @@ const Card = ({
   comments,
   attachments,
   dueDate: dueDateIso,
+  startDate: startDateIso,
+  dueDateHasTime = false,
+  completed = false,
+  onToggleCompletion,
+  isCompletionPending = false,
   timeTrackingTotalSeconds,
   isTimerRunning,
   customFields = [],
@@ -74,6 +82,11 @@ const Card = ({
   comments: { publicId: string }[];
   attachments: { publicId: string }[];
   dueDate?: string | null;
+  startDate?: string | null;
+  dueDateHasTime?: boolean;
+  completed?: boolean;
+  onToggleCompletion?: () => void;
+  isCompletionPending?: boolean;
   timeTrackingTotalSeconds?: number;
   isTimerRunning?: boolean;
   customFields?: BoardCustomFields["definitions"];
@@ -95,8 +108,10 @@ const Card = ({
   } = useCardCoverImage(attachmentPublicId);
   const coverImage = getCardCoverImageAttributes(coverSources);
   const dueDate = dueDateIso ? new Date(dueDateIso) : null;
-  const showYear = dueDate ? !isSameYear(dueDate, new Date()) : false;
-  const isOverdue = dueDate ? isBefore(dueDate, startOfDay(new Date())) : false;
+  const startDate = startDateIso ? new Date(startDateIso) : null;
+  const deadlineState = dueDate
+    ? getCardDeadlineState({ dueDate, dueDateHasTime, completed })
+    : null;
   const cardSummary = summary ?? {
     hasDescription:
       (description?.replace(/<[^>]*>/g, "").trim().length ?? 0) > 0,
@@ -120,7 +135,7 @@ const Card = ({
             100,
         )
       : 0;
-  const hasDueDate = !!dueDate;
+  const hasCardDate = !!dueDate || !!startDate;
 
   const isFullColourCover =
     showCover && cover?.kind === "colour" && cover.size === "full";
@@ -218,22 +233,63 @@ const Card = ({
           {ticketNumber}
         </span>
       )}
-      <span
-        className={twMerge(
-          "relative z-[1] wrap-break-word",
-          isFullCover && "text-base font-semibold",
-          isFullImageCover && "text-white drop-shadow-sm",
+      <div className="pointer-events-none relative z-20 flex items-start gap-1.5">
+        {onToggleCompletion ? (
+          <button
+            type="button"
+            aria-label={
+              completed ? t`Mark card as incomplete` : t`Mark card as complete`
+            }
+            title={
+              completed ? t`Mark card as incomplete` : t`Mark card as complete`
+            }
+            disabled={isCompletionPending}
+            onClick={onToggleCompletion}
+            className={twMerge(
+              "pointer-events-auto relative flex w-4 flex-shrink-0 cursor-pointer items-center justify-center rounded-full text-light-700 transition-colors hover:text-green-600 focus-visible:ring-2 focus-visible:ring-light-700 focus-visible:outline-none disabled:cursor-not-allowed sm:opacity-0 sm:transition-opacity sm:group-focus-within:opacity-100 sm:group-hover:opacity-100 dark:text-dark-700 dark:hover:text-green-400 dark:focus-visible:ring-dark-700",
+              isFullCover ? "h-6" : "h-5",
+              completed &&
+                "text-green-600 opacity-100 sm:opacity-100 dark:text-green-400",
+              isFullImageCover &&
+                !completed &&
+                "text-white drop-shadow-sm hover:text-green-300",
+            )}
+          >
+            {completed ? (
+              <HiCheckCircle className="h-4 w-4" />
+            ) : (
+              <HiOutlineCheckCircle className="h-4 w-4" />
+            )}
+          </button>
+        ) : (
+          completed && (
+            <span
+              className={twMerge(
+                "flex w-4 flex-shrink-0 items-center justify-center",
+                isFullCover ? "h-6" : "h-5",
+              )}
+            >
+              <HiCheckCircle className="h-4 w-4 text-green-600 dark:text-green-400" />
+            </span>
+          )
         )}
-        style={
-          isFullColourCover
-            ? coverDisplay === "subdued"
-              ? undefined
-              : { color: getContrastingTextColour(cover.colourCode) }
-            : undefined
-        }
-      >
-        {title}
-      </span>
+        <span
+          className={twMerge(
+            "break-words",
+            isFullCover && "text-base font-semibold",
+            isFullImageCover && "text-white drop-shadow-sm",
+          )}
+          style={
+            isFullColourCover
+              ? coverDisplay === "subdued"
+                ? undefined
+                : { color: getContrastingTextColour(cover.colourCode) }
+              : undefined
+          }
+        >
+          {title}
+        </span>
+      </div>
       {!isFullCover && (
         <CustomFieldBadges
           definitions={customFields}
@@ -246,7 +302,7 @@ const Card = ({
         cardSummary.checklistItemCount > 0 ||
         cardSummary.hasDescription ||
         cardSummary.hasComments ||
-        hasDueDate ||
+        hasCardDate ||
         cardSummary.attachmentCount > 0 ||
         timeTrackingTotalSeconds ||
         isTimerRunning) ? (
@@ -260,28 +316,49 @@ const Card = ({
               />
             ))}
           </div>
-          <div className="mt-2 flex items-center justify-between gap-1">
-            <div className="flex items-center gap-2">
-              {cardSummary.hasDescription && (
-                <div className="flex items-center gap-1 text-light-800 dark:text-dark-800">
-                  <HiBars3BottomLeft className="h-4 w-4" />
-                </div>
+          {hasCardDate && (
+            <div
+              title={[
+                startDate && formatCardDate(startDate, { locale: dateLocale }),
+                dueDate &&
+                  formatCardDate(dueDate, {
+                    locale: dateLocale,
+                    includeTime: dueDateHasTime,
+                  }),
+              ]
+                .filter(Boolean)
+                .join(" – ")}
+              className={twMerge(
+                "mt-2 flex min-w-0 items-start gap-1",
+                deadlineState === "completed"
+                  ? "text-green-600 dark:text-green-400"
+                  : deadlineState === "overdue"
+                    ? "text-red-600 dark:text-red-400"
+                    : "text-light-800 dark:text-dark-800",
               )}
-              {dueDate && (
-                <div
-                  className={twMerge(
-                    "flex items-center gap-1",
-                    isOverdue
-                      ? "text-red-600 dark:text-red-400"
-                      : "text-light-800 dark:text-dark-800",
-                  )}
-                >
-                  <HiOutlineClock className="h-4 w-4" />
-                  <span className="text-[11px]">
-                    {format(dueDate, showYear ? "do MMM yyyy" : "do MMM", {
-                      locale: dateLocale,
-                    })}
-                  </span>
+            >
+              <HiOutlineClock className="mt-px h-4 w-4 shrink-0" />
+              <span className="min-w-0 text-[11px] leading-4 break-words">
+                {startDate &&
+                  formatCardDate(startDate, {
+                    locale: dateLocale,
+                    includeYear: !isSameYear(startDate, new Date()),
+                  })}
+                {startDate && dueDate && " – "}
+                {dueDate &&
+                  formatCardDate(dueDate, {
+                    locale: dateLocale,
+                    includeYear: !isSameYear(dueDate, new Date()),
+                    includeTime: dueDateHasTime,
+                  })}
+              </span>
+            </div>
+          )}
+          <div className="mt-2 flex items-center justify-between gap-1">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              {cardSummary.hasDescription && (
+                <div className="flex items-center gap-1 text-light-700 dark:text-dark-800">
+                  <HiBars3BottomLeft className="h-4 w-4" />
                 </div>
               )}
               {cardSummary.hasComments && (

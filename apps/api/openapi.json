@@ -643,6 +643,27 @@
             }
           },
           {
+            "name": "completed",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "name": "viewerTimeZone",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maxLength": 255,
+              "type": "string"
+            }
+          },
+          {
             "name": "type",
             "required": false,
             "in": "query",
@@ -796,6 +817,58 @@
           }
         ],
         "summary": "Delete a board",
+        "tags": [
+          "Boards"
+        ]
+      }
+    },
+    "/boards/{boardPublicId}/calendar-checklist-items": {
+      "get": {
+        "operationId": "getBoardCalendarChecklistItems",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CalendarChecklistItemDto_Output"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Get checklist items with dates for the board calendar",
         "tags": [
           "Boards"
         ]
@@ -1177,6 +1250,27 @@
                   }
                 ]
               }
+            }
+          },
+          {
+            "name": "completed",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "name": "viewerTimeZone",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maxLength": 255,
+              "type": "string"
             }
           }
         ],
@@ -8782,6 +8876,18 @@
                         "type": "number",
                         "nullable": true
                       },
+                      "startDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                        "nullable": true
+                      },
+                      "dueDateHasTime": {
+                        "type": "boolean"
+                      },
+                      "completed": {
+                        "type": "boolean"
+                      },
                       "dueDate": {
                         "type": "string",
                         "format": "date-time",
@@ -8844,6 +8950,54 @@
                                   "completed": {
                                     "type": "boolean"
                                   },
+                                  "dueDate": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                    "nullable": true
+                                  },
+                                  "dueDateHasTime": {
+                                    "type": "boolean"
+                                  },
+                                  "assignee": {
+                                    "type": "object",
+                                    "properties": {
+                                      "publicId": {
+                                        "type": "string"
+                                      },
+                                      "email": {
+                                        "type": "string"
+                                      },
+                                      "status": {
+                                        "type": "string",
+                                        "enum": [
+                                          "invited",
+                                          "active",
+                                          "removed",
+                                          "paused"
+                                        ]
+                                      },
+                                      "user": {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "nullable": true
+                                          }
+                                        },
+                                        "required": [
+                                          "name"
+                                        ],
+                                        "nullable": true
+                                      }
+                                    },
+                                    "required": [
+                                      "publicId",
+                                      "status",
+                                      "user"
+                                    ],
+                                    "nullable": true
+                                  },
                                   "index": {
                                     "type": "number"
                                   }
@@ -8852,6 +9006,9 @@
                                   "publicId",
                                   "title",
                                   "completed",
+                                  "dueDate",
+                                  "dueDateHasTime",
+                                  "assignee",
                                   "index"
                                 ]
                               }
@@ -9058,6 +9215,9 @@
                       "description",
                       "index",
                       "cardNumber",
+                      "startDate",
+                      "dueDateHasTime",
+                      "completed",
                       "dueDate",
                       "labelPublicIds",
                       "memberPublicIds",
@@ -9112,6 +9272,43 @@
           "members",
           "lists",
           "allLists"
+        ]
+      },
+      "CalendarChecklistItemDto_Output": {
+        "type": "object",
+        "properties": {
+          "publicId": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 12
+          },
+          "title": {
+            "type": "string"
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "dueDateHasTime": {
+            "type": "boolean"
+          },
+          "cardPublicId": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 12
+          }
+        },
+        "required": [
+          "publicId",
+          "title",
+          "completed",
+          "dueDate",
+          "dueDateHasTime",
+          "cardPublicId"
         ]
       },
       "ArchivedCardsDto_Output": {
@@ -9738,6 +9935,18 @@
                       "index": {
                         "type": "number"
                       },
+                      "startDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                        "nullable": true
+                      },
+                      "dueDateHasTime": {
+                        "type": "boolean"
+                      },
+                      "completed": {
+                        "type": "boolean"
+                      },
                       "dueDate": {
                         "type": "string",
                         "format": "date-time",
@@ -9793,6 +10002,54 @@
                                   "completed": {
                                     "type": "boolean"
                                   },
+                                  "dueDate": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                    "nullable": true
+                                  },
+                                  "dueDateHasTime": {
+                                    "type": "boolean"
+                                  },
+                                  "assignee": {
+                                    "type": "object",
+                                    "properties": {
+                                      "publicId": {
+                                        "type": "string"
+                                      },
+                                      "email": {
+                                        "type": "string"
+                                      },
+                                      "status": {
+                                        "type": "string",
+                                        "enum": [
+                                          "invited",
+                                          "active",
+                                          "removed",
+                                          "paused"
+                                        ]
+                                      },
+                                      "user": {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "nullable": true
+                                          }
+                                        },
+                                        "required": [
+                                          "name"
+                                        ],
+                                        "nullable": true
+                                      }
+                                    },
+                                    "required": [
+                                      "publicId",
+                                      "status",
+                                      "user"
+                                    ],
+                                    "nullable": true
+                                  },
                                   "index": {
                                     "type": "number"
                                   }
@@ -9801,6 +10058,9 @@
                                   "publicId",
                                   "title",
                                   "completed",
+                                  "dueDate",
+                                  "dueDateHasTime",
+                                  "assignee",
                                   "index"
                                 ]
                               }
@@ -9973,6 +10233,9 @@
                       "title",
                       "description",
                       "index",
+                      "startDate",
+                      "dueDateHasTime",
+                      "completed",
                       "dueDate",
                       "labelPublicIds",
                       "attachments",
@@ -10207,6 +10470,67 @@
       "CreateCardDto": {
         "type": "object",
         "properties": {
+          "startDate": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "Start date in ISO 8601, or null to clear it.",
+            "nullable": true
+          },
+          "dueDateHasTime": {
+            "description": "Include the deadline time. Supply dueDate when changing this setting.",
+            "type": "boolean"
+          },
+          "recurrenceRule": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekdays",
+              "weekly",
+              "monthly",
+              null
+            ],
+            "description": "How to advance a completed card. Use null to stop repeating.",
+            "nullable": true
+          },
+          "recurrenceTimezone": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "IANA timezone for the recurrence rule, for example Europe/Lisbon.",
+            "nullable": true
+          },
+          "dueReminderMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10080,
+            "description": "Minutes before a timed deadline. Use null to clear the reminder.",
+            "nullable": true
+          },
+          "dueReminderCustom": {
+            "type": "object",
+            "properties": {
+              "daysBefore": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 365
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+              },
+              "timezone": {
+                "type": "string",
+                "maxLength": 255
+              }
+            },
+            "required": [
+              "daysBefore",
+              "time",
+              "timezone"
+            ],
+            "description": "Send at a local time a specified number of days before the deadline. Use null to clear.",
+            "nullable": true
+          },
           "customFieldValues": {
             "description": "Initial custom field values. Use null to skip a field's default.",
             "maxItems": 50,
@@ -10390,6 +10714,70 @@
       "CardDetailDto_Output": {
         "type": "object",
         "properties": {
+          "startDate": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "nullable": true
+          },
+          "dueDateHasTime": {
+            "type": "boolean"
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "recurrenceRule": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekdays",
+              "weekly",
+              "monthly",
+              null
+            ],
+            "nullable": true
+          },
+          "recurrenceTimezone": {
+            "type": "string",
+            "maxLength": 255,
+            "nullable": true
+          },
+          "dueReminderMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10080,
+            "nullable": true
+          },
+          "dueReminderCustom": {
+            "type": "object",
+            "properties": {
+              "daysBefore": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 365
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+              },
+              "timezone": {
+                "type": "string",
+                "maxLength": 255
+              }
+            },
+            "required": [
+              "daysBefore",
+              "time",
+              "timezone"
+            ],
+            "nullable": true
+          },
+          "dueReminderAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "nullable": true
+          },
           "publicId": {
             "type": "string"
           },
@@ -10651,6 +11039,54 @@
                       "completed": {
                         "type": "boolean"
                       },
+                      "dueDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                        "nullable": true
+                      },
+                      "dueDateHasTime": {
+                        "type": "boolean"
+                      },
+                      "assignee": {
+                        "type": "object",
+                        "properties": {
+                          "publicId": {
+                            "type": "string"
+                          },
+                          "email": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "invited",
+                              "active",
+                              "removed",
+                              "paused"
+                            ]
+                          },
+                          "user": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "name"
+                            ],
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "publicId",
+                          "status",
+                          "user"
+                        ],
+                        "nullable": true
+                      },
                       "index": {
                         "type": "number"
                       }
@@ -10659,6 +11095,9 @@
                       "publicId",
                       "title",
                       "completed",
+                      "dueDate",
+                      "dueDateHasTime",
+                      "assignee",
                       "index"
                     ]
                   }
@@ -11030,6 +11469,14 @@
           }
         },
         "required": [
+          "startDate",
+          "dueDateHasTime",
+          "completed",
+          "recurrenceRule",
+          "recurrenceTimezone",
+          "dueReminderMinutes",
+          "dueReminderCustom",
+          "dueReminderAt",
           "publicId",
           "title",
           "description",
@@ -11050,6 +11497,71 @@
       "UpdateCardDto": {
         "type": "object",
         "properties": {
+          "startDate": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "Start date in ISO 8601, or null to clear it.",
+            "nullable": true
+          },
+          "dueDateHasTime": {
+            "description": "Include the deadline time. Supply dueDate when changing this setting.",
+            "type": "boolean"
+          },
+          "recurrenceRule": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekdays",
+              "weekly",
+              "monthly",
+              null
+            ],
+            "description": "How to advance a completed card. Use null to stop repeating.",
+            "nullable": true
+          },
+          "recurrenceTimezone": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "IANA timezone for the recurrence rule, for example Europe/Lisbon.",
+            "nullable": true
+          },
+          "dueReminderMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10080,
+            "description": "Minutes before a timed deadline. Use null to clear the reminder.",
+            "nullable": true
+          },
+          "dueReminderCustom": {
+            "type": "object",
+            "properties": {
+              "daysBefore": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 365
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+              },
+              "timezone": {
+                "type": "string",
+                "maxLength": 255
+              }
+            },
+            "required": [
+              "daysBefore",
+              "time",
+              "timezone"
+            ],
+            "description": "Send at a local time a specified number of days before the deadline. Use null to clear.",
+            "nullable": true
+          },
+          "completed": {
+            "description": "Mark the card as complete or incomplete. Complete a recurring card in a separate update.",
+            "type": "boolean"
+          },
           "title": {
             "description": "New card title.",
             "type": "string",
@@ -11383,6 +11895,21 @@
                   "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
                   "nullable": true
                 },
+                "toDueDateHasTime": {
+                  "type": "boolean"
+                },
+                "fromStartDate": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "nullable": true
+                },
+                "toStartDate": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "nullable": true
+                },
                 "fromList": {
                   "type": "object",
                   "properties": {
@@ -11581,6 +12108,9 @@
                 "toDescription",
                 "fromDueDate",
                 "toDueDate",
+                "toDueDateHasTime",
+                "fromStartDate",
+                "toStartDate",
                 "fromList",
                 "toList",
                 "label",
@@ -11630,6 +12160,54 @@
                 "completed": {
                   "type": "boolean"
                 },
+                "dueDate": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "nullable": true
+                },
+                "dueDateHasTime": {
+                  "type": "boolean"
+                },
+                "assignee": {
+                  "type": "object",
+                  "properties": {
+                    "publicId": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "invited",
+                        "active",
+                        "removed",
+                        "paused"
+                      ]
+                    },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "publicId",
+                    "status",
+                    "user"
+                  ],
+                  "nullable": true
+                },
                 "index": {
                   "type": "number",
                   "description": "Zero-based position in the checklist."
@@ -11639,6 +12217,9 @@
                 "publicId",
                 "title",
                 "completed",
+                "dueDate",
+                "dueDateHasTime",
+                "assignee",
                 "index"
               ]
             }
@@ -11690,12 +12271,63 @@
           },
           "completed": {
             "type": "boolean"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "nullable": true
+          },
+          "dueDateHasTime": {
+            "type": "boolean"
+          },
+          "assignee": {
+            "type": "object",
+            "properties": {
+              "publicId": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "invited",
+                  "active",
+                  "removed",
+                  "paused"
+                ]
+              },
+              "user": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "nullable": true
+              }
+            },
+            "required": [
+              "publicId",
+              "status",
+              "user"
+            ],
+            "nullable": true
           }
         },
         "required": [
           "publicId",
           "title",
-          "completed"
+          "completed",
+          "dueDate",
+          "dueDateHasTime",
+          "assignee"
         ]
       },
       "UpdateChecklistItemDto": {
@@ -11710,6 +12342,24 @@
           "completed": {
             "description": "Whether the item is done.",
             "type": "boolean"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "The item's due date in ISO 8601, or null to clear it.",
+            "nullable": true
+          },
+          "dueDateHasTime": {
+            "description": "Whether the due date specifies a time. Requires dueDate.",
+            "type": "boolean"
+          },
+          "assigneePublicId": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 12,
+            "description": "Public ID of a workspace member, or null to unassign.",
+            "nullable": true
           },
           "index": {
             "description": "Zero-based position within the checklist.",

@@ -4,7 +4,7 @@ import { t } from "@lingui/core/macro";
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { HiXMark } from "react-icons/hi2";
+import { HiCheckCircle, HiOutlineCheckCircle, HiXMark } from "react-icons/hi2";
 import { IoChevronForwardSharp } from "react-icons/io5";
 
 import { useAddCardLabel, useGetCard } from "@kan/api-client/hooks";
@@ -154,6 +154,14 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
         <DueDateSelector
           cardPublicId={cardId ?? ""}
           dueDate={card?.dueDate}
+          startDate={card?.startDate}
+          dueDateHasTime={card?.dueDateHasTime}
+          completed={card?.completed}
+          recurrenceRule={card?.recurrenceRule}
+          recurrenceTimezone={card?.recurrenceTimezone}
+          dueReminderMinutes={card?.dueReminderMinutes}
+          dueReminderCustom={card?.dueReminderCustom}
+          fixedPopover
           isLoading={!card}
           disabled={!canEdit}
         />
@@ -495,19 +503,47 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                     className="w-full space-y-6"
                   >
                     <div>
-                      <textarea
-                        id="title"
-                        {...register("title")}
-                        onBlur={canEdit ? handleSubmit(onSubmit) : undefined}
-                        rows={1}
-                        disabled={!canEdit}
-                        className={`block w-full resize-none overflow-hidden border-0 bg-transparent p-0 py-0 leading-relaxed font-bold text-neutral-900 focus:ring-0 sm:text-[1.2rem] dark:text-dark-1000 ${!canEdit ? "cursor-default" : ""}`}
-                        onInput={(e) => {
-                          const target = e.target as HTMLTextAreaElement;
-                          target.style.height = "auto";
-                          target.style.height = `${target.scrollHeight}px`;
-                        }}
-                      />
+                      <div className="flex items-start gap-2">
+                        {canEdit && !card.archivedAt ? (
+                          <button
+                            type="button"
+                            className="mt-1 flex shrink-0 rounded-full text-light-800 hover:text-green-600 focus-visible:ring-2 focus-visible:outline-none dark:text-dark-800 dark:hover:text-green-400"
+                            disabled={updateCard.isPending}
+                            aria-label={
+                              card.completed
+                                ? t`Mark card as incomplete`
+                                : t`Mark card as complete`
+                            }
+                            onClick={() =>
+                              updateCard.mutate({
+                                cardPublicId: card.publicId,
+                                completed: !card.completed,
+                              })
+                            }
+                          >
+                            {card.completed ? (
+                              <HiCheckCircle className="size-5 text-green-600 dark:text-green-400" />
+                            ) : (
+                              <HiOutlineCheckCircle className="size-5" />
+                            )}
+                          </button>
+                        ) : card.completed ? (
+                          <HiCheckCircle className="mt-1 size-5 shrink-0 text-green-600 dark:text-green-400" />
+                        ) : null}
+                        <textarea
+                          id="title"
+                          {...register("title")}
+                          onBlur={canEdit ? handleSubmit(onSubmit) : undefined}
+                          rows={1}
+                          disabled={!canEdit}
+                          className={`block w-full resize-none overflow-hidden border-0 bg-transparent p-0 py-0 leading-relaxed font-bold text-neutral-900 focus:ring-0 sm:text-[1.2rem] dark:text-dark-1000 ${!canEdit ? "cursor-default" : ""}`}
+                          onInput={(e) => {
+                            const target = e.target as HTMLTextAreaElement;
+                            target.style.height = "auto";
+                            target.style.height = `${target.scrollHeight}px`;
+                          }}
+                        />
+                      </div>
                     </div>
                   </form>
                 )}
@@ -565,6 +601,7 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                   />
                   <Checklists
                     checklists={card.checklists}
+                    workspaceMembers={workspaceMembers ?? []}
                     cardPublicId={cardId}
                     activeChecklistForm={activeChecklistForm}
                     setActiveChecklistForm={setActiveChecklistForm}

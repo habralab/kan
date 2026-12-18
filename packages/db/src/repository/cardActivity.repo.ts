@@ -15,7 +15,7 @@ export const getCount = async (db: dbClient) => {
 };
 
 export const create = async (
-  db: dbClient,
+  db: Pick<dbClient, "insert">,
   activityInput: {
     type: ActivityType;
     cardId: number;
@@ -35,6 +35,9 @@ export const create = async (
     toComment?: string;
     fromDueDate?: Date;
     toDueDate?: Date;
+    toDueDateHasTime?: boolean;
+    fromStartDate?: Date;
+    toStartDate?: Date;
     sourceBoardId?: number;
     attachmentId?: number;
   },
@@ -61,6 +64,9 @@ export const create = async (
       toComment: activityInput.toComment,
       fromDueDate: activityInput.fromDueDate,
       toDueDate: activityInput.toDueDate,
+      toDueDateHasTime: activityInput.toDueDateHasTime ?? false,
+      fromStartDate: activityInput.fromStartDate,
+      toStartDate: activityInput.toStartDate,
       sourceBoardId: activityInput.sourceBoardId,
       attachmentId: activityInput.attachmentId,
     })
@@ -70,7 +76,7 @@ export const create = async (
 };
 
 export const bulkCreate = async (
-  db: dbClient,
+  db: Pick<dbClient, "insert">,
   activityInputs: {
     type: ActivityType;
     cardId: number;
@@ -90,6 +96,9 @@ export const bulkCreate = async (
     toComment?: string;
     fromDueDate?: Date;
     toDueDate?: Date;
+    toDueDateHasTime?: boolean;
+    fromStartDate?: Date;
+    toStartDate?: Date;
     sourceBoardId?: number;
     attachmentId?: number;
   }[],
@@ -150,6 +159,9 @@ export const getPaginatedActivities = async (
       toDescription: true,
       fromDueDate: true,
       toDueDate: true,
+      toDueDateHasTime: true,
+      fromStartDate: true,
+      toStartDate: true,
     },
     where: and(
       eq(cardActivities.cardId, cardId),

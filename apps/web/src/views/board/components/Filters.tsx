@@ -3,6 +3,7 @@ import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";
 import {
+  HiOutlineCheckCircle,
   HiOutlineClock,
   HiOutlineSquare3Stack3D,
   HiOutlineTableCells,
@@ -93,6 +94,7 @@ const Filters = ({
           labels: [],
           lists: [],
           dueDate: [],
+          completion: [],
           customFields: [],
         },
       });
@@ -171,7 +173,21 @@ const Filters = ({
     },
   ];
 
+  const completion = formatToArray(router.query.completion);
+  const completionItems = [
+    {
+      key: "complete",
+      value: t`Complete`,
+      selected: completion.includes("complete"),
+    },
+    {
+      key: "incomplete",
+      value: t`Incomplete`,
+      selected: completion.includes("incomplete"),
+    },
+  ];
   const filterCounts = {
+    completion: completion.length,
     members: formatToArray(router.query.members).length,
     labels: formatToArray(router.query.labels).length,
     lists: formatToArray(router.query.lists).length,
@@ -314,6 +330,13 @@ const Filters = ({
       icon: <HiOutlineClock size={16} />,
       items: dueDateItems,
       selectedCount: filterCounts.dueDate,
+    },
+    {
+      key: "completion",
+      label: t`Completion`,
+      icon: <HiOutlineCheckCircle size={16} />,
+      items: completionItems,
+      selectedCount: filterCounts.completion,
     },
     ...(customFieldGroups.length > 0
       ? [

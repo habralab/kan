@@ -139,9 +139,7 @@ describe("ChecklistController", () => {
     expect(mockChecklistService.updateItem).toHaveBeenCalledWith({
       checklistItemPublicId: "item_12345",
       userId: "user_1",
-      title: undefined,
       completed: true,
-      index: undefined,
     });
   });
 

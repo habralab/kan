@@ -32,6 +32,7 @@ import {
   BoardSlugAvailabilityDto,
   BoardSlugAvailabilityQueryDto,
   BoardSummaryDto,
+  CalendarChecklistItemDto,
   CreateBoardDto,
   MoveBoardDto,
   UpdateBoardDto,
@@ -97,6 +98,23 @@ export class BoardController {
     return this.boardService.byId({
       boardPublicId,
       ...query,
+      userId: user.id,
+    });
+  }
+
+  @Get(":boardPublicId/calendar-checklist-items")
+  @ApiOperation({
+    operationId: "getBoardCalendarChecklistItems",
+    summary: "Get checklist items with dates for the board calendar",
+  })
+  @ApiParam({ name: "boardPublicId" })
+  @ZodResponse({ status: 200, type: [CalendarChecklistItemDto] })
+  async calendarChecklistItems(
+    @CurrentUser() user: User,
+    @Param("boardPublicId") boardPublicId: string,
+  ) {
+    return this.boardService.calendarChecklistItems({
+      boardPublicId,
       userId: user.id,
     });
   }

@@ -40,6 +40,7 @@ import {
 } from "@kan/server/utils/webhook";
 import { generateAttachmentUrl, normalizeDescription } from "@kan/shared/utils";
 
+import type { CardScheduleInput } from "./card-scheduling.js";
 import type { SetCardCoverDto } from "./dto/card-cover.dto.js";
 import { assertFound } from "../../common/assert-found.util.js";
 import { badCursorAs400 } from "../../common/pagination.js";
@@ -47,11 +48,18 @@ import { publishBoardChange } from "../../common/realtime.js";
 import { resolveSlot } from "../../common/resolve-slot.util.js";
 import { db } from "../../common/session.util.js";
 import { toJson } from "../../common/to-json.util.js";
+import { serializeChecklistItem } from "../checklist/dto/checklist.dto.js";
 import {
   CardCoverPreviewError,
   ensureCardCoverPreviews,
 } from "./card-cover-preview.js";
 import { formatCardCover } from "./card-cover.js";
+import {
+  enqueueCardReminder,
+  getReminderProducer,
+  isFutureReminder,
+  resolveCardSchedule,
+} from "./card-scheduling.js";
 
 const log = createLogger("card");
 const cardMoveBlockedMessage =
@@ -118,21 +126,23 @@ const resolveCardSlot = (
 
 @Injectable()
 export class CardService {
-  async create(input: {
-    title: string;
-    description: string;
-    listPublicId: string;
-    labelPublicIds: string[];
-    memberPublicIds: string[];
-    position: "start" | "end";
-    customFieldValues?: {
-      fieldPublicId: string;
-      value: CustomFieldValueInput | null;
-    }[];
-    dueDate?: Date | null;
-    userId: string;
-    userName: string;
-  }) {
+  async create(
+    input: Omit<CardScheduleInput, "completed"> & {
+      title: string;
+      description: string;
+      listPublicId: string;
+      labelPublicIds: string[];
+      memberPublicIds: string[];
+      position: "start" | "end";
+      customFieldValues?: {
+        fieldPublicId: string;
+        value: CustomFieldValueInput | null;
+      }[];
+      dueDate?: Date | null;
+      userId: string;
+      userName: string;
+    },
+  ) {
     const { userId } = input;
     const list = await listRepo.getWorkspaceAndListIdByListPublicId(
       db,
@@ -214,19 +224,39 @@ export class CardService {
       description ?? "",
     );
 
+    const schedule = resolveCardSchedule(input);
+    const reminderAt = schedule.dueReminderAt;
+    const producer = isFutureReminder(reminderAt)
+      ? await getReminderProducer()
+      : undefined;
     const newCard = await cardRepo
-      .create(db, {
-        title: input.title,
-        description,
-        createdBy: userId,
-        listId: list.id,
-        workspaceId: list.workspaceId,
-        position: input.position,
-        ...(input.customFieldValues && {
-          customFieldValues: input.customFieldValues,
-        }),
-        dueDate: input.dueDate ?? null,
-      })
+      .create(
+        db,
+        {
+          title: input.title,
+          description,
+          createdBy: userId,
+          listId: list.id,
+          workspaceId: list.workspaceId,
+          position: input.position,
+          ...(input.customFieldValues && {
+            customFieldValues: input.customFieldValues,
+          }),
+          dueDate: input.dueDate ?? null,
+          ...schedule,
+        },
+        producer
+          ? {
+              afterCreate: (transaction, card) =>
+                enqueueCardReminder(
+                  producer,
+                  transaction,
+                  card.publicId,
+                  reminderAt,
+                ),
+            }
+          : undefined,
+      )
       .catch(rethrowCustomFieldError);
 
     const newCardId = newCard.id;
@@ -821,6 +851,13 @@ export class CardService {
         },
       },
       attachments: attachmentsWithUrls,
+      checklists: result.checklists.map((checklist) => ({
+        ...checklist,
+        items: checklist.items.map((item) => ({
+          ...serializeChecklistItem(item, showEmails),
+          index: item.index,
+        })),
+      })),
       members: showEmails ? result.members : result.members.map(withoutEmail),
     });
   }
@@ -1032,18 +1069,20 @@ export class CardService {
     });
   }
 
-  async update(input: {
-    cardPublicId: string;
-    title?: string;
-    description?: string;
-    index?: number;
-    afterCardPublicId?: string;
-    beforeCardPublicId?: string;
-    listPublicId?: string;
-    dueDate?: Date | null;
-    userId: string;
-    userName: string;
-  }) {
+  async update(
+    input: CardScheduleInput & {
+      cardPublicId: string;
+      title?: string;
+      description?: string;
+      index?: number;
+      afterCardPublicId?: string;
+      beforeCardPublicId?: string;
+      listPublicId?: string;
+      dueDate?: Date | null;
+      userId: string;
+      userName: string;
+    },
+  ) {
     const { userId } = input;
     const card = await this.getEditableCard(input);
 
@@ -1119,17 +1158,39 @@ export class CardService {
       existingCard.id,
     );
 
-    let result:
-      | {
-          id: number;
-          title: string;
-          description: string | null;
-          publicId: string;
-          dueDate: Date | null;
-        }
-      | undefined;
-
     const previousDueDate = existingCard.dueDate;
+    const previousStartDate = existingCard.startDate;
+    const scheduleChanged = [
+      input.dueDate,
+      input.startDate,
+      input.dueDateHasTime,
+      input.dueReminderMinutes,
+      input.dueReminderCustom,
+      input.completed,
+      input.recurrenceRule,
+      input.recurrenceTimezone,
+    ].some((value) => value !== undefined);
+    const schedule = scheduleChanged
+      ? resolveCardSchedule(input, existingCard)
+      : {};
+    const dueDateChanged =
+      input.dueDate !== undefined &&
+      (previousDueDate?.getTime() !== input.dueDate?.getTime() ||
+        existingCard.dueDateHasTime !== schedule.dueDateHasTime);
+    const startDateChanged =
+      input.startDate !== undefined &&
+      previousStartDate?.getTime() !== input.startDate?.getTime();
+    const recurrenceChanged =
+      "recurrenceRule" in schedule &&
+      (schedule.recurrenceRule !== existingCard.recurrenceRule ||
+        schedule.recurrenceTimezone !== existingCard.recurrenceTimezone);
+    const recurringCompletion =
+      input.completed === true &&
+      !existingCard.completed &&
+      !!existingCard.recurrenceRule &&
+      !!previousDueDate;
+    let recurrenceAdvance:
+      { previousDueDate: Date; previousStartDate: Date | null } | undefined;
     const normalizedDescription =
       input.description !== undefined
         ? normalizeDescription(input.description)
@@ -1147,40 +1208,115 @@ export class CardService {
       );
 
     const updates =
-      input.title ||
-      normalizedDescription !== undefined ||
-      input.dueDate !== undefined
+      input.title || normalizedDescription !== undefined || scheduleChanged
         ? {
             title: input.title || undefined,
             description: normalizedDescription,
-            dueDate: input.dueDate,
+            ...schedule,
           }
         : undefined;
 
-    if (slot || newListId !== undefined) {
-      try {
-        result = await cardRepo.reorder(db, {
-          cardId: existingCard.id,
-          slot: slot ?? {},
-          newListId,
-          actorUserId: userId,
-          ...(updates && { updates }),
-        });
-      } catch (error) {
-        if (error instanceof cardRepo.CardMoveBlockedByTimeTrackingError)
-          throw new ConflictException(cardMoveBlockedMessage);
-        rethrowCustomFieldError(error);
+    let result: Awaited<ReturnType<typeof cardRepo.update>>;
+    if (recurringCompletion) {
+      if (
+        slot ||
+        newListId !== undefined ||
+        input.title !== undefined ||
+        input.description !== undefined ||
+        Object.keys(schedule).some((key) => key !== "completed")
+      )
+        throw new BadRequestException(
+          "Complete a recurring card separately from its other updates",
+        );
+
+      const producer =
+        existingCard.dueReminderMinutes != null ||
+        existingCard.dueReminderCustom != null
+          ? await getReminderProducer()
+          : undefined;
+      const completion = await cardRepo.completeRecurringOccurrence(
+        db,
+        {
+          cardPublicId: input.cardPublicId,
+          expectedDueDate: previousDueDate,
+          createdBy: userId,
+        },
+        producer
+          ? {
+              afterAdvance: (transaction, updated) =>
+                enqueueCardReminder(
+                  producer,
+                  transaction,
+                  updated.publicId,
+                  updated.dueReminderAt,
+                ),
+            }
+          : undefined,
+      );
+      if (completion && !completion.advanced) return this.byId(input);
+      if (completion?.advanced) {
+        result = completion.card;
+        recurrenceAdvance = completion;
       }
-    } else if (updates) {
-      result = await cardRepo.update(db, updates, {
-        cardPublicId: input.cardPublicId,
-      });
+    } else {
+      const reminderAt = schedule.dueReminderAt;
+      const producer =
+        isFutureReminder(reminderAt) &&
+        reminderAt.getTime() !== existingCard.dueReminderAt?.getTime()
+          ? await getReminderProducer()
+          : undefined;
+      if (slot || newListId !== undefined) {
+        try {
+          result = await cardRepo.reorder(
+            db,
+            {
+              cardId: existingCard.id,
+              slot: slot ?? {},
+              newListId,
+              actorUserId: userId,
+              ...(updates && { updates }),
+            },
+            producer
+              ? {
+                  afterReorder: (transaction, updated) =>
+                    enqueueCardReminder(
+                      producer,
+                      transaction,
+                      updated.publicId,
+                      updated.dueReminderAt,
+                    ),
+                }
+              : undefined,
+          );
+        } catch (error) {
+          if (error instanceof cardRepo.CardMoveBlockedByTimeTrackingError)
+            throw new ConflictException(cardMoveBlockedMessage);
+          rethrowCustomFieldError(error);
+        }
+      } else if (updates) {
+        const cardPublicId = input.cardPublicId;
+        result = producer
+          ? await db.transaction(async (transaction) => {
+              const updated = await cardRepo.update(transaction, updates, {
+                cardPublicId,
+              });
+              if (updated)
+                await enqueueCardReminder(
+                  producer,
+                  transaction,
+                  cardPublicId,
+                  updated.dueReminderAt,
+                );
+              return updated;
+            })
+          : await cardRepo.update(db, updates, { cardPublicId });
+      }
     }
 
     if (!result)
       throw new InternalServerErrorException(`Failed to update card`);
 
-    const activities = [];
+    const activities: Parameters<typeof cardActivityRepo.bulkCreate>[1] = [];
 
     if (input.title && existingCard.title !== input.title) {
       activities.push({
@@ -1212,10 +1348,7 @@ export class CardService {
       }
     }
 
-    if (
-      input.dueDate !== undefined &&
-      previousDueDate?.getTime() !== input.dueDate?.getTime()
-    ) {
+    if (dueDateChanged) {
       let activityType:
         | "card.updated.dueDate.added"
         | "card.updated.dueDate.updated"
@@ -1235,8 +1368,42 @@ export class CardService {
         createdBy: userId,
         fromDueDate: previousDueDate ?? undefined,
         toDueDate: input.dueDate ?? undefined,
+        toDueDateHasTime: schedule.dueDateHasTime,
       });
     }
+
+    if (startDateChanged) {
+      const type = !previousStartDate
+        ? "card.updated.startDate.added"
+        : !input.startDate
+          ? "card.updated.startDate.removed"
+          : "card.updated.startDate.updated";
+      activities.push({
+        type,
+        cardId: result.id,
+        createdBy: userId,
+        fromStartDate: previousStartDate ?? undefined,
+        toStartDate: input.startDate ?? undefined,
+      });
+    }
+    if (recurrenceChanged)
+      activities.push({
+        type: "card.updated.recurrence.updated" as const,
+        cardId: result.id,
+        createdBy: userId,
+      });
+    if (
+      !recurringCompletion &&
+      input.completed !== undefined &&
+      input.completed !== existingCard.completed
+    )
+      activities.push({
+        type: input.completed
+          ? ("card.updated.completed" as const)
+          : ("card.updated.uncompleted" as const),
+        cardId: result.id,
+        createdBy: userId,
+      });
 
     if (newListId && existingCard.listId !== newListId) {
       activities.push({
@@ -1289,12 +1456,42 @@ export class CardService {
         to: normalizedDescription,
       };
     }
-    if (
-      input.dueDate !== undefined &&
-      previousDueDate?.getTime() !== input.dueDate?.getTime()
-    ) {
-      webhookChanges.dueDate = { from: previousDueDate, to: input.dueDate };
+    if (recurrenceAdvance) {
+      webhookChanges.dueDate = {
+        from: recurrenceAdvance.previousDueDate,
+        to: result.dueDate,
+      };
+      if (
+        recurrenceAdvance.previousStartDate?.getTime() !==
+        result.startDate?.getTime()
+      )
+        webhookChanges.startDate = {
+          from: recurrenceAdvance.previousStartDate,
+          to: result.startDate,
+        };
+    } else {
+      if (dueDateChanged)
+        webhookChanges.dueDate = { from: previousDueDate, to: input.dueDate };
+      if (startDateChanged)
+        webhookChanges.startDate = {
+          from: previousStartDate,
+          to: input.startDate,
+        };
     }
+    if (recurrenceChanged)
+      webhookChanges.recurrenceRule = {
+        from: existingCard.recurrenceRule,
+        to: result.recurrenceRule,
+      };
+    if (
+      !recurringCompletion &&
+      input.completed !== undefined &&
+      input.completed !== existingCard.completed
+    )
+      webhookChanges.completed = {
+        from: existingCard.completed,
+        to: input.completed,
+      };
     // newList is set exactly when listPublicId was given and resolved.
     const movedToList =
       newList && existingCard.listId !== newList.id ? newList : undefined;
@@ -1620,6 +1817,11 @@ export class CardService {
         workspaceId: targetList.workspaceId,
         position: slot ?? "end",
         dueDate: sourceCard.dueDate ?? null,
+        startDate: sourceCard.startDate,
+        dueDateHasTime: sourceCard.dueDateHasTime,
+        recurrenceRule: sourceCard.recurrenceRule,
+        recurrenceTimezone: sourceCard.recurrenceTimezone,
+        recurrenceAnchorDate: sourceCard.recurrenceAnchorDate,
         ...(input.copyCustomFields !== false && {
           copyCustomFieldsFrom: {
             cardPublicId: input.cardPublicId,

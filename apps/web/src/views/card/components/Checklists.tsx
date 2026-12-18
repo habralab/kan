@@ -18,6 +18,8 @@ import { HiPlus, HiXMark } from "react-icons/hi2";
 
 import { useUpdateChecklistItem } from "@kan/api-client/hooks";
 
+import type { ChecklistAssignee } from "./ChecklistItemAssignee";
+import type { ChecklistItem } from "./ChecklistItemRow";
 import CircularProgress from "~/components/CircularProgress";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
@@ -25,13 +27,6 @@ import { useCardCache } from "~/utils/cardCache";
 import ChecklistNameInput from "./ChecklistNameInput";
 import NewChecklistItemForm from "./NewChecklistItemForm";
 import SortableChecklistItemRow from "./SortableChecklistItemRow";
-
-interface ChecklistItem {
-  publicId: string;
-  title: string;
-  completed: boolean;
-  clientId?: string;
-}
 
 interface Checklist {
   publicId: string;
@@ -41,6 +36,7 @@ interface Checklist {
 
 interface ChecklistsProps {
   checklists: Checklist[];
+  workspaceMembers?: ChecklistAssignee[];
   cardPublicId: string;
   activeChecklistForm?: string | null;
   setActiveChecklistForm?: (id: string | null) => void;
@@ -49,6 +45,7 @@ interface ChecklistsProps {
 
 export default function Checklists({
   checklists,
+  workspaceMembers,
   cardPublicId,
   activeChecklistForm,
   setActiveChecklistForm,
@@ -234,12 +231,8 @@ export default function Checklists({
                     {checklist.items.map((item) => (
                       <SortableChecklistItemRow
                         key={item.clientId ?? item.publicId}
-                        item={{
-                          publicId: item.publicId,
-                          title: item.title,
-                          completed: item.completed,
-                          clientId: item.clientId,
-                        }}
+                        item={item}
+                        workspaceMembers={workspaceMembers}
                         cardPublicId={cardPublicId}
                         onCreateNewItem={() =>
                           setActiveChecklistForm?.(checklist.publicId)

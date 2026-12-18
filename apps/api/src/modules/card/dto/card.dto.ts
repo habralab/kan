@@ -5,12 +5,17 @@ import { MAX_CUSTOM_FIELDS_PER_BOARD } from "@kan/db/repository/custom-field.rep
 import { memberStatuses } from "@kan/db/schema";
 
 import { nextCursor, paginationQuery } from "../../../common/pagination.js";
+import { ChecklistItemResponseSchema } from "../../checklist/dto/checklist.dto.js";
 import {
   customFieldDefinitionSchema,
   customFieldValueInputSchema,
   customFieldValueSchema,
 } from "../../custom-field/dto/custom-field.dto.js";
 import { cardCoverSchema } from "./card-cover.dto.js";
+import {
+  cardSchedulingDetailFields,
+  cardSchedulingInput,
+} from "./card-schedule.dto.js";
 
 const isoDate = z.iso.datetime();
 // Request due dates arrive as ISO strings; the service works with Dates.
@@ -51,6 +56,9 @@ const activityBase = {
   toDescription: z.string().nullable(),
   fromDueDate: isoDate.nullable(),
   toDueDate: isoDate.nullable(),
+  toDueDateHasTime: z.boolean(),
+  fromStartDate: isoDate.nullable(),
+  toStartDate: isoDate.nullable(),
   fromList: listRefSchema,
   toList: listRefSchema,
   label: z.object({ publicId: z.string(), name: z.string() }).nullable(),
@@ -58,6 +66,7 @@ const activityBase = {
 };
 
 export const CreateCardSchema = z.object({
+  ...cardSchedulingInput,
   customFieldValues: z
     .array(
       z.object({
@@ -102,6 +111,13 @@ export const PublicIdResponseSchema = z.object({ publicId: z.string() });
 export class PublicIdResponseDto extends createZodDto(PublicIdResponseSchema) {}
 
 export const UpdateCardSchema = z.object({
+  ...cardSchedulingInput,
+  completed: z
+    .boolean()
+    .optional()
+    .describe(
+      "Mark the card as complete or incomplete. Complete a recurring card in a separate update.",
+    ),
   title: z.string().min(1).max(2000).optional().describe("New card title."),
   description: z
     .string()
@@ -209,6 +225,7 @@ export const DuplicateCardSchema = z.object({
 export class DuplicateCardDto extends createZodDto(DuplicateCardSchema) {}
 
 export const CardDetailSchema = z.object({
+  ...cardSchedulingDetailFields,
   publicId: z.string(),
   title: z.string(),
   description: z.string().nullable(),
@@ -235,14 +252,7 @@ export const CardDetailSchema = z.object({
       publicId: z.string(),
       name: z.string(),
       index: z.number(),
-      items: z.array(
-        z.object({
-          publicId: z.string(),
-          title: z.string(),
-          completed: z.boolean(),
-          index: z.number(),
-        }),
-      ),
+      items: z.array(ChecklistItemResponseSchema.extend({ index: z.number() })),
     }),
   ),
   list: z.object({

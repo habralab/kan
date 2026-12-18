@@ -2,6 +2,7 @@ import {
   BadRequestException,
   Injectable,
   InternalServerErrorException,
+  NotFoundException,
 } from "@nestjs/common";
 
 import * as cardRepo from "@kan/db/repository/card.repo";
@@ -10,12 +11,14 @@ import * as checklistRepo from "@kan/db/repository/checklist.repo";
 import {
   assertBoardAccess,
   assertPermission,
+  canSeeMemberEmails,
 } from "@kan/server/utils/permissions";
 
 import { assertFound } from "../../common/assert-found.util.js";
 import { publishBoardChange } from "../../common/realtime.js";
 import { resolveSlot } from "../../common/resolve-slot.util.js";
 import { db } from "../../common/session.util.js";
+import { serializeChecklistItem } from "./dto/checklist.dto.js";
 
 @Injectable()
 export class ChecklistService {
@@ -33,13 +36,19 @@ export class ChecklistService {
       type: board.type,
     });
 
+    const items = await checklistRepo.getItemsByChecklistId(db, checklist.id);
+    const showEmails =
+      items.some((item) => item.assignee) &&
+      (await canSeeMemberEmails(db, input.userId, board.workspace.id));
+
     return {
       publicId: checklist.publicId,
       name: checklist.name,
       cardPublicId: checklist.card.publicId,
-      items: (await checklistRepo.getItemsByChecklistId(db, checklist.id)).map(
-        (item, index) => ({ ...item, index }),
-      ),
+      items: items.map((item, index) => ({
+        ...serializeChecklistItem(item, showEmails),
+        index,
+      })),
     };
   }
 
@@ -203,7 +212,7 @@ export class ChecklistService {
 
     publishBoardChange(checklist.card.list.board.id, checklist.card.publicId);
 
-    return item;
+    return serializeChecklistItem(item, false);
   }
 
   async updateItem(input: {
@@ -214,7 +223,14 @@ export class ChecklistService {
     index?: number;
     afterItemPublicId?: string;
     beforeItemPublicId?: string;
+    dueDate?: Date | null;
+    dueDateHasTime?: boolean;
+    assigneePublicId?: string | null;
   }) {
+    if (input.dueDateHasTime !== undefined && input.dueDate === undefined)
+      throw new BadRequestException(
+        "dueDate is required when dueDateHasTime is provided",
+      );
     if (
       [
         input.title,
@@ -222,10 +238,12 @@ export class ChecklistService {
         input.index,
         input.afterItemPublicId,
         input.beforeItemPublicId,
+        input.dueDate,
+        input.assigneePublicId,
       ].every((value) => value === undefined)
     )
       throw new BadRequestException(
-        "At least one of title, completed, index, afterItemPublicId or beforeItemPublicId must be provided",
+        "At least one of title, completed, index, afterItemPublicId, beforeItemPublicId, dueDate, or assigneePublicId must be provided",
       );
 
     const item = await assertFound(
@@ -269,22 +287,52 @@ export class ChecklistService {
     );
 
     const previousTitle = item.title;
+    let assignee = item.assignee;
+    let assigneeId: number | null | undefined;
 
-    let updatedItem;
-
-    if (input.title !== undefined || input.completed !== undefined) {
-      updatedItem = await checklistRepo.updateItemById(db, {
-        id: item.id,
-        title: input.title,
-        completed: input.completed,
-      });
+    if (input.assigneePublicId === null) {
+      assignee = null;
+      assigneeId = null;
+    } else if (input.assigneePublicId !== undefined) {
+      const member = await checklistRepo.getAssignableWorkspaceMember(
+        db,
+        workspaceId,
+        input.assigneePublicId,
+      );
+      if (!member)
+        throw new NotFoundException("Member not found in this workspace");
+      if (member.status !== "active" && member.status !== "invited")
+        throw new BadRequestException(
+          "Inactive members cannot be assigned to checklist items",
+        );
+      assignee = member;
+      assigneeId = member.id;
     }
 
-    if (slot)
-      updatedItem = await checklistRepo.reorderItem(db, {
-        itemId: item.id,
-        slot,
-      });
+    const showEmails =
+      !!assignee && (await canSeeMemberEmails(db, input.userId, workspaceId));
+    const changes =
+      input.title !== undefined ||
+      input.completed !== undefined ||
+      input.dueDate !== undefined ||
+      assigneeId !== undefined
+        ? {
+            title: input.title,
+            completed: input.completed,
+            dueDate: input.dueDate,
+            dueDateHasTime: input.dueDateHasTime ?? item.dueDateHasTime,
+            assigneeId,
+          }
+        : undefined;
+
+    const updatedItem = slot
+      ? await checklistRepo.reorderItem(db, {
+          itemId: item.id,
+          slot,
+          ...(changes && { changes }),
+        })
+      : changes &&
+        (await checklistRepo.updateItemById(db, { id: item.id, ...changes }));
 
     if (!updatedItem)
       throw new InternalServerErrorException("Failed to update checklist item");
@@ -310,12 +358,45 @@ export class ChecklistService {
       });
     }
 
+    if (
+      input.dueDate !== undefined &&
+      (item.dueDate?.getTime() !== updatedItem.dueDate?.getTime() ||
+        item.dueDateHasTime !== updatedItem.dueDateHasTime)
+    ) {
+      await activityRepo.create(db, {
+        type: !item.dueDate
+          ? "card.updated.checklist.item.dueDate.added"
+          : !updatedItem.dueDate
+            ? "card.updated.checklist.item.dueDate.removed"
+            : "card.updated.checklist.item.dueDate.updated",
+        cardId: item.checklist.cardId,
+        toTitle: updatedItem.title,
+        fromDueDate: item.dueDate ?? undefined,
+        toDueDate: updatedItem.dueDate ?? undefined,
+        toDueDateHasTime: updatedItem.dueDateHasTime,
+        createdBy: input.userId,
+      });
+    }
+
+    if (assigneeId !== undefined && assigneeId !== item.assigneeId) {
+      await activityRepo.create(db, {
+        type:
+          assigneeId === null
+            ? "card.updated.checklist.item.assignee.unassigned"
+            : "card.updated.checklist.item.assignee.assigned",
+        cardId: item.checklist.cardId,
+        toTitle: updatedItem.title,
+        workspaceMemberId: assigneeId ?? item.assigneeId ?? undefined,
+        createdBy: input.userId,
+      });
+    }
+
     publishBoardChange(
       item.checklist.card.list.board.id,
       item.checklist.card.publicId,
     );
 
-    return updatedItem;
+    return serializeChecklistItem({ ...updatedItem, assignee }, showEmails);
   }
 
   async deleteItem(input: { checklistItemPublicId: string; userId: string }) {

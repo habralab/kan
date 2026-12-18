@@ -1,10 +1,11 @@
 import type { Locale as DateFnsLocale } from "date-fns";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { format, formatDistanceToNow, isSameYear } from "date-fns";
+import { formatDistanceToNow, isSameYear } from "date-fns";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   HiOutlineArrowLeft,
+  HiOutlineArrowPath,
   HiOutlineArrowRight,
   HiOutlineCheckCircle,
   HiOutlineClock,
@@ -28,6 +29,7 @@ import Avatar from "~/components/Avatar";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { usePopup } from "~/providers/popup";
 import { useCardCache } from "~/utils/cardCache";
+import { formatCardDate } from "~/utils/cardDates";
 import { getAvatarUrl } from "~/utils/helpers";
 import Comment from "./Comment";
 
@@ -66,6 +68,8 @@ const getActivityText = ({
   label,
   fromTitle,
   toDueDate,
+  toDueDateHasTime,
+  toStartDate,
   dateLocale,
   mergedLabels,
   attachmentName,
@@ -81,6 +85,8 @@ const getActivityText = ({
   fromTitle?: string | null;
   fromDueDate?: Date | null;
   toDueDate?: Date | null;
+  toDueDateHasTime?: boolean;
+  toStartDate?: Date | null;
   dateLocale: DateFnsLocale;
   mergedLabels?: string[];
   attachmentName?: string | null;
@@ -142,6 +148,18 @@ const getActivityText = ({
     "card.updated.dueDate.added": t`set the due date`,
     "card.updated.dueDate.updated": t`updated the due date`,
     "card.updated.dueDate.removed": t`removed the due date`,
+    "card.updated.checklist.item.dueDate.added": t`set a checklist item due date`,
+    "card.updated.checklist.item.dueDate.updated": t`updated a checklist item due date`,
+    "card.updated.checklist.item.dueDate.removed": t`removed a checklist item due date`,
+    "card.updated.checklist.item.assignee.assigned": t`assigned a checklist item`,
+    "card.updated.checklist.item.assignee.unassigned": t`unassigned a checklist item`,
+    "card.updated.completed": t`marked the card as complete`,
+    "card.updated.uncompleted": t`marked the card as incomplete`,
+    "card.updated.recurrence.updated": t`updated the recurrence schedule`,
+    "card.updated.recurrence.advanced": t`completed this occurrence`,
+    "card.updated.startDate.added": t`set the start date`,
+    "card.updated.startDate.updated": t`updated the start date`,
+    "card.updated.startDate.removed": t`removed the start date`,
     "card.updated.cover": t`changed the card cover`,
     "card.archived": t`archived the card`,
     "card.unarchived": t`unarchived the card`,
@@ -295,13 +313,31 @@ const getActivityText = ({
     );
   }
 
+  if (type === "card.updated.recurrence.advanced" && toDueDate) {
+    const formattedDate = formatCardDate(toDueDate, {
+      locale: dateLocale,
+      includeYear: !isSameYear(toDueDate, new Date()),
+      includeTime: toDueDateHasTime,
+    });
+    return (
+      <Trans>
+        completed this occurrence and moved the due date to{" "}
+        <TextHighlight>{formattedDate}</TextHighlight>
+      </Trans>
+    );
+  }
+
+  if (type === "card.updated.recurrence.updated") {
+    return <Trans>updated the recurrence schedule</Trans>;
+  }
+
   if (type === "card.updated.dueDate.added" && toDueDate) {
     const showYear = !isSameYear(toDueDate, new Date());
-    const formattedDate = format(
-      toDueDate,
-      showYear ? "do MMM yyyy" : "do MMM",
-      { locale: dateLocale },
-    );
+    const formattedDate = formatCardDate(toDueDate, {
+      locale: dateLocale,
+      includeYear: showYear,
+      includeTime: toDueDateHasTime,
+    });
     return (
       <Trans>
         changed the due date to <TextHighlight>{formattedDate}</TextHighlight>
@@ -311,11 +347,11 @@ const getActivityText = ({
 
   if (type === "card.updated.dueDate.updated" && toDueDate) {
     const showYear = !isSameYear(toDueDate, new Date());
-    const formattedDate = format(
-      toDueDate,
-      showYear ? "do MMM yyyy" : "do MMM",
-      { locale: dateLocale },
-    );
+    const formattedDate = formatCardDate(toDueDate, {
+      locale: dateLocale,
+      includeYear: showYear,
+      includeTime: toDueDateHasTime,
+    });
     return (
       <Trans>
         changed the due date to <TextHighlight>{formattedDate}</TextHighlight>
@@ -325,6 +361,25 @@ const getActivityText = ({
 
   if (type === "card.updated.dueDate.removed") {
     return <Trans>removed the due date</Trans>;
+  }
+
+  if (
+    (type === "card.updated.startDate.added" ||
+      type === "card.updated.startDate.updated") &&
+    toStartDate
+  ) {
+    return (
+      <Trans>
+        changed the start date to{" "}
+        <TextHighlight>
+          {formatCardDate(toStartDate, { locale: dateLocale })}
+        </TextHighlight>
+      </Trans>
+    );
+  }
+
+  if (type === "card.updated.startDate.removed") {
+    return <Trans>removed the start date</Trans>;
   }
 
   return baseText;
@@ -352,6 +407,18 @@ const ACTIVITY_ICON_MAP: Partial<Record<ActivityType, React.ReactNode | null>> =
     "card.updated.dueDate.added": <HiOutlineClock />,
     "card.updated.dueDate.updated": <HiOutlineClock />,
     "card.updated.dueDate.removed": <HiOutlineClock />,
+    "card.updated.checklist.item.dueDate.added": <HiOutlineClock />,
+    "card.updated.checklist.item.dueDate.updated": <HiOutlineClock />,
+    "card.updated.checklist.item.dueDate.removed": <HiOutlineClock />,
+    "card.updated.checklist.item.assignee.assigned": <HiOutlineUserPlus />,
+    "card.updated.checklist.item.assignee.unassigned": <HiOutlineUserMinus />,
+    "card.updated.completed": <HiOutlineCheckCircle />,
+    "card.updated.uncompleted": <HiOutlineCheckCircle />,
+    "card.updated.startDate.added": <HiOutlineClock />,
+    "card.updated.startDate.updated": <HiOutlineClock />,
+    "card.updated.startDate.removed": <HiOutlineClock />,
+    "card.updated.recurrence.updated": <HiOutlineArrowPath />,
+    "card.updated.recurrence.advanced": <HiOutlineArrowPath />,
     "card.updated.cover": <HiOutlineSwatch />,
     "card.archived": <HiOutlineInboxStack />,
     "card.unarchived": <HiOutlineInboxStack />,
@@ -401,6 +468,8 @@ const ActivityItems = ({
       fromTitle: activity.fromTitle ?? null,
       fromDueDate: activity.fromDueDate ? new Date(activity.fromDueDate) : null,
       toDueDate: activity.toDueDate ? new Date(activity.toDueDate) : null,
+      toDueDateHasTime: activity.toDueDateHasTime,
+      toStartDate: activity.toStartDate ? new Date(activity.toStartDate) : null,
       dateLocale,
       mergedLabels: (activity as ActivityWithMergedLabels).mergedLabels,
       attachmentName:

@@ -67,13 +67,19 @@ const NewChecklistItemForm = ({
             clientId: optimisticPublicId,
             title: vars.data.title,
             completed: false,
+            dueDate: null,
+            dueDateHasTime: false,
+            assignee: null,
+            index:
+              old.checklists.find((checklist) => checklist.publicId === checklistPublicId)
+                ?.items.length ?? 0,
           };
           const updatedChecklists = old.checklists.map((cl) =>
             cl.publicId === checklistPublicId
               ? { ...cl, items: [...cl.items, placeholder] }
               : cl,
           );
-          return { ...old, checklists: updatedChecklists } as typeof old;
+          return { ...old, checklists: updatedChecklists };
         });
 
         if (keepOpenRef.current) {

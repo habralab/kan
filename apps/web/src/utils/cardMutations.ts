@@ -1,4 +1,4 @@
-import type { CreateCardDto } from "@kan/api-client/hooks";
+import type { CreateCardDto, UpdateCardDto } from "@kan/api-client/hooks";
 import { createCard, updateCard } from "@kan/api-client/hooks";
 
 // Card create/update take a flat input (with Date due dates) so optimistic
@@ -7,7 +7,10 @@ import { createCard, updateCard } from "@kan/api-client/hooks";
 const toIso = (date: Date | null | undefined) =>
   date === undefined ? undefined : (date?.toISOString() ?? null);
 
-export interface UpdateCardInput {
+export interface UpdateCardInput extends Omit<
+  UpdateCardDto,
+  "dueDate" | "startDate"
+> {
   cardPublicId: string;
   title?: string;
   description?: string;
@@ -16,16 +19,27 @@ export interface UpdateCardInput {
   beforeCardPublicId?: string;
   listPublicId?: string;
   dueDate?: Date | null;
+  startDate?: Date | null;
 }
 
 export const updateCardFromInput = async ({
   cardPublicId,
   dueDate,
+  startDate,
   ...fields
 }: UpdateCardInput) =>
-  (await updateCard(cardPublicId, { ...fields, dueDate: toIso(dueDate) })).data;
+  (
+    await updateCard(cardPublicId, {
+      ...fields,
+      dueDate: toIso(dueDate),
+      startDate: toIso(startDate),
+    })
+  ).data;
 
-export interface CreateCardInput {
+export interface CreateCardInput extends Omit<
+  CreateCardDto,
+  "dueDate" | "startDate"
+> {
   title: string;
   description: string;
   listPublicId: string;
@@ -34,10 +48,18 @@ export interface CreateCardInput {
   position: "start" | "end";
   customFieldValues?: CreateCardDto["customFieldValues"];
   dueDate?: Date | null;
+  startDate?: Date | null;
 }
 
 export const createCardFromInput = async ({
   dueDate,
+  startDate,
   ...fields
 }: CreateCardInput) =>
-  (await createCard({ ...fields, dueDate: toIso(dueDate) })).data;
+  (
+    await createCard({
+      ...fields,
+      dueDate: toIso(dueDate),
+      startDate: toIso(startDate),
+    })
+  ).data;

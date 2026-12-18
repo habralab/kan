@@ -119,7 +119,7 @@ const assertCanCreateBoards = async (
 const TRELLO_BOARD_CONCURRENCY = 3;
 const TRELLO_COVER_CONCURRENCY = 2;
 const TRELLO_CARD_FIELDS =
-  "id,name,desc,idList,pos,due,labels,idChecklists,checkItemStates,cover,idAttachmentCover";
+  "id,name,desc,idList,pos,due,start,dueComplete,labels,idChecklists,checkItemStates,cover,idAttachmentCover";
 const TRELLO_TIMEOUT_MS = 30_000;
 const TRELLO_MAX_ATTEMPTS = 3;
 const TRELLO_ACTION_LIMIT = 1000;
@@ -247,6 +247,12 @@ const inBatches = async <T, R>(
       ...((await insert(items.slice(i, i + INSERT_BATCH_SIZE))) ?? []),
     );
   return inserted;
+};
+
+const parseTrelloDate = (value?: string | null) => {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
 };
 
 const byPos = (a: { pos?: number }, b: { pos?: number }) =>
@@ -441,6 +447,7 @@ const importTrelloBoard = (
         const publicId = cardPublicIds.get(card);
         if (!publicId) throw new Error("Missing imported card public ID");
         trelloCardIdByPublicId.set(publicId, card.id);
+        const dueDate = parseTrelloDate(card.due);
         cardsInsert.push({
           publicId,
           title: clip(
@@ -453,7 +460,10 @@ const importTrelloBoard = (
           workspaceId,
           index,
           importId,
-          dueDate: card.due ? new Date(card.due) : null,
+          dueDate,
+          startDate: parseTrelloDate(card.start),
+          dueDateHasTime: dueDate !== null,
+          completed: card.dueComplete === true,
           coverColourCode: getTrelloCoverColour(card.cover?.color),
           coverSize: card.cover?.size === "full" ? "full" : "normal",
         });
@@ -560,13 +570,18 @@ const importTrelloBoard = (
       // Sorted here as well as in the repo: a checklist can span two batches.
       return [...checklist.checkItems]
         .sort((a, b) => a.pos - b.pos)
-        .map((item) => ({
-          checklistId,
-          title: clip(item.name, CHECKLIST_ITEM_MAX),
-          createdBy: userId,
-          index: item.pos,
-          completed: item.state === "complete",
-        }));
+        .map((item) => {
+          const dueDate = parseTrelloDate(item.due);
+          return {
+            checklistId,
+            title: clip(item.name, CHECKLIST_ITEM_MAX),
+            createdBy: userId,
+            index: item.pos,
+            completed: item.state === "complete",
+            dueDate,
+            dueDateHasTime: dueDate !== null,
+          };
+        });
     });
     await inBatches(itemsToCreate, (batch) =>
       checklistRepo.bulkCreateItems(txDb, batch),

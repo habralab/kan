@@ -1,7 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
-import { format } from "date-fns";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { HiOutlinePaperClip } from "react-icons/hi";
@@ -24,20 +23,27 @@ import Editor from "~/components/Editor";
 import Input from "~/components/Input";
 import LabelIcon from "~/components/LabelIcon";
 import Toggle from "~/components/Toggle";
+import { useLocalisation } from "~/hooks/useLocalisation";
 import { useModalFormState } from "~/hooks/useModalFormState";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 import { useWorkspace } from "~/providers/workspace";
 import { getApiFieldError } from "~/utils/apiError";
 import { useBoardCache } from "~/utils/boardCache";
+import { formatCardDate } from "~/utils/cardDates";
 import { createCardFromInput } from "~/utils/cardMutations";
 import { formatMemberDisplayName, getAvatarUrl } from "~/utils/helpers";
 import { uploadFile } from "~/utils/uploadFile";
+import {
+  detectedTimeZone,
+  validCustomReminder,
+} from "../../card/components/reminder-custom";
+import { ReminderSelect } from "../../card/components/ReminderSelect";
 import { CustomFieldDraftInput } from "./custom-fields/custom-field-draft-input";
 
 type NewCardFormInput = CreateCardInput & {
   isCreateAnotherEnabled: boolean;
-  dueDate?: Date | null;
+  dueDateHasTime: boolean;
 };
 
 interface NewCardFormProps {
@@ -57,6 +63,7 @@ export function NewCardForm({
 }: NewCardFormProps) {
   const { showPopup } = usePopup();
   const { workspace } = useWorkspace();
+  const { dateLocale } = useLocalisation();
   const { closeModal, openModal, modalStates, clearModalState } = useModal();
 
   const boardCache = useBoardCache();
@@ -73,6 +80,11 @@ export function NewCardForm({
       isCreateAnotherEnabled: false,
       position: "start",
       dueDate: initialDueDate,
+      startDate: null,
+      dueDateHasTime: false,
+      dueReminderMinutes: null,
+      dueReminderCustom: null,
+      recurrenceRule: null,
     },
     resetOnClose: true,
   });
@@ -90,7 +102,14 @@ export function NewCardForm({
   const title = watch("title");
   const description = watch("description");
   const dueDate = watch("dueDate");
-  const [isDateSelectorOpen, setIsDateSelectorOpen] = useState(false);
+  const startDate = watch("startDate");
+  const dueDateHasTime = watch("dueDateHasTime");
+  const recurrenceRule = watch("recurrenceRule");
+  const dueReminderMinutes = watch("dueReminderMinutes") ?? null;
+  const dueReminderCustom = watch("dueReminderCustom") ?? null;
+  const [openDatePicker, setOpenDatePicker] = useState<"start" | "due" | null>(
+    null,
+  );
 
   // Files queued for upload after the card is created. Kept outside of
   // useModalFormState: File objects do not survive serialization.
@@ -155,6 +174,9 @@ export function NewCardForm({
               listId: 2,
               description: "",
               dueDate: args.dueDate?.toISOString() ?? null,
+              startDate: args.startDate?.toISOString() ?? null,
+              dueDateHasTime: !!args.dueDate && args.dueDateHasTime === true,
+              completed: false,
               cardNumber: null,
               cover: null,
               comments: [],
@@ -214,6 +236,11 @@ export function NewCardForm({
           isCreateAnotherEnabled,
           position,
           dueDate: null,
+          startDate: null,
+          dueDateHasTime: false,
+          dueReminderMinutes: null,
+          dueReminderCustom: null,
+          recurrenceRule: null,
         };
         reset(newFormState);
         saveFormState(newFormState);
@@ -297,6 +324,22 @@ export function NewCardForm({
   };
 
   const onSubmit = async (data: NewCardFormInput) => {
+    if (
+      data.dueDate &&
+      data.dueReminderCustom &&
+      !validCustomReminder(
+        data.dueDate,
+        data.dueDateHasTime,
+        data.dueReminderCustom,
+      )
+    ) {
+      showPopup({
+        header: t`Invalid reminder time`,
+        message: t`Choose a valid time zone and a reminder no later than the due time.`,
+        icon: "error",
+      });
+      return;
+    }
     const filesToUpload = pendingFiles;
     setPendingFiles([]);
 
@@ -310,6 +353,14 @@ export function NewCardForm({
         memberPublicIds: data.memberPublicIds,
         position: data.position,
         dueDate: data.dueDate ?? null,
+        startDate: data.startDate ?? null,
+        dueDateHasTime: !!data.dueDate && data.dueDateHasTime,
+        dueReminderMinutes:
+          data.dueDate && data.dueDateHasTime ? data.dueReminderMinutes : null,
+        dueReminderCustom: data.dueDate ? data.dueReminderCustom : null,
+        recurrenceRule: data.dueDate ? data.recurrenceRule : null,
+        recurrenceTimezone:
+          data.dueDate && data.recurrenceRule ? detectedTimeZone() : null,
         customFieldValues: data.customFieldValues,
       });
     } catch {
@@ -615,20 +666,59 @@ export function NewCardForm({
           <div className="relative w-fit">
             <button
               type="button"
-              onClick={() => setIsDateSelectorOpen(!isDateSelectorOpen)}
+              aria-expanded={openDatePicker === "start"}
+              onClick={() =>
+                setOpenDatePicker((picker) =>
+                  picker === "start" ? null : "start",
+                )
+              }
+              className="flex h-full w-full items-center rounded-md px-2 py-1 text-left text-xs text-light-900 ring-1 ring-light-500 ring-inset hover:bg-light-200 hover:text-light-1000 dark:text-dark-950 dark:ring-dark-600 dark:hover:bg-dark-300"
+            >
+              {startDate
+                ? formatCardDate(startDate, { locale: dateLocale })
+                : t`Start date`}
+            </button>
+            {openDatePicker === "start" && (
+              <>
+                <div
+                  className="fixed inset-0 z-10"
+                  onClick={() => setOpenDatePicker(null)}
+                />
+                <div className="absolute top-full left-0 z-20 mt-2 rounded-md border border-light-200 bg-light-50 shadow-lg dark:border-dark-200 dark:bg-dark-100">
+                  <DateSelector
+                    selectedDate={startDate ?? undefined}
+                    onDateSelect={(date) => setValue("startDate", date ?? null)}
+                    weekStartsOn={workspace.weekStartDay}
+                  />
+                </div>
+              </>
+            )}
+          </div>
+          <div className="relative w-fit">
+            <button
+              type="button"
+              aria-expanded={openDatePicker === "due"}
+              onClick={() =>
+                setOpenDatePicker((picker) => (picker === "due" ? null : "due"))
+              }
               className="flex h-full w-full items-center rounded-md px-2 py-1 text-left text-xs text-light-900 ring-1 ring-light-500 ring-inset hover:bg-light-200 hover:text-light-1000 dark:text-dark-950 dark:ring-dark-600 dark:hover:bg-dark-300"
             >
               {dueDate ? (
-                <span>{format(dueDate, "MMM d, yyyy")}</span>
+                <span>
+                  {formatCardDate(dueDate, {
+                    locale: dateLocale,
+                    includeTime: dueDateHasTime,
+                  })}
+                </span>
               ) : (
                 <>{t`Due date`}</>
               )}
             </button>
-            {isDateSelectorOpen && (
+            {openDatePicker === "due" && (
               <>
                 <div
                   className="fixed inset-0 z-10"
-                  onClick={() => setIsDateSelectorOpen(false)}
+                  onClick={() => setOpenDatePicker(null)}
                 />
                 <div
                   className="absolute top-full left-0 z-20 mt-2 rounded-md border border-light-200 bg-light-50 shadow-lg dark:border-dark-200 dark:bg-dark-100"
@@ -643,10 +733,58 @@ export function NewCardForm({
                     selectedDate={dueDate ?? undefined}
                     onDateSelect={(date) => {
                       setValue("dueDate", date ?? null);
-                      setIsDateSelectorOpen(false);
+                      if (!date) {
+                        setValue("dueDateHasTime", false);
+                        setValue("recurrenceRule", null);
+                        setValue("dueReminderMinutes", null);
+                        setValue("dueReminderCustom", null);
+                      }
                     }}
                     weekStartsOn={workspace.weekStartDay}
+                    showTime
+                    timeEnabled={dueDateHasTime}
+                    onTimeEnabledChange={(enabled) => {
+                      setValue("dueDateHasTime", enabled);
+                      if (!enabled) setValue("dueReminderMinutes", null);
+                    }}
                   />
+                  <label className="border-light-200 dark:border-dark-200 flex items-center justify-between gap-3 border-t px-4 py-3 text-sm">
+                    <span>{t`Repeat`}</span>
+                    <select
+                      disabled={!dueDate}
+                      value={recurrenceRule ?? ""}
+                      onChange={(event) =>
+                        setValue(
+                          "recurrenceRule",
+                          event.target.value === ""
+                            ? null
+                            : (event.target.value as NonNullable<
+                                NewCardFormInput["recurrenceRule"]
+                              >),
+                        )
+                      }
+                      className="border-light-300 bg-light-50 text-light-1000 dark:border-dark-300 dark:bg-dark-100 dark:text-dark-1000 rounded-md border px-2 py-1 text-sm"
+                    >
+                      <option value="">{t`Never`}</option>
+                      <option value="daily">{t`Daily`}</option>
+                      <option value="weekdays">{t`Weekdays`}</option>
+                      <option value="weekly">{t`Weekly`}</option>
+                      <option value="monthly">{t`Monthly`}</option>
+                    </select>
+                  </label>
+                  <div className="px-4 pb-4">
+                    <ReminderSelect
+                      value={dueReminderMinutes}
+                      custom={dueReminderCustom}
+                      enabled={!!dueDate}
+                      timeEnabled={dueDateHasTime}
+                      dueDate={dueDate}
+                      onChange={(value, custom) => {
+                        setValue("dueReminderMinutes", value);
+                        setValue("dueReminderCustom", custom);
+                      }}
+                    />
+                  </div>
                 </div>
               </>
             )}

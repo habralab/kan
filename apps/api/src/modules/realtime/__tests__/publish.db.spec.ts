@@ -49,6 +49,7 @@ const READS = {
     "bySlug",
     "checkSlugAvailability",
     "coverUrls",
+    "calendarChecklistItems",
     // Nobody is watching a board that doesn't exist yet.
     "create",
   ],

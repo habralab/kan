@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   Injectable,
   InternalServerErrorException,
@@ -12,6 +13,7 @@ import * as cardRepo from "@kan/db/repository/card.repo";
 import * as activityRepo from "@kan/db/repository/cardActivity.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
+import * as timeTrackingRepo from "@kan/db/repository/timeTracking.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import { createAvatarUrlResolver } from "@kan/server/utils/avatarUrls";
 import {
@@ -39,6 +41,9 @@ import {
 } from "../../common/realtime.js";
 import { db } from "../../common/session.util.js";
 import { toJson } from "../../common/to-json.util.js";
+
+const boardMoveBlockedMessage =
+  "Boards with time entries or active timers cannot be moved between workspaces";
 
 type WithIsoDueDates<B> = B extends { lists: (infer L)[] }
   ? Omit<B, "lists"> & {
@@ -620,6 +625,12 @@ export class BoardService {
     );
     await assertBoardAccess(db, userId, board);
 
+    const { hasWorklogs, hasActiveTimers } =
+      await timeTrackingRepo.getBoardTimeTrackingMoveBlockers(db, board.id);
+
+    if (hasWorklogs || hasActiveTimers)
+      throw new ConflictException(boardMoveBlockedMessage);
+
     // getByPublicId doesn't filter soft-deleted workspaces, so check deletedAt here.
     const targetWorkspace = await workspaceRepo.getByPublicId(
       db,
@@ -646,13 +657,15 @@ export class BoardService {
       slug = `${slug}-${generateUID()}`;
     }
 
-    await boardRepo.moveToWorkspace(
+    const moveResult = await boardRepo.moveToWorkspace(
       db,
       board.id,
       targetWorkspace.id,
       userId,
       slug,
     );
+
+    if (!moveResult.moved) throw new ConflictException(boardMoveBlockedMessage);
 
     publishBoardChange(board.id);
     // People who aren't in the new workspace lose access.

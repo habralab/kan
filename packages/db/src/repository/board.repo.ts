@@ -30,6 +30,8 @@ import {
   comments,
   labels,
   lists,
+  timeTrackingActiveTimers,
+  timeTrackingWorklogs,
   userBoardFavorites,
   workspaceMembers,
 } from "@kan/db/schema";
@@ -1211,6 +1213,31 @@ export const moveToWorkspace = async (
   newSlug?: string,
 ) => {
   return db.transaction(async (tx) => {
+    // Worklog and timer creation lock the board before using its workspace.
+    const [lockedBoard] = await tx
+      .select({ id: boards.id })
+      .from(boards)
+      .where(eq(boards.id, boardId))
+      .limit(1)
+      .for("update");
+
+    if (!lockedBoard) throw new Error("Failed to move board");
+
+    // Read both tables in one snapshot while a timer may become a worklog.
+    const [blocker] = await tx
+      .select({ id: timeTrackingWorklogs.id })
+      .from(timeTrackingWorklogs)
+      .where(eq(timeTrackingWorklogs.boardId, boardId))
+      .unionAll(
+        tx
+          .select({ id: timeTrackingActiveTimers.id })
+          .from(timeTrackingActiveTimers)
+          .where(eq(timeTrackingActiveTimers.boardId, boardId)),
+      )
+      .limit(1);
+
+    if (blocker) return { moved: false, reason: "time_tracking_data" } as const;
+
     const [updatedBoard] = await tx
       .update(boards)
       .set({
@@ -1292,7 +1319,7 @@ export const moveToWorkspace = async (
       userId: movedBy,
     });
 
-    return updatedBoard;
+    return { moved: true, board: updatedBoard } as const;
   });
 };
 

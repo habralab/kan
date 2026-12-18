@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   InternalServerErrorException,
   NotFoundException,
@@ -13,6 +14,7 @@ import * as cardCommentRepo from "@kan/db/repository/cardComment.repo";
 import * as checklistRepo from "@kan/db/repository/checklist.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
+import * as timeTrackingRepo from "@kan/db/repository/timeTracking.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import { createLogger } from "@kan/logger";
 import { mergeActivities } from "@kan/server/utils/activities";
@@ -42,6 +44,8 @@ import { db } from "../../common/session.util.js";
 import { toJson } from "../../common/to-json.util.js";
 
 const log = createLogger("card");
+const cardMoveBlockedMessage =
+  "Cards with time entries or active timers cannot be moved between boards";
 
 const withoutEmail = <T extends { email?: unknown }>({
   email: _email,
@@ -906,6 +910,17 @@ export class CardService {
       );
     }
 
+    if (newList && newList.boardId !== card.boardId) {
+      const { hasWorklogs, hasActiveTimers } =
+        await timeTrackingRepo.getCardTimeTrackingMoveBlockers(
+          db,
+          existingCard.id,
+        );
+
+      if (hasWorklogs || hasActiveTimers)
+        throw new ConflictException(cardMoveBlockedMessage);
+    }
+
     const slot = await resolveCardSlot(
       input,
       newListId ?? existingCard.listId,
@@ -939,29 +954,33 @@ export class CardService {
         normalizedDescription ?? "",
       );
 
-    if (
+    const updates =
       input.title ||
       normalizedDescription !== undefined ||
       input.dueDate !== undefined
-    ) {
-      result = await cardRepo.update(
-        db,
-        {
-          ...(input.title && { title: input.title }),
-          ...(normalizedDescription !== undefined && {
+        ? {
+            title: input.title || undefined,
             description: normalizedDescription,
-          }),
-          ...(input.dueDate !== undefined && { dueDate: input.dueDate }),
-        },
-        { cardPublicId: input.cardPublicId },
-      );
-    }
+            dueDate: input.dueDate,
+          }
+        : undefined;
 
     if (slot || newListId !== undefined) {
-      result = await cardRepo.reorder(db, {
-        cardId: existingCard.id,
-        slot: slot ?? {},
-        newListId: newListId,
+      try {
+        result = await cardRepo.reorder(db, {
+          cardId: existingCard.id,
+          slot: slot ?? {},
+          newListId,
+          ...(updates && { updates }),
+        });
+      } catch (error) {
+        if (error instanceof cardRepo.CardMoveBlockedByTimeTrackingError)
+          throw new ConflictException(cardMoveBlockedMessage);
+        throw error;
+      }
+    } else if (updates) {
+      result = await cardRepo.update(db, updates, {
+        cardPublicId: input.cardPublicId,
       });
     }
 

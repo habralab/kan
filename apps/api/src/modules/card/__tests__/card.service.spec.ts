@@ -8,6 +8,7 @@ import * as cardCommentRepo from "@kan/db/repository/cardComment.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
 import { InvalidCursorError } from "@kan/db/repository/pagination";
+import * as timeTrackingRepo from "@kan/db/repository/timeTracking.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import * as avatarUrls from "@kan/server/utils/avatarUrls";
 import * as notifications from "@kan/server/utils/notifications";
@@ -35,7 +36,7 @@ const list = {
   name: "To do",
   workspaceId: 1,
   boardId: 2,
-  boardType: "regular",
+  boardType: "regular" as const,
   boardPublicId: "board_123456",
   boardName: "Board",
 };
@@ -457,6 +458,13 @@ describe("CardService.update", () => {
 
   beforeEach(() => {
     stubDetail();
+    vi.spyOn(
+      timeTrackingRepo,
+      "getCardTimeTrackingMoveBlockers",
+    ).mockResolvedValue({
+      hasWorklogs: false,
+      hasActiveTimers: false,
+    });
     vi.spyOn(cardRepo, "getByPublicId").mockResolvedValue(existing);
   });
 
@@ -520,6 +528,72 @@ describe("CardService.update", () => {
     expect(cardActivityRepo.bulkCreate).toHaveBeenCalledWith(
       expect.anything(),
       [expect.objectContaining({ type: "card.updated.dueDate.added" })],
+    );
+  });
+
+  it.each([
+    { hasWorklogs: true, hasActiveTimers: false },
+    { hasWorklogs: false, hasActiveTimers: true },
+  ])(
+    "rejects cross-board moves with blockers %o before writing",
+    async (blockers) => {
+      vi.spyOn(listRepo, "getByPublicId").mockResolvedValue({
+        ...list,
+        id: 8,
+        boardId: 3,
+      });
+      vi.mocked(
+        timeTrackingRepo.getCardTimeTrackingMoveBlockers,
+      ).mockResolvedValue(blockers);
+      const update = vi.spyOn(cardRepo, "update");
+      const reorder = vi.spyOn(cardRepo, "reorder");
+
+      await expect(
+        service.update({
+          cardPublicId: "card_1234567",
+          listPublicId: "list_other12",
+          title: "New",
+          userId: "user_1",
+          userName: "Henry",
+        }),
+      ).rejects.toMatchObject({
+        status: 409,
+        message:
+          "Cards with time entries or active timers cannot be moved between boards",
+      });
+      expect(update).not.toHaveBeenCalled();
+      expect(reorder).not.toHaveBeenCalled();
+    },
+  );
+
+  it("returns a conflict if time tracking data appears before the move", async () => {
+    vi.spyOn(listRepo, "getByPublicId").mockResolvedValue({
+      ...list,
+      id: 8,
+      boardId: 3,
+    });
+    const update = vi.spyOn(cardRepo, "update");
+    const reorder = vi
+      .spyOn(cardRepo, "reorder")
+      .mockRejectedValue(new cardRepo.CardMoveBlockedByTimeTrackingError());
+
+    await expect(
+      service.update({
+        cardPublicId: "card_1234567",
+        listPublicId: "list_other12",
+        title: "New",
+        userId: "user_1",
+        userName: "Henry",
+      }),
+    ).rejects.toMatchObject({
+      status: 409,
+      message:
+        "Cards with time entries or active timers cannot be moved between boards",
+    });
+    expect(update).not.toHaveBeenCalled();
+    expect(reorder).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ updates: { title: "New" } }),
     );
   });
 

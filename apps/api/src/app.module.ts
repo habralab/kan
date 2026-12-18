@@ -29,6 +29,7 @@ import { PermissionModule } from "./modules/permission/permission.module.js";
 import { RealtimeModule } from "./modules/realtime/realtime.module.js";
 import { SessionModule } from "./modules/session/session.module.js";
 import { StatsModule } from "./modules/stats/stats.module.js";
+import { TimeTrackingModule } from "./modules/time-tracking/time-tracking.module.js";
 import { UserModule } from "./modules/user/user.module.js";
 import { WebhookModule } from "./modules/webhook/webhook.module.js";
 import { WorkspaceModule } from "./modules/workspace/workspace.module.js";
@@ -53,6 +54,7 @@ import { WorkspaceModule } from "./modules/workspace/workspace.module.js";
     RealtimeModule,
     SessionModule,
     StatsModule,
+    TimeTrackingModule,
     UserModule,
     WebhookModule,
     WorkspaceModule,

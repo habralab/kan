@@ -24,6 +24,8 @@ import {
   checklists,
   labels,
   lists,
+  timeTrackingActiveTimers,
+  timeTrackingWorklogs,
   workspaceMembers,
   workspaces,
 } from "@kan/db/schema";
@@ -279,13 +281,15 @@ export const bulkCreateCardWorkspaceMemberRelationships = async (
   return result;
 };
 
+interface CardFieldUpdates {
+  title?: string;
+  description?: string | null;
+  dueDate?: Date | null;
+}
+
 export const update = async (
   db: dbClient,
-  cardInput: {
-    title?: string;
-    description?: string | null;
-    dueDate?: Date | null;
-  },
+  cardInput: CardFieldUpdates,
   args: {
     cardPublicId: string;
   },
@@ -651,36 +655,74 @@ export const getWithListAndMembersByPublicId = async (
   return formattedResult;
 };
 
+export class CardMoveBlockedByTimeTrackingError extends Error {
+  constructor() {
+    super("TIME_TRACKING_DATA");
+    this.name = "CardMoveBlockedByTimeTrackingError";
+  }
+}
+
 export const reorder = async (
   db: dbClient,
   args: {
     newListId: number | undefined;
     slot: Slot;
     cardId: number;
+    updates?: CardFieldUpdates;
   },
 ) => {
   return db.transaction(async (tx) => {
-    const card = await tx.query.cards.findFirst({
-      columns: { id: true, listId: true },
-      where: and(eq(cards.id, args.cardId), activeCard),
-    });
+    // Writers take a shared lock on the card before resolving its board.
+    const [card] = await tx
+      .select({ id: cards.id, listId: cards.listId })
+      .from(cards)
+      .where(and(eq(cards.id, args.cardId), activeCard))
+      .limit(1)
+      .for("update");
 
     if (!card) throw new Error(`Card not found for ID ${args.cardId}`);
 
     const listId = args.newListId ?? card.listId;
 
-    if (args.newListId) {
-      const list = await tx.query.lists.findFirst({
-        columns: { id: true },
-        where: and(eq(lists.id, args.newListId), isNull(lists.deletedAt)),
-      });
+    if (args.newListId !== undefined) {
+      const moveLists = await tx
+        .select({
+          id: lists.id,
+          boardId: lists.boardId,
+          deletedAt: lists.deletedAt,
+        })
+        .from(lists)
+        .where(inArray(lists.id, [card.listId, listId]));
+      const target = moveLists.find((list) => list.id === listId);
+      const source = moveLists.find((list) => list.id === card.listId);
 
-      if (!list) throw new Error(`List not found for ID ${args.newListId}`);
+      if (!target || target.deletedAt)
+        throw new Error(`List not found for ID ${listId}`);
+      if (!source) throw new Error(`List not found for ID ${card.listId}`);
+
+      if (source.boardId !== target.boardId) {
+        // Read both tables in one snapshot while a timer may become a worklog.
+        const [blocker] = await tx
+          .select({ id: timeTrackingWorklogs.id })
+          .from(timeTrackingWorklogs)
+          .where(eq(timeTrackingWorklogs.cardId, card.id))
+          .unionAll(
+            tx
+              .select({ id: timeTrackingActiveTimers.id })
+              .from(timeTrackingActiveTimers)
+              .where(eq(timeTrackingActiveTimers.cardId, card.id)),
+          )
+          .limit(1);
+
+        if (blocker) throw new CardMoveBlockedByTimeTrackingError();
+      }
     }
 
     await tx
       .update(cards)
       .set({
+        ...args.updates,
+        ...(args.updates && { updatedAt: new Date() }),
         listId,
         position: generateKeyBetween(
           ...(await neighbours(tx, listId, args.slot, card.id)),

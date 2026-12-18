@@ -7,6 +7,7 @@ import * as cardRepo from "@kan/db/repository/card.repo";
 import * as activityRepo from "@kan/db/repository/cardActivity.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
+import * as timeTrackingRepo from "@kan/db/repository/timeTracking.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import * as avatarUrls from "@kan/server/utils/avatarUrls";
 import * as permissions from "@kan/server/utils/permissions";
@@ -325,6 +326,72 @@ describe("BoardService.move", () => {
     name: "Roadmap",
     isArchived: false,
   };
+
+  beforeEach(() => {
+    vi.spyOn(
+      timeTrackingRepo,
+      "getBoardTimeTrackingMoveBlockers",
+    ).mockResolvedValue({
+      hasWorklogs: false,
+      hasActiveTimers: false,
+    });
+  });
+
+  it.each([
+    { hasWorklogs: true, hasActiveTimers: false },
+    { hasWorklogs: false, hasActiveTimers: true },
+  ])(
+    "rejects moving a board with blockers %o before resolving the target",
+    async (blockers) => {
+      vi.spyOn(boardRepo, "getBoardForMove").mockResolvedValue(
+        movable as never,
+      );
+      vi.mocked(
+        timeTrackingRepo.getBoardTimeTrackingMoveBlockers,
+      ).mockResolvedValue(blockers);
+      const getTarget = vi.spyOn(workspaceRepo, "getByPublicId");
+      const moveRepo = vi.spyOn(boardRepo, "moveToWorkspace");
+
+      await expect(
+        service.move({
+          boardPublicId: "board_123456",
+          targetWorkspacePublicId: "workspace_target",
+          userId: "user_1",
+        }),
+      ).rejects.toMatchObject({
+        status: 409,
+        message:
+          "Boards with time entries or active timers cannot be moved between workspaces",
+      });
+      expect(getTarget).not.toHaveBeenCalled();
+      expect(moveRepo).not.toHaveBeenCalled();
+    },
+  );
+
+  it("returns a conflict if time tracking data appears before the move", async () => {
+    vi.spyOn(boardRepo, "getBoardForMove").mockResolvedValue(movable as never);
+    vi.spyOn(workspaceRepo, "getByPublicId").mockResolvedValue({
+      id: 3,
+      deletedAt: null,
+    } as never);
+    vi.spyOn(boardRepo, "isBoardSlugAvailable").mockResolvedValue(true);
+    vi.spyOn(boardRepo, "moveToWorkspace").mockResolvedValue({
+      moved: false,
+      reason: "time_tracking_data",
+    });
+
+    await expect(
+      service.move({
+        boardPublicId: "board_123456",
+        targetWorkspacePublicId: "workspace_target",
+        userId: "user_1",
+      }),
+    ).rejects.toMatchObject({
+      status: 409,
+      message:
+        "Boards with time entries or active timers cannot be moved between workspaces",
+    });
+  });
 
   it.each([
     [{ ...movable, type: "template" }, 400],

@@ -1460,6 +1460,11 @@ export const PermissionActionDtoPermission = {
   'member:invite': 'member:invite',
   'member:edit': 'member:edit',
   'member:remove': 'member:remove',
+  'worklog:view': 'worklog:view',
+  'worklog:create': 'worklog:create',
+  'worklog:edit': 'worklog:edit',
+  'worklog:delete': 'worklog:delete',
+  'worklog:manage': 'worklog:manage',
 } as const;
 
 export interface PermissionActionDto {
@@ -1954,6 +1959,1016 @@ export interface StatsDtoOutput {
   imports: number;
 }
 
+export interface GetSettingsResponseDtoOutput {
+  boardPublicId: string;
+  enabled: boolean;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  roundingIntervalSeconds: number;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  minimumDurationSeconds: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  activeTimerCount: number;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  canUpdate: boolean;
+}
+
+export interface UpdateSettingsInputDto {
+  enabled: boolean;
+}
+
+export interface UpdateSettingsResponseDtoOutput {
+  boardPublicId: string;
+  enabled: boolean;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  roundingIntervalSeconds: number;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  minimumDurationSeconds: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  activeTimerCount: number;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  canUpdate: boolean;
+}
+
+export type ListWorklogsResponseDtoOutputItemsItemEntryMethod = typeof ListWorklogsResponseDtoOutputItemsItemEntryMethod[keyof typeof ListWorklogsResponseDtoOutputItemsItemEntryMethod];
+
+
+export const ListWorklogsResponseDtoOutputItemsItemEntryMethod = {
+  manual: 'manual',
+  timer: 'timer',
+  import: 'import',
+} as const;
+
+/**
+ * @nullable
+ */
+export type ListWorklogsResponseDtoOutputItemsItemTimer = {
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startedAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  stoppedAt: string;
+  timezone: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  rawElapsedSeconds: number;
+} | null;
+
+export type ListWorklogsResponseDtoOutputItemsItemMemberStatus = typeof ListWorklogsResponseDtoOutputItemsItemMemberStatus[keyof typeof ListWorklogsResponseDtoOutputItemsItemMemberStatus];
+
+
+export const ListWorklogsResponseDtoOutputItemsItemMemberStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type ListWorklogsResponseDtoOutputItemsItemMember = {
+  publicId: string;
+  displayName: string;
+  /** @nullable */
+  email: string | null;
+  status: ListWorklogsResponseDtoOutputItemsItemMemberStatus;
+} | null;
+
+export type ListWorklogsResponseDtoOutputItemsItemCardList = {
+  publicId: string;
+  name: string;
+};
+
+/**
+ * @nullable
+ */
+export type ListWorklogsResponseDtoOutputItemsItemCard = {
+  publicId: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  cardNumber: number | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  deletedAt: string | null;
+  list: ListWorklogsResponseDtoOutputItemsItemCardList;
+} | null;
+
+export type ListWorklogsResponseDtoOutputItemsItem = {
+  publicId: string;
+  workDate: string;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  durationSeconds: number;
+  /** @nullable */
+  comment: string | null;
+  entryMethod: ListWorklogsResponseDtoOutputItemsItemEntryMethod;
+  /** @nullable */
+  timer: ListWorklogsResponseDtoOutputItemsItemTimer;
+  /** @nullable */
+  member: ListWorklogsResponseDtoOutputItemsItemMember;
+  /** @nullable */
+  card: ListWorklogsResponseDtoOutputItemsItemCard;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  /** @nullable */
+  createdByDisplayName: string | null;
+  /** @nullable */
+  updatedByDisplayName: string | null;
+  canEdit: boolean;
+  canDelete: boolean;
+};
+
+export interface ListWorklogsResponseDtoOutput {
+  items: ListWorklogsResponseDtoOutputItemsItem[];
+  /** @nullable */
+  nextCursor: string | null;
+}
+
+export type GetCardSummaryResponseDtoOutputMemberTotalsItemMemberStatus = typeof GetCardSummaryResponseDtoOutputMemberTotalsItemMemberStatus[keyof typeof GetCardSummaryResponseDtoOutputMemberTotalsItemMemberStatus];
+
+
+export const GetCardSummaryResponseDtoOutputMemberTotalsItemMemberStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type GetCardSummaryResponseDtoOutputMemberTotalsItemMember = {
+  publicId: string;
+  displayName: string;
+  /** @nullable */
+  email: string | null;
+  status: GetCardSummaryResponseDtoOutputMemberTotalsItemMemberStatus;
+} | null;
+
+export type GetCardSummaryResponseDtoOutputMemberTotalsItem = {
+  /** @nullable */
+  member: GetCardSummaryResponseDtoOutputMemberTotalsItemMember;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  durationSeconds: number;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  entryCount: number;
+};
+
+export interface GetCardSummaryResponseDtoOutput {
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  totalSeconds: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  entryCount: number;
+  memberTotals: GetCardSummaryResponseDtoOutputMemberTotalsItem[];
+  canCreate: boolean;
+  canStartTimer: boolean;
+  canManage: boolean;
+}
+
+export type GetBoardCardTotalsResponseDtoOutputItem = {
+  cardPublicId: string;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  totalSeconds: number;
+};
+
+export type GetBoardCardTotalsResponseDtoOutput = GetBoardCardTotalsResponseDtoOutputItem[];
+
+export type GetMemberOptionsResponseDtoOutputMembersItemStatus = typeof GetMemberOptionsResponseDtoOutputMembersItemStatus[keyof typeof GetMemberOptionsResponseDtoOutputMembersItemStatus];
+
+
+export const GetMemberOptionsResponseDtoOutputMembersItemStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+export type GetMemberOptionsResponseDtoOutputMembersItem = {
+  publicId: string;
+  displayName: string;
+  /** @nullable */
+  email: string | null;
+  status: GetMemberOptionsResponseDtoOutputMembersItemStatus;
+};
+
+export interface GetMemberOptionsResponseDtoOutput {
+  members: GetMemberOptionsResponseDtoOutputMembersItem[];
+  canManage: boolean;
+  defaultMemberPublicId: string;
+}
+
+export type GetReportOptionsResponseDtoOutputMembersItemStatus = typeof GetReportOptionsResponseDtoOutputMembersItemStatus[keyof typeof GetReportOptionsResponseDtoOutputMembersItemStatus];
+
+
+export const GetReportOptionsResponseDtoOutputMembersItemStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+export type GetReportOptionsResponseDtoOutputMembersItem = {
+  publicId: string;
+  displayName: string;
+  /** @nullable */
+  email: string | null;
+  status: GetReportOptionsResponseDtoOutputMembersItemStatus;
+};
+
+export type GetReportOptionsResponseDtoOutputCardsItem = {
+  publicId: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  cardNumber: number | null;
+  listPublicId: string;
+};
+
+export type GetReportOptionsResponseDtoOutputListsItem = {
+  publicId: string;
+  name: string;
+};
+
+export type GetReportOptionsResponseDtoOutputLabelsItem = {
+  publicId: string;
+  name: string;
+};
+
+export interface GetReportOptionsResponseDtoOutput {
+  members: GetReportOptionsResponseDtoOutputMembersItem[];
+  cards: GetReportOptionsResponseDtoOutputCardsItem[];
+  lists: GetReportOptionsResponseDtoOutputListsItem[];
+  labels: GetReportOptionsResponseDtoOutputLabelsItem[];
+}
+
+export type GetReportSummaryResponseDtoOutputGroupsItem = {
+  publicId: string;
+  label: string;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  durationSeconds: number;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  entryCount: number;
+};
+
+export interface GetReportSummaryResponseDtoOutput {
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  totalSeconds: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  entryCount: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  memberCount: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  cardCount: number;
+  groups: GetReportSummaryResponseDtoOutputGroupsItem[];
+}
+
+export type ListReportWorklogsResponseDtoOutputItemsItemEntryMethod = typeof ListReportWorklogsResponseDtoOutputItemsItemEntryMethod[keyof typeof ListReportWorklogsResponseDtoOutputItemsItemEntryMethod];
+
+
+export const ListReportWorklogsResponseDtoOutputItemsItemEntryMethod = {
+  manual: 'manual',
+  timer: 'timer',
+  import: 'import',
+} as const;
+
+/**
+ * @nullable
+ */
+export type ListReportWorklogsResponseDtoOutputItemsItemTimer = {
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startedAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  stoppedAt: string;
+  timezone: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  rawElapsedSeconds: number;
+} | null;
+
+export type ListReportWorklogsResponseDtoOutputItemsItemMemberStatus = typeof ListReportWorklogsResponseDtoOutputItemsItemMemberStatus[keyof typeof ListReportWorklogsResponseDtoOutputItemsItemMemberStatus];
+
+
+export const ListReportWorklogsResponseDtoOutputItemsItemMemberStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type ListReportWorklogsResponseDtoOutputItemsItemMember = {
+  publicId: string;
+  displayName: string;
+  /** @nullable */
+  email: string | null;
+  status: ListReportWorklogsResponseDtoOutputItemsItemMemberStatus;
+} | null;
+
+export type ListReportWorklogsResponseDtoOutputItemsItemCardList = {
+  publicId: string;
+  name: string;
+};
+
+/**
+ * @nullable
+ */
+export type ListReportWorklogsResponseDtoOutputItemsItemCard = {
+  publicId: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  cardNumber: number | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  deletedAt: string | null;
+  list: ListReportWorklogsResponseDtoOutputItemsItemCardList;
+} | null;
+
+export type ListReportWorklogsResponseDtoOutputItemsItemLabelsItem = {
+  publicId: string;
+  name: string;
+};
+
+export type ListReportWorklogsResponseDtoOutputItemsItem = {
+  publicId: string;
+  workDate: string;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  durationSeconds: number;
+  /** @nullable */
+  comment: string | null;
+  entryMethod: ListReportWorklogsResponseDtoOutputItemsItemEntryMethod;
+  /** @nullable */
+  timer: ListReportWorklogsResponseDtoOutputItemsItemTimer;
+  /** @nullable */
+  member: ListReportWorklogsResponseDtoOutputItemsItemMember;
+  /** @nullable */
+  card: ListReportWorklogsResponseDtoOutputItemsItemCard;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  /** @nullable */
+  createdByDisplayName: string | null;
+  /** @nullable */
+  updatedByDisplayName: string | null;
+  canEdit: boolean;
+  canDelete: boolean;
+  labels: ListReportWorklogsResponseDtoOutputItemsItemLabelsItem[];
+};
+
+export interface ListReportWorklogsResponseDtoOutput {
+  items: ListReportWorklogsResponseDtoOutputItemsItem[];
+  /** @nullable */
+  nextCursor: string | null;
+}
+
+export interface CreateWorklogInputDto {
+  /**
+     * @minLength 12
+     * @maxLength 12
+     */
+  workspaceMemberPublicId?: string;
+  workDate: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  durationSeconds: number;
+  /**
+     * @maxLength 10000
+     * @nullable
+     */
+  comment?: string | null;
+}
+
+export type CreateWorklogResponseDtoOutputEntryMethod = typeof CreateWorklogResponseDtoOutputEntryMethod[keyof typeof CreateWorklogResponseDtoOutputEntryMethod];
+
+
+export const CreateWorklogResponseDtoOutputEntryMethod = {
+  manual: 'manual',
+  timer: 'timer',
+  import: 'import',
+} as const;
+
+/**
+ * @nullable
+ */
+export type CreateWorklogResponseDtoOutputTimer = {
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startedAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  stoppedAt: string;
+  timezone: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  rawElapsedSeconds: number;
+} | null;
+
+export type CreateWorklogResponseDtoOutputMemberStatus = typeof CreateWorklogResponseDtoOutputMemberStatus[keyof typeof CreateWorklogResponseDtoOutputMemberStatus];
+
+
+export const CreateWorklogResponseDtoOutputMemberStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type CreateWorklogResponseDtoOutputMember = {
+  publicId: string;
+  displayName: string;
+  /** @nullable */
+  email: string | null;
+  status: CreateWorklogResponseDtoOutputMemberStatus;
+} | null;
+
+export type CreateWorklogResponseDtoOutputCardList = {
+  publicId: string;
+  name: string;
+};
+
+/**
+ * @nullable
+ */
+export type CreateWorklogResponseDtoOutputCard = {
+  publicId: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  cardNumber: number | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  deletedAt: string | null;
+  list: CreateWorklogResponseDtoOutputCardList;
+} | null;
+
+export interface CreateWorklogResponseDtoOutput {
+  publicId: string;
+  workDate: string;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  durationSeconds: number;
+  /** @nullable */
+  comment: string | null;
+  entryMethod: CreateWorklogResponseDtoOutputEntryMethod;
+  /** @nullable */
+  timer: CreateWorklogResponseDtoOutputTimer;
+  /** @nullable */
+  member: CreateWorklogResponseDtoOutputMember;
+  /** @nullable */
+  card: CreateWorklogResponseDtoOutputCard;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  /** @nullable */
+  createdByDisplayName: string | null;
+  /** @nullable */
+  updatedByDisplayName: string | null;
+  canEdit: boolean;
+  canDelete: boolean;
+}
+
+export interface UpdateWorklogInputDto {
+  /**
+     * @minLength 12
+     * @maxLength 12
+     */
+  workspaceMemberPublicId?: string;
+  workDate?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  durationSeconds?: number;
+  /**
+     * @maxLength 10000
+     * @nullable
+     */
+  comment?: string | null;
+}
+
+export type UpdateWorklogResponseDtoOutputEntryMethod = typeof UpdateWorklogResponseDtoOutputEntryMethod[keyof typeof UpdateWorklogResponseDtoOutputEntryMethod];
+
+
+export const UpdateWorklogResponseDtoOutputEntryMethod = {
+  manual: 'manual',
+  timer: 'timer',
+  import: 'import',
+} as const;
+
+/**
+ * @nullable
+ */
+export type UpdateWorklogResponseDtoOutputTimer = {
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startedAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  stoppedAt: string;
+  timezone: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  rawElapsedSeconds: number;
+} | null;
+
+export type UpdateWorklogResponseDtoOutputMemberStatus = typeof UpdateWorklogResponseDtoOutputMemberStatus[keyof typeof UpdateWorklogResponseDtoOutputMemberStatus];
+
+
+export const UpdateWorklogResponseDtoOutputMemberStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type UpdateWorklogResponseDtoOutputMember = {
+  publicId: string;
+  displayName: string;
+  /** @nullable */
+  email: string | null;
+  status: UpdateWorklogResponseDtoOutputMemberStatus;
+} | null;
+
+export type UpdateWorklogResponseDtoOutputCardList = {
+  publicId: string;
+  name: string;
+};
+
+/**
+ * @nullable
+ */
+export type UpdateWorklogResponseDtoOutputCard = {
+  publicId: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  cardNumber: number | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  deletedAt: string | null;
+  list: UpdateWorklogResponseDtoOutputCardList;
+} | null;
+
+export interface UpdateWorklogResponseDtoOutput {
+  publicId: string;
+  workDate: string;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  durationSeconds: number;
+  /** @nullable */
+  comment: string | null;
+  entryMethod: UpdateWorklogResponseDtoOutputEntryMethod;
+  /** @nullable */
+  timer: UpdateWorklogResponseDtoOutputTimer;
+  /** @nullable */
+  member: UpdateWorklogResponseDtoOutputMember;
+  /** @nullable */
+  card: UpdateWorklogResponseDtoOutputCard;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  /** @nullable */
+  createdByDisplayName: string | null;
+  /** @nullable */
+  updatedByDisplayName: string | null;
+  canEdit: boolean;
+  canDelete: boolean;
+}
+
+export interface DeleteWorklogResponseDtoOutput {
+  publicId: string;
+  deleted: boolean;
+}
+
+export type AugmentedZodDto = {
+  publicId: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startedAt: string;
+  startTimezone: string;
+  inaccessible: true;
+} | {
+  publicId: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startedAt: string;
+  startTimezone: string;
+  /** @nullable */
+  comment: string | null;
+  inaccessible: false;
+  card: {
+  publicId: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  cardNumber: number | null;
+};
+  board: {
+  publicId: string;
+  name: string;
+};
+  workspace: {
+  publicId: string;
+  name: string;
+};
+} | null;
+
+export interface StartTimerInputDto {
+  /** @maxLength 64 */
+  timezone: string;
+  /**
+     * @maxLength 10000
+     * @nullable
+     */
+  comment?: string | null;
+}
+
+export type StartTimerResponseDtoOutputTimer = {
+  publicId: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startedAt: string;
+  startTimezone: string;
+  inaccessible: true;
+} | {
+  publicId: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startedAt: string;
+  startTimezone: string;
+  /** @nullable */
+  comment: string | null;
+  inaccessible: false;
+  card: {
+  publicId: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  cardNumber: number | null;
+};
+  board: {
+  publicId: string;
+  name: string;
+};
+  workspace: {
+  publicId: string;
+  name: string;
+};
+};
+
+export type StartTimerResponseDtoOutputAutoStoppedWorklogEntryMethod = typeof StartTimerResponseDtoOutputAutoStoppedWorklogEntryMethod[keyof typeof StartTimerResponseDtoOutputAutoStoppedWorklogEntryMethod];
+
+
+export const StartTimerResponseDtoOutputAutoStoppedWorklogEntryMethod = {
+  manual: 'manual',
+  timer: 'timer',
+  import: 'import',
+} as const;
+
+/**
+ * @nullable
+ */
+export type StartTimerResponseDtoOutputAutoStoppedWorklogTimer = {
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startedAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  stoppedAt: string;
+  timezone: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  rawElapsedSeconds: number;
+} | null;
+
+export type StartTimerResponseDtoOutputAutoStoppedWorklogMemberStatus = typeof StartTimerResponseDtoOutputAutoStoppedWorklogMemberStatus[keyof typeof StartTimerResponseDtoOutputAutoStoppedWorklogMemberStatus];
+
+
+export const StartTimerResponseDtoOutputAutoStoppedWorklogMemberStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type StartTimerResponseDtoOutputAutoStoppedWorklogMember = {
+  publicId: string;
+  displayName: string;
+  /** @nullable */
+  email: string | null;
+  status: StartTimerResponseDtoOutputAutoStoppedWorklogMemberStatus;
+} | null;
+
+export type StartTimerResponseDtoOutputAutoStoppedWorklogCardList = {
+  publicId: string;
+  name: string;
+};
+
+/**
+ * @nullable
+ */
+export type StartTimerResponseDtoOutputAutoStoppedWorklogCard = {
+  publicId: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  cardNumber: number | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  deletedAt: string | null;
+  list: StartTimerResponseDtoOutputAutoStoppedWorklogCardList;
+} | null;
+
+/**
+ * @nullable
+ */
+export type StartTimerResponseDtoOutputAutoStoppedWorklog = {
+  publicId: string;
+  workDate: string;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  durationSeconds: number;
+  /** @nullable */
+  comment: string | null;
+  entryMethod: StartTimerResponseDtoOutputAutoStoppedWorklogEntryMethod;
+  /** @nullable */
+  timer: StartTimerResponseDtoOutputAutoStoppedWorklogTimer;
+  /** @nullable */
+  member: StartTimerResponseDtoOutputAutoStoppedWorklogMember;
+  /** @nullable */
+  card: StartTimerResponseDtoOutputAutoStoppedWorklogCard;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  /** @nullable */
+  createdByDisplayName: string | null;
+  /** @nullable */
+  updatedByDisplayName: string | null;
+  canEdit: boolean;
+  canDelete: boolean;
+} | null;
+
+export interface StartTimerResponseDtoOutput {
+  timer: StartTimerResponseDtoOutputTimer;
+  /** @nullable */
+  autoStoppedWorklog: StartTimerResponseDtoOutputAutoStoppedWorklog;
+  unchanged: boolean;
+}
+
+export type StopTimerResponseDtoOutputWorklogEntryMethod = typeof StopTimerResponseDtoOutputWorklogEntryMethod[keyof typeof StopTimerResponseDtoOutputWorklogEntryMethod];
+
+
+export const StopTimerResponseDtoOutputWorklogEntryMethod = {
+  manual: 'manual',
+  timer: 'timer',
+  import: 'import',
+} as const;
+
+/**
+ * @nullable
+ */
+export type StopTimerResponseDtoOutputWorklogTimer = {
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startedAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  stoppedAt: string;
+  timezone: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  rawElapsedSeconds: number;
+} | null;
+
+export type StopTimerResponseDtoOutputWorklogMemberStatus = typeof StopTimerResponseDtoOutputWorklogMemberStatus[keyof typeof StopTimerResponseDtoOutputWorklogMemberStatus];
+
+
+export const StopTimerResponseDtoOutputWorklogMemberStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type StopTimerResponseDtoOutputWorklogMember = {
+  publicId: string;
+  displayName: string;
+  /** @nullable */
+  email: string | null;
+  status: StopTimerResponseDtoOutputWorklogMemberStatus;
+} | null;
+
+export type StopTimerResponseDtoOutputWorklogCardList = {
+  publicId: string;
+  name: string;
+};
+
+/**
+ * @nullable
+ */
+export type StopTimerResponseDtoOutputWorklogCard = {
+  publicId: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  cardNumber: number | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  deletedAt: string | null;
+  list: StopTimerResponseDtoOutputWorklogCardList;
+} | null;
+
+/**
+ * @nullable
+ */
+export type StopTimerResponseDtoOutputWorklog = {
+  publicId: string;
+  workDate: string;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  durationSeconds: number;
+  /** @nullable */
+  comment: string | null;
+  entryMethod: StopTimerResponseDtoOutputWorklogEntryMethod;
+  /** @nullable */
+  timer: StopTimerResponseDtoOutputWorklogTimer;
+  /** @nullable */
+  member: StopTimerResponseDtoOutputWorklogMember;
+  /** @nullable */
+  card: StopTimerResponseDtoOutputWorklogCard;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  /** @nullable */
+  createdByDisplayName: string | null;
+  /** @nullable */
+  updatedByDisplayName: string | null;
+  canEdit: boolean;
+  canDelete: boolean;
+} | null;
+
+export interface StopTimerResponseDtoOutput {
+  stopped: boolean;
+  /** @nullable */
+  worklog: StopTimerResponseDtoOutputWorklog;
+}
+
+export interface DiscardTimerResponseDtoOutput {
+  discarded: boolean;
+}
+
 export type ApiErrorErrorsItem = {
   path?: unknown[];
   message?: string;
@@ -2169,6 +3184,101 @@ export const SearchWorkspaceType = {
   board: 'board',
   card: 'card',
 } as const;
+
+export type TimeTrackingListWorklogsParams = {
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  cursor?: string;
+  /**
+   * @minLength 12
+   * @maxLength 12
+   */
+  workspaceMemberPublicId?: string;
+  dateFrom?: string;
+  dateTo?: string;
+};
+
+export type TimeTrackingGetCardSummaryParams = {
+  dateFrom?: string;
+  dateTo?: string;
+};
+
+export type TimeTrackingGetReportSummaryParams = {
+  dateFrom?: string;
+  dateTo?: string;
+  /**
+   * @maxItems 100
+   * @items.minLength 12
+   * @items.maxLength 12
+   */
+  memberPublicIds?: string[];
+  /**
+   * @maxItems 100
+   * @items.minLength 12
+   * @items.maxLength 12
+   */
+  cardPublicIds?: string[];
+  /**
+   * @maxItems 100
+   * @items.minLength 12
+   * @items.maxLength 12
+   */
+  listPublicIds?: string[];
+  /**
+   * @maxItems 100
+   * @items.minLength 12
+   * @items.maxLength 12
+   */
+  labelPublicIds?: string[];
+  groupBy?: TimeTrackingGetReportSummaryGroupBy;
+};
+
+export type TimeTrackingGetReportSummaryGroupBy = typeof TimeTrackingGetReportSummaryGroupBy[keyof typeof TimeTrackingGetReportSummaryGroupBy];
+
+
+export const TimeTrackingGetReportSummaryGroupBy = {
+  member: 'member',
+  card: 'card',
+  list: 'list',
+} as const;
+
+export type TimeTrackingListReportWorklogsParams = {
+  dateFrom?: string;
+  dateTo?: string;
+  /**
+   * @maxItems 100
+   * @items.minLength 12
+   * @items.maxLength 12
+   */
+  memberPublicIds?: string[];
+  /**
+   * @maxItems 100
+   * @items.minLength 12
+   * @items.maxLength 12
+   */
+  cardPublicIds?: string[];
+  /**
+   * @maxItems 100
+   * @items.minLength 12
+   * @items.maxLength 12
+   */
+  listPublicIds?: string[];
+  /**
+   * @maxItems 100
+   * @items.minLength 12
+   * @items.maxLength 12
+   */
+  labelPublicIds?: string[];
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  cursor?: string;
+};
 
 export type HTTPStatusCode1xx = 100 | 101 | 102 | 103;
 export type HTTPStatusCode2xx = 200 | 201 | 202 | 203 | 204 | 205 | 206 | 207;
@@ -13703,3 +14813,1846 @@ export function useGetStats<TData = Awaited<ReturnType<typeof getStats>>, TError
 
   return withQueryKey(query, queryOptions.queryKey);
 }
+
+
+
+
+
+
+
+export type timeTrackingGetSettingsResponse200 = {
+  data: GetSettingsResponseDtoOutput
+  status: 200
+}
+
+export type timeTrackingGetSettingsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingGetSettingsResponseSuccess = (timeTrackingGetSettingsResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingGetSettingsResponseError = (timeTrackingGetSettingsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingGetSettingsUrl = (boardPublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/time-tracking/settings`
+}
+
+/**
+ * @summary Get board time tracking settings
+ */
+export const timeTrackingGetSettings = async (boardPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingGetSettingsResponseSuccess> => {
+
+  return customFetch<timeTrackingGetSettingsResponseSuccess>(getTimeTrackingGetSettingsUrl(boardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingGetSettingsQueryKey = (boardPublicId: string,) => {
+    return [
+    `/boards/${boardPublicId}/time-tracking/settings`
+    ] as const;
+    }
+
+
+export const getTimeTrackingGetSettingsQueryOptions = <TData = Awaited<ReturnType<typeof timeTrackingGetSettings>>, TError = ApiError>(boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetSettings>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getTimeTrackingGetSettingsQueryKey(boardPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof timeTrackingGetSettings>>> = ({ signal }) => timeTrackingGetSettings(boardPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetSettings>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type TimeTrackingGetSettingsQueryResult = NonNullable<Awaited<ReturnType<typeof timeTrackingGetSettings>>>
+export type TimeTrackingGetSettingsQueryError = ApiError
+
+
+/** @summary Get board time tracking settings */
+export function useTimeTrackingGetSettings<TData = Awaited<ReturnType<typeof timeTrackingGetSettings>>, TError = ApiError>(
+ boardPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetSettings>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingGetSettings>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingGetSettings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get board time tracking settings */
+export function useTimeTrackingGetSettings<TData = Awaited<ReturnType<typeof timeTrackingGetSettings>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetSettings>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingGetSettings>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingGetSettings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get board time tracking settings */
+export function useTimeTrackingGetSettings<TData = Awaited<ReturnType<typeof timeTrackingGetSettings>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetSettings>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get board time tracking settings */
+export function useTimeTrackingGetSettings<TData = Awaited<ReturnType<typeof timeTrackingGetSettings>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetSettings>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getTimeTrackingGetSettingsQueryOptions(boardPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type timeTrackingUpdateSettingsResponse200 = {
+  data: UpdateSettingsResponseDtoOutput
+  status: 200
+}
+
+export type timeTrackingUpdateSettingsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingUpdateSettingsResponseSuccess = (timeTrackingUpdateSettingsResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingUpdateSettingsResponseError = (timeTrackingUpdateSettingsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingUpdateSettingsUrl = (boardPublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/time-tracking/settings`
+}
+
+/**
+ * @summary Update board time tracking settings
+ */
+export const timeTrackingUpdateSettings = async (boardPublicId: string,
+    updateSettingsInputDto: UpdateSettingsInputDto, options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingUpdateSettingsResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<timeTrackingUpdateSettingsResponseSuccess>(getTimeTrackingUpdateSettingsUrl(boardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updateSettingsInputDto)
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingUpdateSettingsMutationKey = () => ['timeTrackingUpdateSettings'] as const;
+
+export const getTimeTrackingUpdateSettingsMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof timeTrackingUpdateSettings>>, TError,TimeTrackingUpdateSettingsMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof timeTrackingUpdateSettings>>, TError,TimeTrackingUpdateSettingsMutationVariables, TContext> => {
+
+const mutationKey = getTimeTrackingUpdateSettingsMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof timeTrackingUpdateSettings>>, TimeTrackingUpdateSettingsMutationVariables> = (props) => {
+          const {boardPublicId,data} = props ?? {};
+
+          return  timeTrackingUpdateSettings(boardPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TimeTrackingUpdateSettingsMutationResult = NonNullable<Awaited<ReturnType<typeof timeTrackingUpdateSettings>>>
+    export type TimeTrackingUpdateSettingsMutationBody = UpdateSettingsInputDto
+    export type TimeTrackingUpdateSettingsMutationError = ApiError
+    export type TimeTrackingUpdateSettingsMutationVariables = {boardPublicId: string;data: UpdateSettingsInputDto}
+
+    /** @summary Update board time tracking settings */
+export const useTimeTrackingUpdateSettings = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof timeTrackingUpdateSettings>>, TError,TimeTrackingUpdateSettingsMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof timeTrackingUpdateSettings>>,
+        TError,
+        TimeTrackingUpdateSettingsMutationVariables,
+        TContext
+      > => {
+      return useMutation(getTimeTrackingUpdateSettingsMutationOptions(options), queryClient);
+    }
+
+export type timeTrackingListWorklogsResponse200 = {
+  data: ListWorklogsResponseDtoOutput
+  status: 200
+}
+
+export type timeTrackingListWorklogsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingListWorklogsResponseSuccess = (timeTrackingListWorklogsResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingListWorklogsResponseError = (timeTrackingListWorklogsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingListWorklogsUrl = (cardPublicId: string,
+    params?: TimeTrackingListWorklogsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/cards/${cardPublicId}/time-tracking/worklogs?${stringifiedParams}` : `/cards/${cardPublicId}/time-tracking/worklogs`
+}
+
+/**
+ * @summary List time entries for a card
+ */
+export const timeTrackingListWorklogs = async (cardPublicId: string,
+    params?: TimeTrackingListWorklogsParams, options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingListWorklogsResponseSuccess> => {
+
+  return customFetch<timeTrackingListWorklogsResponseSuccess>(getTimeTrackingListWorklogsUrl(cardPublicId,params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingListWorklogsQueryKey = (cardPublicId: string,
+    params?: TimeTrackingListWorklogsParams,) => {
+    return [
+    `/cards/${cardPublicId}/time-tracking/worklogs`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getTimeTrackingListWorklogsQueryOptions = <TData = Awaited<ReturnType<typeof timeTrackingListWorklogs>>, TError = ApiError>(cardPublicId: string,
+    params?: TimeTrackingListWorklogsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingListWorklogs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getTimeTrackingListWorklogsQueryKey(cardPublicId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof timeTrackingListWorklogs>>> = ({ signal }) => timeTrackingListWorklogs(cardPublicId,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: cardPublicId !== null && cardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof timeTrackingListWorklogs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type TimeTrackingListWorklogsQueryResult = NonNullable<Awaited<ReturnType<typeof timeTrackingListWorklogs>>>
+export type TimeTrackingListWorklogsQueryError = ApiError
+
+
+/** @summary List time entries for a card */
+export function useTimeTrackingListWorklogs<TData = Awaited<ReturnType<typeof timeTrackingListWorklogs>>, TError = ApiError>(
+ cardPublicId: string,
+    params: undefined |  TimeTrackingListWorklogsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingListWorklogs>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingListWorklogs>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingListWorklogs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List time entries for a card */
+export function useTimeTrackingListWorklogs<TData = Awaited<ReturnType<typeof timeTrackingListWorklogs>>, TError = ApiError>(
+ cardPublicId: string,
+    params?: TimeTrackingListWorklogsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingListWorklogs>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingListWorklogs>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingListWorklogs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List time entries for a card */
+export function useTimeTrackingListWorklogs<TData = Awaited<ReturnType<typeof timeTrackingListWorklogs>>, TError = ApiError>(
+ cardPublicId: string,
+    params?: TimeTrackingListWorklogsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingListWorklogs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List time entries for a card */
+export function useTimeTrackingListWorklogs<TData = Awaited<ReturnType<typeof timeTrackingListWorklogs>>, TError = ApiError>(
+ cardPublicId: string,
+    params?: TimeTrackingListWorklogsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingListWorklogs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getTimeTrackingListWorklogsQueryOptions(cardPublicId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type timeTrackingCreateWorklogResponse200 = {
+  data: CreateWorklogResponseDtoOutput
+  status: 200
+}
+
+export type timeTrackingCreateWorklogResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingCreateWorklogResponseSuccess = (timeTrackingCreateWorklogResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingCreateWorklogResponseError = (timeTrackingCreateWorklogResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingCreateWorklogUrl = (cardPublicId: string,) => {
+
+
+
+
+  return `/cards/${cardPublicId}/time-tracking/worklogs`
+}
+
+/**
+ * @summary Create a manual time entry
+ */
+export const timeTrackingCreateWorklog = async (cardPublicId: string,
+    createWorklogInputDto: CreateWorklogInputDto, options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingCreateWorklogResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<timeTrackingCreateWorklogResponseSuccess>(getTimeTrackingCreateWorklogUrl(cardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(createWorklogInputDto)
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingCreateWorklogMutationKey = () => ['timeTrackingCreateWorklog'] as const;
+
+export const getTimeTrackingCreateWorklogMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof timeTrackingCreateWorklog>>, TError,TimeTrackingCreateWorklogMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof timeTrackingCreateWorklog>>, TError,TimeTrackingCreateWorklogMutationVariables, TContext> => {
+
+const mutationKey = getTimeTrackingCreateWorklogMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof timeTrackingCreateWorklog>>, TimeTrackingCreateWorklogMutationVariables> = (props) => {
+          const {cardPublicId,data} = props ?? {};
+
+          return  timeTrackingCreateWorklog(cardPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TimeTrackingCreateWorklogMutationResult = NonNullable<Awaited<ReturnType<typeof timeTrackingCreateWorklog>>>
+    export type TimeTrackingCreateWorklogMutationBody = CreateWorklogInputDto
+    export type TimeTrackingCreateWorklogMutationError = ApiError
+    export type TimeTrackingCreateWorklogMutationVariables = {cardPublicId: string;data: CreateWorklogInputDto}
+
+    /** @summary Create a manual time entry */
+export const useTimeTrackingCreateWorklog = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof timeTrackingCreateWorklog>>, TError,TimeTrackingCreateWorklogMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof timeTrackingCreateWorklog>>,
+        TError,
+        TimeTrackingCreateWorklogMutationVariables,
+        TContext
+      > => {
+      return useMutation(getTimeTrackingCreateWorklogMutationOptions(options), queryClient);
+    }
+
+export type timeTrackingGetCardSummaryResponse200 = {
+  data: GetCardSummaryResponseDtoOutput
+  status: 200
+}
+
+export type timeTrackingGetCardSummaryResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingGetCardSummaryResponseSuccess = (timeTrackingGetCardSummaryResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingGetCardSummaryResponseError = (timeTrackingGetCardSummaryResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingGetCardSummaryUrl = (cardPublicId: string,
+    params?: TimeTrackingGetCardSummaryParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/cards/${cardPublicId}/time-tracking/summary?${stringifiedParams}` : `/cards/${cardPublicId}/time-tracking/summary`
+}
+
+/**
+ * @summary Get time tracking summary for a card
+ */
+export const timeTrackingGetCardSummary = async (cardPublicId: string,
+    params?: TimeTrackingGetCardSummaryParams, options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingGetCardSummaryResponseSuccess> => {
+
+  return customFetch<timeTrackingGetCardSummaryResponseSuccess>(getTimeTrackingGetCardSummaryUrl(cardPublicId,params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingGetCardSummaryQueryKey = (cardPublicId: string,
+    params?: TimeTrackingGetCardSummaryParams,) => {
+    return [
+    `/cards/${cardPublicId}/time-tracking/summary`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getTimeTrackingGetCardSummaryQueryOptions = <TData = Awaited<ReturnType<typeof timeTrackingGetCardSummary>>, TError = ApiError>(cardPublicId: string,
+    params?: TimeTrackingGetCardSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetCardSummary>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getTimeTrackingGetCardSummaryQueryKey(cardPublicId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof timeTrackingGetCardSummary>>> = ({ signal }) => timeTrackingGetCardSummary(cardPublicId,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: cardPublicId !== null && cardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetCardSummary>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type TimeTrackingGetCardSummaryQueryResult = NonNullable<Awaited<ReturnType<typeof timeTrackingGetCardSummary>>>
+export type TimeTrackingGetCardSummaryQueryError = ApiError
+
+
+/** @summary Get time tracking summary for a card */
+export function useTimeTrackingGetCardSummary<TData = Awaited<ReturnType<typeof timeTrackingGetCardSummary>>, TError = ApiError>(
+ cardPublicId: string,
+    params: undefined |  TimeTrackingGetCardSummaryParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetCardSummary>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingGetCardSummary>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingGetCardSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get time tracking summary for a card */
+export function useTimeTrackingGetCardSummary<TData = Awaited<ReturnType<typeof timeTrackingGetCardSummary>>, TError = ApiError>(
+ cardPublicId: string,
+    params?: TimeTrackingGetCardSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetCardSummary>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingGetCardSummary>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingGetCardSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get time tracking summary for a card */
+export function useTimeTrackingGetCardSummary<TData = Awaited<ReturnType<typeof timeTrackingGetCardSummary>>, TError = ApiError>(
+ cardPublicId: string,
+    params?: TimeTrackingGetCardSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetCardSummary>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get time tracking summary for a card */
+export function useTimeTrackingGetCardSummary<TData = Awaited<ReturnType<typeof timeTrackingGetCardSummary>>, TError = ApiError>(
+ cardPublicId: string,
+    params?: TimeTrackingGetCardSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetCardSummary>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getTimeTrackingGetCardSummaryQueryOptions(cardPublicId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type timeTrackingGetBoardCardTotalsResponse200 = {
+  data: GetBoardCardTotalsResponseDtoOutput
+  status: 200
+}
+
+export type timeTrackingGetBoardCardTotalsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingGetBoardCardTotalsResponseSuccess = (timeTrackingGetBoardCardTotalsResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingGetBoardCardTotalsResponseError = (timeTrackingGetBoardCardTotalsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingGetBoardCardTotalsUrl = (boardPublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/time-tracking/card-totals`
+}
+
+/**
+ * @summary Get persisted time totals for board cards
+ */
+export const timeTrackingGetBoardCardTotals = async (boardPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingGetBoardCardTotalsResponseSuccess> => {
+
+  return customFetch<timeTrackingGetBoardCardTotalsResponseSuccess>(getTimeTrackingGetBoardCardTotalsUrl(boardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingGetBoardCardTotalsQueryKey = (boardPublicId: string,) => {
+    return [
+    `/boards/${boardPublicId}/time-tracking/card-totals`
+    ] as const;
+    }
+
+
+export const getTimeTrackingGetBoardCardTotalsQueryOptions = <TData = Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>, TError = ApiError>(boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getTimeTrackingGetBoardCardTotalsQueryKey(boardPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>> = ({ signal }) => timeTrackingGetBoardCardTotals(boardPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type TimeTrackingGetBoardCardTotalsQueryResult = NonNullable<Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>>
+export type TimeTrackingGetBoardCardTotalsQueryError = ApiError
+
+
+/** @summary Get persisted time totals for board cards */
+export function useTimeTrackingGetBoardCardTotals<TData = Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>, TError = ApiError>(
+ boardPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get persisted time totals for board cards */
+export function useTimeTrackingGetBoardCardTotals<TData = Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get persisted time totals for board cards */
+export function useTimeTrackingGetBoardCardTotals<TData = Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get persisted time totals for board cards */
+export function useTimeTrackingGetBoardCardTotals<TData = Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetBoardCardTotals>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getTimeTrackingGetBoardCardTotalsQueryOptions(boardPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type timeTrackingGetMemberOptionsResponse200 = {
+  data: GetMemberOptionsResponseDtoOutput
+  status: 200
+}
+
+export type timeTrackingGetMemberOptionsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingGetMemberOptionsResponseSuccess = (timeTrackingGetMemberOptionsResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingGetMemberOptionsResponseError = (timeTrackingGetMemberOptionsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingGetMemberOptionsUrl = (cardPublicId: string,) => {
+
+
+
+
+  return `/cards/${cardPublicId}/time-tracking/members`
+}
+
+/**
+ * @summary List members available for time entries
+ */
+export const timeTrackingGetMemberOptions = async (cardPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingGetMemberOptionsResponseSuccess> => {
+
+  return customFetch<timeTrackingGetMemberOptionsResponseSuccess>(getTimeTrackingGetMemberOptionsUrl(cardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingGetMemberOptionsQueryKey = (cardPublicId: string,) => {
+    return [
+    `/cards/${cardPublicId}/time-tracking/members`
+    ] as const;
+    }
+
+
+export const getTimeTrackingGetMemberOptionsQueryOptions = <TData = Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>, TError = ApiError>(cardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getTimeTrackingGetMemberOptionsQueryKey(cardPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>> = ({ signal }) => timeTrackingGetMemberOptions(cardPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: cardPublicId !== null && cardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type TimeTrackingGetMemberOptionsQueryResult = NonNullable<Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>>
+export type TimeTrackingGetMemberOptionsQueryError = ApiError
+
+
+/** @summary List members available for time entries */
+export function useTimeTrackingGetMemberOptions<TData = Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>, TError = ApiError>(
+ cardPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List members available for time entries */
+export function useTimeTrackingGetMemberOptions<TData = Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>, TError = ApiError>(
+ cardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List members available for time entries */
+export function useTimeTrackingGetMemberOptions<TData = Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>, TError = ApiError>(
+ cardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List members available for time entries */
+export function useTimeTrackingGetMemberOptions<TData = Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>, TError = ApiError>(
+ cardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetMemberOptions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getTimeTrackingGetMemberOptionsQueryOptions(cardPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type timeTrackingGetReportOptionsResponse200 = {
+  data: GetReportOptionsResponseDtoOutput
+  status: 200
+}
+
+export type timeTrackingGetReportOptionsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingGetReportOptionsResponseSuccess = (timeTrackingGetReportOptionsResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingGetReportOptionsResponseError = (timeTrackingGetReportOptionsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingGetReportOptionsUrl = (boardPublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/time-tracking/report/options`
+}
+
+/**
+ * @summary Get board time report filter options
+ */
+export const timeTrackingGetReportOptions = async (boardPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingGetReportOptionsResponseSuccess> => {
+
+  return customFetch<timeTrackingGetReportOptionsResponseSuccess>(getTimeTrackingGetReportOptionsUrl(boardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingGetReportOptionsQueryKey = (boardPublicId: string,) => {
+    return [
+    `/boards/${boardPublicId}/time-tracking/report/options`
+    ] as const;
+    }
+
+
+export const getTimeTrackingGetReportOptionsQueryOptions = <TData = Awaited<ReturnType<typeof timeTrackingGetReportOptions>>, TError = ApiError>(boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetReportOptions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getTimeTrackingGetReportOptionsQueryKey(boardPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof timeTrackingGetReportOptions>>> = ({ signal }) => timeTrackingGetReportOptions(boardPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetReportOptions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type TimeTrackingGetReportOptionsQueryResult = NonNullable<Awaited<ReturnType<typeof timeTrackingGetReportOptions>>>
+export type TimeTrackingGetReportOptionsQueryError = ApiError
+
+
+/** @summary Get board time report filter options */
+export function useTimeTrackingGetReportOptions<TData = Awaited<ReturnType<typeof timeTrackingGetReportOptions>>, TError = ApiError>(
+ boardPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetReportOptions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingGetReportOptions>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingGetReportOptions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get board time report filter options */
+export function useTimeTrackingGetReportOptions<TData = Awaited<ReturnType<typeof timeTrackingGetReportOptions>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetReportOptions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingGetReportOptions>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingGetReportOptions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get board time report filter options */
+export function useTimeTrackingGetReportOptions<TData = Awaited<ReturnType<typeof timeTrackingGetReportOptions>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetReportOptions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get board time report filter options */
+export function useTimeTrackingGetReportOptions<TData = Awaited<ReturnType<typeof timeTrackingGetReportOptions>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetReportOptions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getTimeTrackingGetReportOptionsQueryOptions(boardPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type timeTrackingGetReportSummaryResponse200 = {
+  data: GetReportSummaryResponseDtoOutput
+  status: 200
+}
+
+export type timeTrackingGetReportSummaryResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingGetReportSummaryResponseSuccess = (timeTrackingGetReportSummaryResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingGetReportSummaryResponseError = (timeTrackingGetReportSummaryResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingGetReportSummaryUrl = (boardPublicId: string,
+    params?: TimeTrackingGetReportSummaryParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["memberPublicIds","cardPublicIds","listPublicIds","labelPublicIds"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? 'null' : String(v));
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/boards/${boardPublicId}/time-tracking/report/summary?${stringifiedParams}` : `/boards/${boardPublicId}/time-tracking/report/summary`
+}
+
+/**
+ * @summary Get board time report summary
+ */
+export const timeTrackingGetReportSummary = async (boardPublicId: string,
+    params?: TimeTrackingGetReportSummaryParams, options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingGetReportSummaryResponseSuccess> => {
+
+  return customFetch<timeTrackingGetReportSummaryResponseSuccess>(getTimeTrackingGetReportSummaryUrl(boardPublicId,params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingGetReportSummaryQueryKey = (boardPublicId: string,
+    params?: TimeTrackingGetReportSummaryParams,) => {
+    return [
+    `/boards/${boardPublicId}/time-tracking/report/summary`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getTimeTrackingGetReportSummaryQueryOptions = <TData = Awaited<ReturnType<typeof timeTrackingGetReportSummary>>, TError = ApiError>(boardPublicId: string,
+    params?: TimeTrackingGetReportSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetReportSummary>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getTimeTrackingGetReportSummaryQueryKey(boardPublicId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof timeTrackingGetReportSummary>>> = ({ signal }) => timeTrackingGetReportSummary(boardPublicId,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetReportSummary>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type TimeTrackingGetReportSummaryQueryResult = NonNullable<Awaited<ReturnType<typeof timeTrackingGetReportSummary>>>
+export type TimeTrackingGetReportSummaryQueryError = ApiError
+
+
+/** @summary Get board time report summary */
+export function useTimeTrackingGetReportSummary<TData = Awaited<ReturnType<typeof timeTrackingGetReportSummary>>, TError = ApiError>(
+ boardPublicId: string,
+    params: undefined |  TimeTrackingGetReportSummaryParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetReportSummary>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingGetReportSummary>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingGetReportSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get board time report summary */
+export function useTimeTrackingGetReportSummary<TData = Awaited<ReturnType<typeof timeTrackingGetReportSummary>>, TError = ApiError>(
+ boardPublicId: string,
+    params?: TimeTrackingGetReportSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetReportSummary>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingGetReportSummary>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingGetReportSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get board time report summary */
+export function useTimeTrackingGetReportSummary<TData = Awaited<ReturnType<typeof timeTrackingGetReportSummary>>, TError = ApiError>(
+ boardPublicId: string,
+    params?: TimeTrackingGetReportSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetReportSummary>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get board time report summary */
+export function useTimeTrackingGetReportSummary<TData = Awaited<ReturnType<typeof timeTrackingGetReportSummary>>, TError = ApiError>(
+ boardPublicId: string,
+    params?: TimeTrackingGetReportSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetReportSummary>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getTimeTrackingGetReportSummaryQueryOptions(boardPublicId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type timeTrackingListReportWorklogsResponse200 = {
+  data: ListReportWorklogsResponseDtoOutput
+  status: 200
+}
+
+export type timeTrackingListReportWorklogsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingListReportWorklogsResponseSuccess = (timeTrackingListReportWorklogsResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingListReportWorklogsResponseError = (timeTrackingListReportWorklogsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingListReportWorklogsUrl = (boardPublicId: string,
+    params?: TimeTrackingListReportWorklogsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["memberPublicIds","cardPublicIds","listPublicIds","labelPublicIds"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? 'null' : String(v));
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/boards/${boardPublicId}/time-tracking/report/worklogs?${stringifiedParams}` : `/boards/${boardPublicId}/time-tracking/report/worklogs`
+}
+
+/**
+ * @summary List board time report entries
+ */
+export const timeTrackingListReportWorklogs = async (boardPublicId: string,
+    params?: TimeTrackingListReportWorklogsParams, options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingListReportWorklogsResponseSuccess> => {
+
+  return customFetch<timeTrackingListReportWorklogsResponseSuccess>(getTimeTrackingListReportWorklogsUrl(boardPublicId,params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingListReportWorklogsQueryKey = (boardPublicId: string,
+    params?: TimeTrackingListReportWorklogsParams,) => {
+    return [
+    `/boards/${boardPublicId}/time-tracking/report/worklogs`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getTimeTrackingListReportWorklogsQueryOptions = <TData = Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>, TError = ApiError>(boardPublicId: string,
+    params?: TimeTrackingListReportWorklogsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getTimeTrackingListReportWorklogsQueryKey(boardPublicId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>> = ({ signal }) => timeTrackingListReportWorklogs(boardPublicId,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type TimeTrackingListReportWorklogsQueryResult = NonNullable<Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>>
+export type TimeTrackingListReportWorklogsQueryError = ApiError
+
+
+/** @summary List board time report entries */
+export function useTimeTrackingListReportWorklogs<TData = Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>, TError = ApiError>(
+ boardPublicId: string,
+    params: undefined |  TimeTrackingListReportWorklogsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List board time report entries */
+export function useTimeTrackingListReportWorklogs<TData = Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>, TError = ApiError>(
+ boardPublicId: string,
+    params?: TimeTrackingListReportWorklogsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List board time report entries */
+export function useTimeTrackingListReportWorklogs<TData = Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>, TError = ApiError>(
+ boardPublicId: string,
+    params?: TimeTrackingListReportWorklogsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List board time report entries */
+export function useTimeTrackingListReportWorklogs<TData = Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>, TError = ApiError>(
+ boardPublicId: string,
+    params?: TimeTrackingListReportWorklogsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingListReportWorklogs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getTimeTrackingListReportWorklogsQueryOptions(boardPublicId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type timeTrackingUpdateWorklogResponse200 = {
+  data: UpdateWorklogResponseDtoOutput
+  status: 200
+}
+
+export type timeTrackingUpdateWorklogResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingUpdateWorklogResponseSuccess = (timeTrackingUpdateWorklogResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingUpdateWorklogResponseError = (timeTrackingUpdateWorklogResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingUpdateWorklogUrl = (worklogPublicId: string,) => {
+
+
+
+
+  return `/time-tracking/worklogs/${worklogPublicId}`
+}
+
+/**
+ * @summary Update a time entry
+ */
+export const timeTrackingUpdateWorklog = async (worklogPublicId: string,
+    updateWorklogInputDto: UpdateWorklogInputDto, options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingUpdateWorklogResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<timeTrackingUpdateWorklogResponseSuccess>(getTimeTrackingUpdateWorklogUrl(worklogPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updateWorklogInputDto)
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingUpdateWorklogMutationKey = () => ['timeTrackingUpdateWorklog'] as const;
+
+export const getTimeTrackingUpdateWorklogMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof timeTrackingUpdateWorklog>>, TError,TimeTrackingUpdateWorklogMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof timeTrackingUpdateWorklog>>, TError,TimeTrackingUpdateWorklogMutationVariables, TContext> => {
+
+const mutationKey = getTimeTrackingUpdateWorklogMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof timeTrackingUpdateWorklog>>, TimeTrackingUpdateWorklogMutationVariables> = (props) => {
+          const {worklogPublicId,data} = props ?? {};
+
+          return  timeTrackingUpdateWorklog(worklogPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TimeTrackingUpdateWorklogMutationResult = NonNullable<Awaited<ReturnType<typeof timeTrackingUpdateWorklog>>>
+    export type TimeTrackingUpdateWorklogMutationBody = UpdateWorklogInputDto
+    export type TimeTrackingUpdateWorklogMutationError = ApiError
+    export type TimeTrackingUpdateWorklogMutationVariables = {worklogPublicId: string;data: UpdateWorklogInputDto}
+
+    /** @summary Update a time entry */
+export const useTimeTrackingUpdateWorklog = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof timeTrackingUpdateWorklog>>, TError,TimeTrackingUpdateWorklogMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof timeTrackingUpdateWorklog>>,
+        TError,
+        TimeTrackingUpdateWorklogMutationVariables,
+        TContext
+      > => {
+      return useMutation(getTimeTrackingUpdateWorklogMutationOptions(options), queryClient);
+    }
+
+export type timeTrackingDeleteWorklogResponse200 = {
+  data: DeleteWorklogResponseDtoOutput
+  status: 200
+}
+
+export type timeTrackingDeleteWorklogResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingDeleteWorklogResponseSuccess = (timeTrackingDeleteWorklogResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingDeleteWorklogResponseError = (timeTrackingDeleteWorklogResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingDeleteWorklogUrl = (worklogPublicId: string,) => {
+
+
+
+
+  return `/time-tracking/worklogs/${worklogPublicId}`
+}
+
+/**
+ * @summary Delete a time entry
+ */
+export const timeTrackingDeleteWorklog = async (worklogPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingDeleteWorklogResponseSuccess> => {
+
+  return customFetch<timeTrackingDeleteWorklogResponseSuccess>(getTimeTrackingDeleteWorklogUrl(worklogPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingDeleteWorklogMutationKey = () => ['timeTrackingDeleteWorklog'] as const;
+
+export const getTimeTrackingDeleteWorklogMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof timeTrackingDeleteWorklog>>, TError,TimeTrackingDeleteWorklogMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof timeTrackingDeleteWorklog>>, TError,TimeTrackingDeleteWorklogMutationVariables, TContext> => {
+
+const mutationKey = getTimeTrackingDeleteWorklogMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof timeTrackingDeleteWorklog>>, TimeTrackingDeleteWorklogMutationVariables> = (props) => {
+          const {worklogPublicId} = props ?? {};
+
+          return  timeTrackingDeleteWorklog(worklogPublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TimeTrackingDeleteWorklogMutationResult = NonNullable<Awaited<ReturnType<typeof timeTrackingDeleteWorklog>>>
+
+    export type TimeTrackingDeleteWorklogMutationError = ApiError
+    export type TimeTrackingDeleteWorklogMutationVariables = {worklogPublicId: string}
+
+    /** @summary Delete a time entry */
+export const useTimeTrackingDeleteWorklog = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof timeTrackingDeleteWorklog>>, TError,TimeTrackingDeleteWorklogMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof timeTrackingDeleteWorklog>>,
+        TError,
+        TimeTrackingDeleteWorklogMutationVariables,
+        TContext
+      > => {
+      return useMutation(getTimeTrackingDeleteWorklogMutationOptions(options), queryClient);
+    }
+
+export type timeTrackingGetActiveTimerResponse200 = {
+  data: AugmentedZodDto | null
+  status: 200
+}
+
+export type timeTrackingGetActiveTimerResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingGetActiveTimerResponseSuccess = (timeTrackingGetActiveTimerResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingGetActiveTimerResponseError = (timeTrackingGetActiveTimerResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingGetActiveTimerUrl = () => {
+
+
+
+
+  return `/time-tracking/timer`
+}
+
+/**
+ * @summary Get the current user's active timer
+ */
+export const timeTrackingGetActiveTimer = async ( options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingGetActiveTimerResponseSuccess> => {
+
+  return customFetch<timeTrackingGetActiveTimerResponseSuccess>(getTimeTrackingGetActiveTimerUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingGetActiveTimerQueryKey = () => {
+    return [
+    `/time-tracking/timer`
+    ] as const;
+    }
+
+
+export const getTimeTrackingGetActiveTimerQueryOptions = <TData = Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>, TError = ApiError>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getTimeTrackingGetActiveTimerQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>> = ({ signal }) => timeTrackingGetActiveTimer({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type TimeTrackingGetActiveTimerQueryResult = NonNullable<Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>>
+export type TimeTrackingGetActiveTimerQueryError = ApiError
+
+
+/** @summary Get the current user's active timer */
+export function useTimeTrackingGetActiveTimer<TData = Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>, TError = ApiError>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get the current user's active timer */
+export function useTimeTrackingGetActiveTimer<TData = Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>,
+          TError,
+          Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get the current user's active timer */
+export function useTimeTrackingGetActiveTimer<TData = Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get the current user's active timer */
+export function useTimeTrackingGetActiveTimer<TData = Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof timeTrackingGetActiveTimer>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getTimeTrackingGetActiveTimerQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type timeTrackingDiscardTimerResponse200 = {
+  data: DiscardTimerResponseDtoOutput
+  status: 200
+}
+
+export type timeTrackingDiscardTimerResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingDiscardTimerResponseSuccess = (timeTrackingDiscardTimerResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingDiscardTimerResponseError = (timeTrackingDiscardTimerResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingDiscardTimerUrl = () => {
+
+
+
+
+  return `/time-tracking/timer`
+}
+
+/**
+ * @summary Discard the current user's active timer
+ */
+export const timeTrackingDiscardTimer = async ( options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingDiscardTimerResponseSuccess> => {
+
+  return customFetch<timeTrackingDiscardTimerResponseSuccess>(getTimeTrackingDiscardTimerUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingDiscardTimerMutationKey = () => ['timeTrackingDiscardTimer'] as const;
+
+export const getTimeTrackingDiscardTimerMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof timeTrackingDiscardTimer>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof timeTrackingDiscardTimer>>, TError,void, TContext> => {
+
+const mutationKey = getTimeTrackingDiscardTimerMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof timeTrackingDiscardTimer>>, void> = () => {
+
+
+          return  timeTrackingDiscardTimer(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TimeTrackingDiscardTimerMutationResult = NonNullable<Awaited<ReturnType<typeof timeTrackingDiscardTimer>>>
+
+    export type TimeTrackingDiscardTimerMutationError = ApiError
+
+
+    /** @summary Discard the current user's active timer */
+export const useTimeTrackingDiscardTimer = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof timeTrackingDiscardTimer>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof timeTrackingDiscardTimer>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getTimeTrackingDiscardTimerMutationOptions(options), queryClient);
+    }
+
+export type timeTrackingStartTimerResponse200 = {
+  data: StartTimerResponseDtoOutput
+  status: 200
+}
+
+export type timeTrackingStartTimerResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingStartTimerResponseSuccess = (timeTrackingStartTimerResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingStartTimerResponseError = (timeTrackingStartTimerResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingStartTimerUrl = (cardPublicId: string,) => {
+
+
+
+
+  return `/cards/${cardPublicId}/time-tracking/timer`
+}
+
+/**
+ * @summary Start a timer for a card
+ */
+export const timeTrackingStartTimer = async (cardPublicId: string,
+    startTimerInputDto: StartTimerInputDto, options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingStartTimerResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<timeTrackingStartTimerResponseSuccess>(getTimeTrackingStartTimerUrl(cardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(startTimerInputDto)
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingStartTimerMutationKey = () => ['timeTrackingStartTimer'] as const;
+
+export const getTimeTrackingStartTimerMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof timeTrackingStartTimer>>, TError,TimeTrackingStartTimerMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof timeTrackingStartTimer>>, TError,TimeTrackingStartTimerMutationVariables, TContext> => {
+
+const mutationKey = getTimeTrackingStartTimerMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof timeTrackingStartTimer>>, TimeTrackingStartTimerMutationVariables> = (props) => {
+          const {cardPublicId,data} = props ?? {};
+
+          return  timeTrackingStartTimer(cardPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TimeTrackingStartTimerMutationResult = NonNullable<Awaited<ReturnType<typeof timeTrackingStartTimer>>>
+    export type TimeTrackingStartTimerMutationBody = StartTimerInputDto
+    export type TimeTrackingStartTimerMutationError = ApiError
+    export type TimeTrackingStartTimerMutationVariables = {cardPublicId: string;data: StartTimerInputDto}
+
+    /** @summary Start a timer for a card */
+export const useTimeTrackingStartTimer = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof timeTrackingStartTimer>>, TError,TimeTrackingStartTimerMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof timeTrackingStartTimer>>,
+        TError,
+        TimeTrackingStartTimerMutationVariables,
+        TContext
+      > => {
+      return useMutation(getTimeTrackingStartTimerMutationOptions(options), queryClient);
+    }
+
+export type timeTrackingStopTimerResponse200 = {
+  data: StopTimerResponseDtoOutput
+  status: 200
+}
+
+export type timeTrackingStopTimerResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type timeTrackingStopTimerResponseSuccess = (timeTrackingStopTimerResponse200) & {
+  headers: Headers;
+};
+export type timeTrackingStopTimerResponseError = (timeTrackingStopTimerResponseDefault) & {
+  headers: Headers;
+};
+
+export const getTimeTrackingStopTimerUrl = () => {
+
+
+
+
+  return `/time-tracking/timer/stop`
+}
+
+/**
+ * @summary Stop the current user's active timer
+ */
+export const timeTrackingStopTimer = async ( options?: Parameters<typeof customFetch>[1]): Promise<timeTrackingStopTimerResponseSuccess> => {
+
+  return customFetch<timeTrackingStopTimerResponseSuccess>(getTimeTrackingStopTimerUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getTimeTrackingStopTimerMutationKey = () => ['timeTrackingStopTimer'] as const;
+
+export const getTimeTrackingStopTimerMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof timeTrackingStopTimer>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof timeTrackingStopTimer>>, TError,void, TContext> => {
+
+const mutationKey = getTimeTrackingStopTimerMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof timeTrackingStopTimer>>, void> = () => {
+
+
+          return  timeTrackingStopTimer(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TimeTrackingStopTimerMutationResult = NonNullable<Awaited<ReturnType<typeof timeTrackingStopTimer>>>
+
+    export type TimeTrackingStopTimerMutationError = ApiError
+
+
+    /** @summary Stop the current user's active timer */
+export const useTimeTrackingStopTimer = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof timeTrackingStopTimer>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof timeTrackingStopTimer>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getTimeTrackingStopTimerMutationOptions(options), queryClient);
+    }

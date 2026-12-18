@@ -450,6 +450,9 @@ describe("CardService.update", () => {
     description: null,
     dueDate: null,
     listId: 7,
+    coverAttachment: null,
+    coverColourCode: null,
+    coverSize: "normal" as const,
     archivedAt: null,
     deletedAt: null,
     list: { publicId: "list_1234567", name: "To do" },
@@ -913,6 +916,9 @@ describe("paused members", () => {
       archivedAt: null,
       deletedAt: null,
       list: { publicId: "list_1234567", name: "To do" },
+      coverAttachment: null,
+      coverColourCode: null,
+      coverSize: "normal" as const,
     });
     const update = vi
       .spyOn(cardRepo, "update")

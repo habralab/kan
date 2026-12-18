@@ -72,8 +72,8 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "catalog:",
     "prettier": "catalog:",
-    "typescript": "catalog:",
     "tsx": "^4.23.15",
+    "typescript": "catalog:",
     "vitest": "^5.1.0"
   },
   "prettier": "@kan/prettier-config"

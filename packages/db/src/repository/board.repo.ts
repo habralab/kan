@@ -40,12 +40,17 @@ import {
   timeTrackingWorklogs,
   userBoardFavorites,
   workspaceMembers,
+  workspaces,
 } from "@kan/db/schema";
 import { generateUID, normalizeDescription } from "@kan/shared/utils";
 
 import type { BoardCustomFieldFilter } from "./custom-field.repo";
 import * as boardMemberRepo from "./boardMember.repo";
 import { activeCard } from "./card.repo";
+import {
+  coverAttachmentProjection,
+  resolveCoverAttachment,
+} from "./cardAttachment.repo";
 import {
   getBoardProjection,
   getCardPublicIdsMatchingFilters,
@@ -381,8 +386,11 @@ export const getByPublicId = async (
               listId: true,
               dueDate: true,
               cardNumber: true,
+              coverColourCode: true,
+              coverSize: true,
             },
             with: {
+              coverAttachment: coverAttachmentProjection,
               labels: {
                 with: { label: { columns: { publicId: true } } },
               },
@@ -619,6 +627,7 @@ export const getByPublicId = async (
         } = card;
         return {
           ...cardWithoutId,
+          coverAttachment: resolveCoverAttachment(card),
           customFieldValues:
             customFieldProjection.valuesByCardPublicId[card.publicId] ?? [],
           index: indexes.get(card.publicId) ?? index,
@@ -700,14 +709,18 @@ export const getBySlug = async (
         with: {
           cards: {
             columns: {
+              id: true,
               publicId: true,
               title: true,
               description: true,
               listId: true,
               dueDate: true,
               cardNumber: true,
+              coverColourCode: true,
+              coverSize: true,
             },
             with: {
+              coverAttachment: coverAttachmentProjection,
               labels: {
                 with: { label: { columns: { publicId: true } } },
               },
@@ -797,8 +810,9 @@ export const getBySlug = async (
     lists: board.lists.map((list) => ({
       ...list,
       index: board.allLists.findIndex((l) => l.publicId === list.publicId),
-      cards: list.cards.map(({ labels: cardLabels, ...card }, index) => ({
+      cards: list.cards.map(({ id, labels: cardLabels, ...card }, index) => ({
         ...card,
+        coverAttachment: resolveCoverAttachment({ id, ...card }),
         customFieldValues:
           customFieldProjection.valuesByCardPublicId[card.publicId] ?? [],
         index: indexes.get(card.publicId) ?? index,
@@ -812,6 +826,30 @@ export const getBySlug = async (
   };
 
   return formattedResult;
+};
+
+export const getCoverAccessByPublicId = async (
+  db: dbClient,
+  boardPublicId: string,
+) => {
+  const [result] = await db
+    .select({
+      id: boards.id,
+      workspaceId: boards.workspaceId,
+      visibility: boards.visibility,
+      type: boards.type,
+    })
+    .from(boards)
+    .innerJoin(workspaces, eq(workspaces.id, boards.workspaceId))
+    .where(
+      and(
+        eq(boards.publicId, boardPublicId),
+        isNull(boards.deletedAt),
+        isNull(workspaces.deletedAt),
+      ),
+    );
+
+  return result;
 };
 
 export const getWithListIdsByPublicId = (
@@ -1067,6 +1105,8 @@ export const createFromSnapshot = async (
           description: string | null;
           index: number;
           labelPublicIds: string[];
+          coverColourCode?: string | null;
+          coverSize?: "normal" | "full";
           customFieldValues?: {
             fieldPublicId: string;
             fieldType: "text" | "number" | "date" | "checkbox" | "select";
@@ -1375,6 +1415,8 @@ export const createFromSnapshot = async (
             createdBy: args.createdBy,
             listId: newListId,
             position,
+            coverColourCode: card.coverColourCode ?? null,
+            coverSize: card.coverSize ?? "normal",
           })
           .returning({ id: cards.id });
 

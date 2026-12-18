@@ -11,6 +11,7 @@ import type { CustomFieldValueInput } from "@kan/db/repository/custom-field.repo
 import * as cardRepo from "@kan/db/repository/card.repo";
 import { CardLabelBoardError } from "@kan/db/repository/card.repo";
 import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
+import * as cardAttachmentRepo from "@kan/db/repository/cardAttachment.repo";
 import * as cardCommentRepo from "@kan/db/repository/cardComment.repo";
 import * as checklistRepo from "@kan/db/repository/checklist.repo";
 import * as customFieldRepo from "@kan/db/repository/custom-field.repo";
@@ -39,12 +40,18 @@ import {
 } from "@kan/server/utils/webhook";
 import { generateAttachmentUrl, normalizeDescription } from "@kan/shared/utils";
 
+import type { SetCardCoverDto } from "./dto/card-cover.dto.js";
 import { assertFound } from "../../common/assert-found.util.js";
 import { badCursorAs400 } from "../../common/pagination.js";
 import { publishBoardChange } from "../../common/realtime.js";
 import { resolveSlot } from "../../common/resolve-slot.util.js";
 import { db } from "../../common/session.util.js";
 import { toJson } from "../../common/to-json.util.js";
+import {
+  CardCoverPreviewError,
+  ensureCardCoverPreviews,
+} from "./card-cover-preview.js";
+import { formatCardCover } from "./card-cover.js";
 
 const log = createLogger("card");
 const cardMoveBlockedMessage =
@@ -803,6 +810,7 @@ export class CardService {
 
     return toJson({
       ...result,
+      cover: formatCardCover(result),
       customFieldValues:
         fieldProjection.valuesByCardPublicId[result.publicId] ?? [],
       list: {
@@ -815,6 +823,141 @@ export class CardService {
       attachments: attachmentsWithUrls,
       members: showEmails ? result.members : result.members.map(withoutEmail),
     });
+  }
+
+  async setCover(
+    input: SetCardCoverDto & {
+      cardPublicId: string;
+      userId: string;
+      userName: string;
+    },
+  ) {
+    const { cardPublicId, userId } = input;
+    const card = await assertFound(
+      cardRepo.getWorkspaceAndCardIdByCardPublicId(db, cardPublicId),
+      "Card not found",
+    );
+    await assertCanEdit(
+      db,
+      userId,
+      card.workspaceId,
+      "card:edit",
+      card.createdBy,
+    );
+    await assertBoardAccess(db, userId, {
+      id: card.boardId,
+      workspaceId: card.workspaceId,
+      type: card.boardType,
+    });
+
+    const existing = await assertFound(
+      cardRepo.getByPublicId(db, cardPublicId),
+      "Card not found",
+    );
+    const coverColourCode =
+      input.cover?.kind === "colour" ? input.cover.colourCode : null;
+    const coverAttachmentPublicId =
+      input.cover?.kind === "attachment"
+        ? input.cover.attachmentPublicId
+        : null;
+    const coverSize = input.cover?.size ?? existing.coverSize;
+    const previousCover = formatCardCover(existing);
+
+    if (coverAttachmentPublicId) {
+      const attachment = await assertFound(
+        cardAttachmentRepo.getCoverCandidateByPublicId(
+          db,
+          coverAttachmentPublicId,
+        ),
+        "Cover attachment not found",
+      );
+      if (attachment.cardId !== existing.id || attachment.deletedAt)
+        throw new BadRequestException(
+          "Cover must be an active attachment on this card",
+        );
+      const bucket = process.env.NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME;
+      if (!bucket)
+        throw new InternalServerErrorException(
+          "Attachments bucket not configured",
+        );
+
+      try {
+        const preview = await ensureCardCoverPreviews({
+          bucket,
+          attachmentPublicId: attachment.publicId,
+          s3Key: attachment.s3Key,
+        });
+        if (
+          preview.sourceContentType &&
+          preview.sourceContentType !== attachment.contentType
+        )
+          await cardAttachmentRepo.updateContentType(db, {
+            attachmentId: attachment.id,
+            contentType: preview.sourceContentType,
+          });
+      } catch (error) {
+        if (
+          error instanceof CardCoverPreviewError &&
+          error.code !== "STORAGE_FAILURE"
+        )
+          throw new BadRequestException(error.message, { cause: error });
+        throw new InternalServerErrorException(
+          "Failed to prepare card cover previews",
+          { cause: error },
+        );
+      }
+    }
+
+    if (
+      existing.coverColourCode === coverColourCode &&
+      (existing.coverAttachment?.publicId ?? null) ===
+        coverAttachmentPublicId &&
+      existing.coverSize === coverSize
+    )
+      return { publicId: existing.publicId, cover: previousCover };
+
+    const result = await cardRepo.updateCover(db, {
+      cardPublicId,
+      coverColourCode,
+      coverAttachmentPublicId,
+      coverSize,
+      createdBy: userId,
+    });
+    if (!result)
+      throw new ConflictException(
+        "Card or attachment changed while the cover was being updated",
+      );
+    const cover = formatCardCover({
+      coverColourCode,
+      coverAttachment: coverAttachmentPublicId
+        ? { publicId: coverAttachmentPublicId }
+        : null,
+      coverSize,
+    });
+    publishBoardChange(card.boardId, cardPublicId);
+    void sendWebhooksForWorkspace(
+      db,
+      card.workspaceId,
+      createCardWebhookPayload(
+        "card.updated",
+        {
+          publicId: result.publicId,
+          title: result.title,
+          description: result.description,
+          dueDate: result.dueDate,
+          listPublicId: existing.list.publicId,
+          cover,
+        },
+        {
+          boardPublicId: card.boardPublicId,
+          boardName: card.boardName,
+          listName: existing.list.name,
+          user: { id: userId, name: input.userName },
+          changes: { cover: { from: previousCover, to: cover } },
+        },
+      ),
+    );
+    return { publicId: result.publicId, cover };
   }
 
   async getActivities(input: {

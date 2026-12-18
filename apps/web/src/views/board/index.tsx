@@ -81,6 +81,7 @@ import { CardDueDateModal } from "./components/CardDueDateModal";
 import CardList from "./components/CardList";
 import CardPreview from "./components/CardPreview";
 import { CustomFieldManager } from "./components/custom-fields/custom-field-manager";
+import { CardCoverImagesProvider } from "./components/CardCoverImages";
 import { DeleteBoardConfirmation } from "./components/DeleteBoardConfirmation";
 import { DeleteListConfirmation } from "./components/DeleteListConfirmation";
 import Filters from "./components/Filters";
@@ -930,7 +931,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   };
 
   return (
-    <>
+    <CardCoverImagesProvider key={boardId} boardPublicId={boardId ?? ""}>
       <PageHead
         title={`${boardData?.name ?? (isTemplate ? t`Template` : t`Board`)} | ${workspace.name}`}
       />
@@ -1211,6 +1212,6 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
         </CardContextMenu>
         {renderModalContent()}
       </div>
-    </>
+    </CardCoverImagesProvider>
   );
 }

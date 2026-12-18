@@ -16,7 +16,6 @@ import {
   assertPermission,
 } from "@kan/server/utils/permissions";
 import {
-  deleteObject,
   generateUID,
   generateUploadUrl,
   uploadObject,
@@ -25,6 +24,7 @@ import {
 import { assertFound } from "../../common/assert-found.util.js";
 import { publishBoardChange } from "../../common/realtime.js";
 import { db } from "../../common/session.util.js";
+import { deleteCardCoverObjects } from "../card/card-cover-preview.js";
 
 const log = createLogger("attachment");
 
@@ -196,30 +196,30 @@ export class AttachmentService {
       type: board.type,
     });
 
+    const deleted = await assertFound(
+      cardAttachmentRepo.softDeleteWithActivity(db, {
+        attachmentId: attachment.id,
+        cardId: attachment.cardId,
+        createdBy: input.userId,
+      }),
+      "Attachment not found",
+    );
+
     const bucket = getBucket();
     if (bucket) {
-      try {
-        await deleteObject(bucket, attachment.s3Key);
-      } catch (error) {
-        log.error(
-          { err: error, s3Key: attachment.s3Key },
-          "Failed to delete attachment from S3",
-        );
+      const deletions = await deleteCardCoverObjects({
+        bucket,
+        attachmentPublicId: deleted.publicId,
+        s3Key: deleted.s3Key,
+      });
+      for (const { key, result } of deletions) {
+        if (result?.status === "rejected")
+          log.error(
+            { err: result.reason, s3Key: key },
+            "Failed to delete attachment object from S3",
+          );
       }
     }
-
-    await cardAttachmentRepo.softDelete(db, {
-      attachmentId: attachment.id,
-      deletedAt: new Date(),
-    });
-
-    await cardActivityRepo.create(db, {
-      type: "card.updated.attachment.removed",
-      cardId: attachment.cardId,
-      attachmentId: attachment.id,
-      fromTitle: attachment.originalFilename,
-      createdBy: input.userId,
-    });
 
     publishBoardChange(board.id, attachment.card.publicId);
 

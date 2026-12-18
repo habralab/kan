@@ -177,14 +177,14 @@ describe("AttachmentService.confirm", () => {
 });
 
 describe("AttachmentService.delete", () => {
-  it("soft deletes and logs activity even when S3 deletion fails", async () => {
+  it("commits attachment removal even when S3 deletion fails", async () => {
     vi.spyOn(cardAttachmentRepo, "getByPublicId").mockResolvedValue(
       storedAttachment as never,
     );
     vi.spyOn(sharedUtils, "deleteObject").mockRejectedValue(new Error("s3"));
     const softDelete = vi
-      .spyOn(cardAttachmentRepo, "softDelete")
-      .mockResolvedValue(undefined);
+      .spyOn(cardAttachmentRepo, "softDeleteWithActivity")
+      .mockResolvedValue({ ...storedAttachment, coverCleared: true });
 
     const result = await service.delete({
       attachmentPublicId: "attachment_1",
@@ -192,11 +192,11 @@ describe("AttachmentService.delete", () => {
     });
 
     expect(result).toEqual({ success: true });
-    expect(softDelete).toHaveBeenCalled();
-    expect(cardActivityRepo.create).toHaveBeenCalledWith(
-      expect.anything(),
-      expect.objectContaining({ type: "card.updated.attachment.removed" }),
-    );
+    expect(softDelete).toHaveBeenCalledWith(expect.anything(), {
+      attachmentId: storedAttachment.id,
+      cardId: storedAttachment.cardId,
+      createdBy: "user_1",
+    });
   });
 
   it("throws NOT_FOUND for an already-deleted attachment", async () => {

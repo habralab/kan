@@ -7,6 +7,7 @@ import {
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
+import * as cardAttachmentRepo from "@kan/db/repository/cardAttachment.repo";
 import * as cardCommentRepo from "@kan/db/repository/cardComment.repo";
 import * as checklistRepo from "@kan/db/repository/checklist.repo";
 import { importBoardCustomFields } from "@kan/db/repository/custom-field-import.repo";
@@ -20,6 +21,8 @@ import { decryptToken } from "@kan/server/utils/encryption";
 import { assertPermission } from "@kan/server/utils/permissions";
 import {
   formatTrelloCustomFields,
+  getTrelloCardCoverSource,
+  getTrelloCoverColour,
   getTrelloLabelColour,
   getTrelloLabelName,
 } from "@kan/server/utils/trello";
@@ -44,6 +47,10 @@ import type {
 } from "./import.types.js";
 import { assertFound } from "../../common/assert-found.util.js";
 import { db } from "../../common/session.util.js";
+import {
+  cleanupTrelloCardCover,
+  importTrelloCardCover,
+} from "../card/trello-card-cover.js";
 
 const log = createLogger("import");
 
@@ -105,6 +112,9 @@ const assertCanCreateBoards = async (
 };
 
 const TRELLO_BOARD_CONCURRENCY = 3;
+const TRELLO_COVER_CONCURRENCY = 2;
+const TRELLO_CARD_FIELDS =
+  "id,name,desc,idList,pos,due,labels,idChecklists,checkItemStates,cover,idAttachmentCover";
 const TRELLO_TIMEOUT_MS = 30_000;
 const TRELLO_MAX_ATTEMPTS = 3;
 const TRELLO_ACTION_LIMIT = 1000;
@@ -255,11 +265,73 @@ const shortName = (name: string) => {
   return short === name ? name : `${short}…`;
 };
 
+const prepareTrelloBoardCovers = async (
+  data: TrelloBoard,
+  cardPublicIds: Map<TrelloBoard["cards"][number], string>,
+  ctx: { bucket: string; workspaceId: number; apiKey: string; token: string },
+) => {
+  const covers = new Map<
+    string,
+    {
+      publicId: string;
+      filename: string;
+      originalFilename: string;
+      contentType: string;
+      size: number;
+      s3Key: string;
+    }
+  >();
+
+  await mapWithConcurrency(
+    [...cardPublicIds],
+    TRELLO_COVER_CONCURRENCY,
+    async ([card, cardPublicId]) => {
+      try {
+        const source = getTrelloCardCoverSource(card);
+        if (!source) return;
+
+        const publicId = generateUID();
+        const originalFilename =
+          clip(source.name.trim(), NAME_MAX) || "trello-cover";
+        const filename =
+          originalFilename.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 200) ||
+          "trello-cover";
+        const s3Key = `${ctx.workspaceId}/${cardPublicId}/${publicId}-${filename}`;
+        const imported = await importTrelloCardCover({
+          bucket: ctx.bucket,
+          attachmentPublicId: publicId,
+          targetKey: s3Key,
+          source,
+          apiKey: ctx.apiKey,
+          token: ctx.token,
+        });
+        covers.set(cardPublicId, {
+          publicId,
+          filename,
+          originalFilename,
+          s3Key,
+          ...imported,
+        });
+      } catch {
+        // A missing or invalid image leaves the imported colour cover available.
+        log.warn(
+          { trelloBoardId: data.id, trelloCardId: card.id },
+          "Failed to import a Trello card cover image",
+        );
+      }
+    },
+  );
+
+  return covers;
+};
+
 // One transaction per board, so a failure leaves nothing half-imported.
 const importTrelloBoard = (
   data: TrelloBoard,
   comments: TrelloComment[],
   ctx: { userId: string; workspaceId: number; importId: number | undefined },
+  cardPublicIds: Map<TrelloBoard["cards"][number], string>,
+  covers: Awaited<ReturnType<typeof prepareTrelloBoardCovers>>,
 ) =>
   db.transaction(async (tx) => {
     const txDb = tx as unknown as typeof db;
@@ -317,7 +389,8 @@ const importTrelloBoard = (
         importId,
       });
       (cardsByList.get(list.id) ?? []).forEach((card, index) => {
-        const publicId = generateUID();
+        const publicId = cardPublicIds.get(card);
+        if (!publicId) throw new Error("Missing imported card public ID");
         trelloCardIdByPublicId.set(publicId, card.id);
         cardsInsert.push({
           publicId,
@@ -332,6 +405,8 @@ const importTrelloBoard = (
           index,
           importId,
           dueDate: card.due ? new Date(card.due) : null,
+          coverColourCode: getTrelloCoverColour(card.cover?.color),
+          coverSize: card.cover?.size === "full" ? "full" : "normal",
         });
       });
     }
@@ -346,6 +421,14 @@ const importTrelloBoard = (
     for (const card of newCards) {
       const trelloCardId = trelloCardIdByPublicId.get(card.publicId);
       if (trelloCardId) cardIdBySource.set(trelloCardId, card.id);
+
+      const cover = covers.get(card.publicId);
+      if (cover)
+        await cardAttachmentRepo.createImportedCover(txDb, {
+          ...cover,
+          cardId: card.id,
+          createdBy: userId,
+        });
     }
 
     if (
@@ -493,6 +576,7 @@ export class ImportService {
       createdBy: userId,
     });
     const importId = newImport?.id;
+    const bucket = process.env.NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME;
 
     const results = await mapWithConcurrency(
       input.boardIds,
@@ -503,18 +587,49 @@ export class ImportService {
           const boardUrl = `${trelloUrl()}/boards/${boardId}`;
           const auth = `key=${apiKey}&token=${token}`;
           const data = await fetchTrello<TrelloBoard>(
-            `${boardUrl}?${auth}&lists=open&cards=open&labels=all&labels_limit=1000&checklists=all&customFields=true&card_customFieldItems=true&actions=commentCard&actions_limit=${TRELLO_ACTION_LIMIT}`,
+            `${boardUrl}?${auth}&lists=open&cards=open&card_fields=${TRELLO_CARD_FIELDS}&card_attachments=cover&card_attachment_fields=name,url,bytes,isUpload&labels=all&labels_limit=1000&checklists=all&customFields=true&card_customFieldItems=true&actions=commentCard&actions_limit=${TRELLO_ACTION_LIMIT}`,
           );
           boardName = shortName(data.name);
           const comments = await fetchTrelloComments(
             `${boardUrl}/actions?${auth}`,
             data.actions,
           );
-          await importTrelloBoard(data, comments, {
-            userId,
-            workspaceId: workspace.id,
-            importId,
-          });
+          const listIds = new Set(data.lists.map((list) => list.id));
+          const cardPublicIds = new Map(
+            data.cards
+              .filter((card) => listIds.has(card.idList))
+              .map((card) => [card, generateUID()]),
+          );
+          const covers = bucket
+            ? await prepareTrelloBoardCovers(data, cardPublicIds, {
+                bucket,
+                workspaceId: workspace.id,
+                apiKey,
+                token,
+              })
+            : new Map();
+          try {
+            await importTrelloBoard(
+              data,
+              comments,
+              { userId, workspaceId: workspace.id, importId },
+              cardPublicIds,
+              covers,
+            );
+          } catch (error) {
+            if (bucket)
+              await mapWithConcurrency(
+                [...covers.values()],
+                TRELLO_COVER_CONCURRENCY,
+                ({ publicId, s3Key }) =>
+                  cleanupTrelloCardCover({
+                    bucket,
+                    attachmentPublicId: publicId,
+                    s3Key,
+                  }),
+              );
+            throw error;
+          }
           return null;
         } catch (error) {
           log.error(

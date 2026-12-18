@@ -10,6 +10,7 @@ import {
   customFieldValueInputSchema,
   customFieldValueSchema,
 } from "../../custom-field/dto/custom-field.dto.js";
+import { cardCoverSchema } from "./card-cover.dto.js";
 
 const isoDate = z.iso.datetime();
 // Request due dates arrive as ISO strings; the service works with Dates.
@@ -216,6 +217,7 @@ export const CardDetailSchema = z.object({
   dueDate: isoDate.nullable(),
   createdBy: z.string().nullable(),
   archivedAt: isoDate.nullable(),
+  cover: cardCoverSchema,
   customFieldValues: z.array(customFieldValueSchema),
   labels: z.array(labelSchema),
   attachments: z.array(

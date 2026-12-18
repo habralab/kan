@@ -27,6 +27,7 @@ import * as permissions from "@kan/server/utils/permissions";
 import * as trelloToken from "@kan/server/utils/trello-token";
 
 import { db } from "../../../common/session.util.js";
+import * as trelloCover from "../../card/trello-card-cover.js";
 import { ImportService } from "../import.service.js";
 
 // Runs the import against the test database, with only Trello and auth stubbed.
@@ -170,6 +171,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 
 describe("Trello import (database)", () => {
@@ -456,6 +458,77 @@ describe("Trello import (database)", () => {
         ),
       }),
     ).toBeUndefined();
+  });
+
+  it("persists a selected attachment cover and a separate colour cover", async () => {
+    const name = `Covers ${suffix}`;
+    vi.stubEnv("NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME", "test-bucket");
+    const importImage = vi
+      .spyOn(trelloCover, "importTrelloCardCover")
+      .mockResolvedValue({ size: 123, contentType: "image/png" });
+    stubTrello({
+      covers: {
+        id: "covers",
+        name,
+        labels: [],
+        lists: [{ id: "todo", name: "To do" }],
+        checklists: [],
+        cards: [
+          card("image", "todo", 1, {
+            idAttachmentCover: "a1",
+            attachments: [
+              {
+                id: "a1",
+                name: "selected cover.png",
+                url: "https://trello.com/1/cards/image/attachments/a1/download/selected%20cover.png",
+                isUpload: true,
+              },
+            ],
+            cover: { color: "red", size: "full" },
+          }),
+          card("colour", "todo", 2, {
+            cover: { color: "red", size: "full" },
+          }),
+        ],
+      },
+    });
+
+    await expect(importBoards(["covers"])).resolves.toEqual({
+      boardsCreated: 1,
+      failures: [],
+    });
+
+    const board = must(await boardNamed(name));
+    const list = must(
+      await db.query.lists.findFirst({
+        where: eq(lists.boardId, board.id),
+        with: {
+          cards: {
+            orderBy: asc(cards.position),
+            with: { coverAttachment: true },
+          },
+        },
+      }),
+    );
+    const [image, colour] = list.cards;
+    expect(image).toMatchObject({
+      title: "image",
+      coverColourCode: null,
+      coverSize: "full",
+      coverAttachment: {
+        filename: "selected_cover.png",
+        originalFilename: "selected cover.png",
+        contentType: "image/png",
+        size: 123,
+        s3Key: importImage.mock.calls[0]?.[0].targetKey,
+      },
+    });
+    expect(colour).toMatchObject({
+      title: "colour",
+      coverColourCode: "#f87168",
+      coverSize: "full",
+      coverAttachment: null,
+    });
   });
 
   it("imports a board too large for a single insert", async () => {

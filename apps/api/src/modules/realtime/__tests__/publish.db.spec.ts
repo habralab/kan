@@ -48,6 +48,7 @@ const READS = {
     "byId",
     "bySlug",
     "checkSlugAvailability",
+    "coverUrls",
     // Nobody is watching a board that doesn't exist yet.
     "create",
   ],
@@ -262,6 +263,11 @@ const WRITES: Record<
         ...actor(),
       }),
     update: () => () => card.update({ title: "New", ...byCard() }),
+    setCover: () => () =>
+      card.setCover({
+        cover: { kind: "colour", colourCode: "#355c45" },
+        ...byCard(),
+      }),
     delete: () => () => card.delete(byCard()),
     archive: () => () => card.archive(byCard()),
     unarchive: async () => {

@@ -19,6 +19,7 @@ import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 import { formatToArray } from "~/utils/helpers";
 import Card from "~/views/board/components/Card";
+import { CardCoverImagesProvider } from "~/views/board/components/CardCoverImages";
 import Filters from "~/views/board/components/Filters";
 import { CardModal } from "./CardModal";
 
@@ -121,7 +122,7 @@ export default function PublicBoardView() {
   ]);
 
   return (
-    <>
+    <CardCoverImagesProvider key={data?.publicId} boardPublicId={data?.publicId ?? ""}>
       <PageHead
         title={`${data?.name ?? t`Board`} | ${data?.workspace.name ?? t`Workspace`}`}
       />
@@ -227,6 +228,7 @@ export default function PublicBoardView() {
                               title={card.title}
                               customFields={data.customFields}
                               customFieldValues={card.customFieldValues}
+                              cover={card.cover}
                               labels={card.labelPublicIds.flatMap(
                                 (id) => labelsById.get(id) ?? [],
                               )}
@@ -281,6 +283,6 @@ export default function PublicBoardView() {
           boardSlug={data?.slug}
         />
       </Modal>
-    </>
+    </CardCoverImagesProvider>
   );
 }

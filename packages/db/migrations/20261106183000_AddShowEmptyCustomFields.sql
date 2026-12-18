@@ -1,0 +1,1 @@
+ALTER TABLE "custom_field" ADD COLUMN "showEmptyOnCard" boolean DEFAULT false NOT NULL;

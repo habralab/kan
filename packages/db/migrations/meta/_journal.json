@@ -257,82 +257,236 @@
     {
       "idx": 36,
       "version": "7",
+      "when": 1788273191457,
+      "tag": "20260901143311_AddTimeTracking",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1788275243454,
+      "tag": "20260901150723_AddTimeTrackingPermissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1788289322947,
+      "tag": "20260901190202_AddTimeTrackingMoveGuardIndex",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1788305908913,
+      "tag": "20260901233828_AddTimeTrackingImportSupport",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1788374100837,
+      "tag": "20260902183500_AddTimeTrackingSourceProvenance",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1788398854245,
+      "tag": "20260903012734_RestoreTimeTrackingCascadeDeletes",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1788553158783,
+      "tag": "20260904201918_AddCustomFields",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1788597450108,
+      "tag": "20260905083730_AddCustomFieldMappings",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1788697474807,
+      "tag": "20260906122434_AddCustomFieldMetadataAndDefaults",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1788699430216,
+      "tag": "20260906125710_AddCustomFieldLayout",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1788800694997,
+      "tag": "20260907170454_AddCardCovers",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1788866864787,
+      "tag": "20260908112744_AddBoardBackgrounds",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1789146243427,
+      "tag": "20260911170403_AddCardCompletion",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1789407799285,
+      "tag": "20260914174319_AddDueDatePrecision",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1789415138298,
+      "tag": "20260914194538_AddCardStartDate",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1789417697041,
+      "tag": "20260914202817_AddChecklistItemDueDate",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1789419346651,
+      "tag": "20260914205546_AddChecklistItemAssignee",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1789652981143,
+      "tag": "20260917134941_AddCardRecurrence",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
       "when": 1790111788030,
       "tag": "20260922211628_AddBoardMembers",
       "breakpoints": true
     },
     {
-      "idx": 37,
+      "idx": 55,
       "version": "7",
       "when": 1790111796287,
       "tag": "20260922211636_BackfillBoardMembers",
       "breakpoints": true
     },
     {
-      "idx": 38,
+      "idx": 56,
+      "version": "7",
+      "when": 1793193061384,
+      "tag": "20261028131101_AddCardDueReminders",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1793206402933,
+      "tag": "20261028165322_AddCustomDueReminder",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1793929058000,
+      "tag": "20261106013738_BoardMembersDownstreamBridge",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1793989800327,
+      "tag": "20261106183000_AddShowEmptyCustomFields",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
       "version": "7",
       "when": 1794520876007,
       "tag": "20261112220116_AddApiKeyConfigId",
       "breakpoints": true
     },
     {
-      "idx": 39,
+      "idx": 61,
       "version": "7",
       "when": 1794566949613,
       "tag": "20261113104909_AddStripeSubscriptionFields",
       "breakpoints": true
     },
     {
-      "idx": 40,
+      "idx": 62,
       "version": "7",
       "when": 1795602275504,
       "tag": "20261125102435_AddCardArchive",
       "breakpoints": true
     },
     {
-      "idx": 41,
+      "idx": 63,
       "version": "7",
       "when": 1795777115032,
       "tag": "20261127105835_AddBoardLabels",
       "breakpoints": true
     },
     {
-      "idx": 42,
+      "idx": 64,
       "version": "7",
       "when": 1795985910720,
       "tag": "20261129205830_AddCardPosition",
       "breakpoints": true
     },
     {
-      "idx": 43,
+      "idx": 65,
       "version": "7",
       "when": 1795985912310,
       "tag": "20261129205832_BackfillCardPosition",
       "breakpoints": true
     },
     {
-      "idx": 44,
+      "idx": 66,
       "version": "7",
       "when": 1796050930568,
       "tag": "20261130150210_AddListChecklistPosition",
       "breakpoints": true
     },
     {
-      "idx": 45,
+      "idx": 67,
       "version": "7",
       "when": 1796050931849,
       "tag": "20261130150211_BackfillListChecklistPosition",
       "breakpoints": true
     },
     {
-      "idx": 46,
+      "idx": 68,
       "version": "7",
       "when": 1796137493323,
       "tag": "20261201150453_AddCardSearchVector",
       "breakpoints": true
     },
     {
-      "idx": 47,
+      "idx": 69,
       "version": "7",
       "when": 1796818936817,
       "tag": "20261209122216_AddInviteEmailSent",

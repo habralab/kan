@@ -92,9 +92,13 @@
         "account_userId_user_id_fk": {
           "name": "account_userId_user_id_fk",
           "tableFrom": "account",
-          "columnsFrom": ["userId"],
+          "columnsFrom": [
+            "userId"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         }
@@ -248,9 +252,13 @@
         "apiKey_userId_user_id_fk": {
           "name": "apiKey_userId_user_id_fk",
           "tableFrom": "apiKey",
-          "columnsFrom": ["userId"],
+          "columnsFrom": [
+            "userId"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         }
@@ -319,9 +327,13 @@
         "session_userId_user_id_fk": {
           "name": "session_userId_user_id_fk",
           "tableFrom": "session",
-          "columnsFrom": ["userId"],
+          "columnsFrom": [
+            "userId"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         }
@@ -330,7 +342,9 @@
       "uniqueConstraints": {
         "session_token_unique": {
           "name": "session_token_unique",
-          "columns": ["token"],
+          "columns": [
+            "token"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -474,27 +488,39 @@
         "board_label_workspaceId_workspace_id_fk": {
           "name": "board_label_workspaceId_workspace_id_fk",
           "tableFrom": "board_label",
-          "columnsFrom": ["workspaceId"],
+          "columnsFrom": [
+            "workspaceId"
+          ],
           "tableTo": "workspace",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "board_label_createdBy_user_id_fk": {
           "name": "board_label_createdBy_user_id_fk",
           "tableFrom": "board_label",
-          "columnsFrom": ["createdBy"],
+          "columnsFrom": [
+            "createdBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         },
         "board_label_deletedBy_user_id_fk": {
           "name": "board_label_deletedBy_user_id_fk",
           "tableFrom": "board_label",
-          "columnsFrom": ["deletedBy"],
+          "columnsFrom": [
+            "deletedBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         }
@@ -503,7 +529,9 @@
       "uniqueConstraints": {
         "board_label_publicId_unique": {
           "name": "board_label_publicId_unique",
-          "columns": ["publicId"],
+          "columns": [
+            "publicId"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -549,18 +577,26 @@
         "_board_board_labels_boardId_board_id_fk": {
           "name": "_board_board_labels_boardId_board_id_fk",
           "tableFrom": "_board_board_labels",
-          "columnsFrom": ["boardId"],
+          "columnsFrom": [
+            "boardId"
+          ],
           "tableTo": "board",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "_board_board_labels_boardLabelId_board_label_id_fk": {
           "name": "_board_board_labels_boardLabelId_board_label_id_fk",
           "tableFrom": "_board_board_labels",
-          "columnsFrom": ["boardLabelId"],
+          "columnsFrom": [
+            "boardLabelId"
+          ],
           "tableTo": "board_label",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         }
@@ -568,7 +604,10 @@
       "compositePrimaryKeys": {
         "_board_board_labels_boardId_boardLabelId_pk": {
           "name": "_board_board_labels_boardId_boardLabelId_pk",
-          "columns": ["boardId", "boardLabelId"]
+          "columns": [
+            "boardId",
+            "boardLabelId"
+          ]
         }
       },
       "uniqueConstraints": {},
@@ -635,27 +674,39 @@
         "board_members_boardId_board_id_fk": {
           "name": "board_members_boardId_board_id_fk",
           "tableFrom": "board_members",
-          "columnsFrom": ["boardId"],
+          "columnsFrom": [
+            "boardId"
+          ],
           "tableTo": "board",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "board_members_workspaceMemberId_workspace_members_id_fk": {
           "name": "board_members_workspaceMemberId_workspace_members_id_fk",
           "tableFrom": "board_members",
-          "columnsFrom": ["workspaceMemberId"],
+          "columnsFrom": [
+            "workspaceMemberId"
+          ],
           "tableTo": "workspace_members",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "board_members_createdBy_user_id_fk": {
           "name": "board_members_createdBy_user_id_fk",
           "tableFrom": "board_members",
-          "columnsFrom": ["createdBy"],
+          "columnsFrom": [
+            "createdBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         }
@@ -663,7 +714,10 @@
       "compositePrimaryKeys": {
         "board_members_boardId_workspaceMemberId_pk": {
           "name": "board_members_boardId_workspaceMemberId_pk",
-          "columns": ["boardId", "workspaceMemberId"]
+          "columns": [
+            "boardId",
+            "workspaceMemberId"
+          ]
         }
       },
       "uniqueConstraints": {},
@@ -776,6 +830,18 @@
           "type": "bigint",
           "primaryKey": false,
           "notNull": false
+        },
+        "backgroundColourCode": {
+          "name": "backgroundColourCode",
+          "type": "varchar(7)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "backgroundImageKey": {
+          "name": "backgroundImageKey",
+          "type": "varchar(500)",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {
@@ -790,9 +856,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "board_visibility_idx": {
           "name": "board_visibility_idx",
@@ -805,9 +871,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "board_type_idx": {
           "name": "board_type_idx",
@@ -820,9 +886,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "board_source_idx": {
           "name": "board_source_idx",
@@ -835,9 +901,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "unique_slug_per_workspace": {
           "name": "unique_slug_per_workspace",
@@ -856,60 +922,83 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"board\".\"deletedAt\" IS NULL",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
         "board_createdBy_user_id_fk": {
           "name": "board_createdBy_user_id_fk",
           "tableFrom": "board",
-          "columnsFrom": ["createdBy"],
           "tableTo": "user",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "columnsFrom": [
+            "createdBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
         },
         "board_deletedBy_user_id_fk": {
           "name": "board_deletedBy_user_id_fk",
           "tableFrom": "board",
-          "columnsFrom": ["deletedBy"],
           "tableTo": "user",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "columnsFrom": [
+            "deletedBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
         },
         "board_importId_import_id_fk": {
           "name": "board_importId_import_id_fk",
           "tableFrom": "board",
-          "columnsFrom": ["importId"],
           "tableTo": "import",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "columnsFrom": [
+            "importId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "board_workspaceId_workspace_id_fk": {
           "name": "board_workspaceId_workspace_id_fk",
           "tableFrom": "board",
-          "columnsFrom": ["workspaceId"],
           "tableTo": "workspace",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "columnsFrom": [
+            "workspaceId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "board_publicId_unique": {
           "name": "board_publicId_unique",
-          "columns": ["publicId"],
-          "nullsNotDistinct": false
+          "nullsNotDistinct": false,
+          "columns": [
+            "publicId"
+          ]
         }
       },
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "board_background_colour_code_check": {
+          "name": "board_background_colour_code_check",
+          "value": "\"board\".\"backgroundColourCode\" IS NULL OR \"board\".\"backgroundColourCode\" ~ '^#[0-9A-Fa-f]{6}$'"
+        }
+      },
       "isRLSEnabled": true
     },
     "public.user_board_favorites": {
@@ -972,18 +1061,26 @@
         "user_board_favorites_userId_user_id_fk": {
           "name": "user_board_favorites_userId_user_id_fk",
           "tableFrom": "user_board_favorites",
-          "columnsFrom": ["userId"],
+          "columnsFrom": [
+            "userId"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "user_board_favorites_boardId_board_id_fk": {
           "name": "user_board_favorites_boardId_board_id_fk",
           "tableFrom": "user_board_favorites",
-          "columnsFrom": ["boardId"],
+          "columnsFrom": [
+            "boardId"
+          ],
           "tableTo": "board",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         }
@@ -991,7 +1088,10 @@
       "compositePrimaryKeys": {
         "user_board_favorites_userId_boardId_pk": {
           "name": "user_board_favorites_userId_boardId_pk",
-          "columns": ["userId", "boardId"]
+          "columns": [
+            "userId",
+            "boardId"
+          ]
         }
       },
       "uniqueConstraints": {},
@@ -1131,6 +1231,25 @@
           "primaryKey": false,
           "notNull": false
         },
+        "toDueDateHasTime": {
+          "name": "toDueDateHasTime",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "fromStartDate": {
+          "name": "fromStartDate",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "toStartDate": {
+          "name": "toStartDate",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
         "sourceBoardId": {
           "name": "sourceBoardId",
           "type": "bigint",
@@ -1162,100 +1281,138 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "card_activity_cardId_card_id_fk": {
           "name": "card_activity_cardId_card_id_fk",
           "tableFrom": "card_activity",
-          "columnsFrom": ["cardId"],
           "tableTo": "card",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "columnsFrom": [
+            "cardId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "card_activity_fromListId_list_id_fk": {
           "name": "card_activity_fromListId_list_id_fk",
           "tableFrom": "card_activity",
-          "columnsFrom": ["fromListId"],
           "tableTo": "list",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "columnsFrom": [
+            "fromListId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "card_activity_toListId_list_id_fk": {
           "name": "card_activity_toListId_list_id_fk",
           "tableFrom": "card_activity",
-          "columnsFrom": ["toListId"],
           "tableTo": "list",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "columnsFrom": [
+            "toListId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "card_activity_labelId_label_id_fk": {
           "name": "card_activity_labelId_label_id_fk",
           "tableFrom": "card_activity",
-          "columnsFrom": ["labelId"],
           "tableTo": "label",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "columnsFrom": [
+            "labelId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "card_activity_workspaceMemberId_workspace_members_id_fk": {
           "name": "card_activity_workspaceMemberId_workspace_members_id_fk",
           "tableFrom": "card_activity",
-          "columnsFrom": ["workspaceMemberId"],
           "tableTo": "workspace_members",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "columnsFrom": [
+            "workspaceMemberId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
         },
         "card_activity_createdBy_user_id_fk": {
           "name": "card_activity_createdBy_user_id_fk",
           "tableFrom": "card_activity",
-          "columnsFrom": ["createdBy"],
           "tableTo": "user",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "columnsFrom": [
+            "createdBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
         },
         "card_activity_commentId_card_comments_id_fk": {
           "name": "card_activity_commentId_card_comments_id_fk",
           "tableFrom": "card_activity",
-          "columnsFrom": ["commentId"],
           "tableTo": "card_comments",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "columnsFrom": [
+            "commentId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "card_activity_sourceBoardId_board_id_fk": {
           "name": "card_activity_sourceBoardId_board_id_fk",
           "tableFrom": "card_activity",
-          "columnsFrom": ["sourceBoardId"],
           "tableTo": "board",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "columnsFrom": [
+            "sourceBoardId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
         },
         "card_activity_attachmentId_card_attachment_id_fk": {
           "name": "card_activity_attachmentId_card_attachment_id_fk",
           "tableFrom": "card_activity",
-          "columnsFrom": ["attachmentId"],
           "tableTo": "card_attachment",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "columnsFrom": [
+            "attachmentId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "card_activity_publicId_unique": {
           "name": "card_activity_publicId_unique",
-          "columns": ["publicId"],
-          "nullsNotDistinct": false
+          "nullsNotDistinct": false,
+          "columns": [
+            "publicId"
+          ]
         }
       },
       "policies": {},
@@ -1361,18 +1518,26 @@
         "card_attachment_cardId_card_id_fk": {
           "name": "card_attachment_cardId_card_id_fk",
           "tableFrom": "card_attachment",
-          "columnsFrom": ["cardId"],
+          "columnsFrom": [
+            "cardId"
+          ],
           "tableTo": "card",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "card_attachment_createdBy_user_id_fk": {
           "name": "card_attachment_createdBy_user_id_fk",
           "tableFrom": "card_attachment",
-          "columnsFrom": ["createdBy"],
+          "columnsFrom": [
+            "createdBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         }
@@ -1381,7 +1546,9 @@
       "uniqueConstraints": {
         "card_attachment_publicId_unique": {
           "name": "card_attachment_publicId_unique",
-          "columns": ["publicId"],
+          "columns": [
+            "publicId"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -1411,18 +1578,26 @@
         "_card_workspace_members_cardId_card_id_fk": {
           "name": "_card_workspace_members_cardId_card_id_fk",
           "tableFrom": "_card_workspace_members",
-          "columnsFrom": ["cardId"],
+          "columnsFrom": [
+            "cardId"
+          ],
           "tableTo": "card",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "_card_workspace_members_workspaceMemberId_workspace_members_id_fk": {
           "name": "_card_workspace_members_workspaceMemberId_workspace_members_id_fk",
           "tableFrom": "_card_workspace_members",
-          "columnsFrom": ["workspaceMemberId"],
+          "columnsFrom": [
+            "workspaceMemberId"
+          ],
           "tableTo": "workspace_members",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         }
@@ -1430,7 +1605,10 @@
       "compositePrimaryKeys": {
         "_card_workspace_members_cardId_workspaceMemberId_pk": {
           "name": "_card_workspace_members_cardId_workspaceMemberId_pk",
-          "columns": ["cardId", "workspaceMemberId"]
+          "columns": [
+            "cardId",
+            "workspaceMemberId"
+          ]
         }
       },
       "uniqueConstraints": {},
@@ -1545,6 +1723,83 @@
           "type": "timestamp",
           "primaryKey": false,
           "notNull": false
+        },
+        "startDate": {
+          "name": "startDate",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "completed": {
+          "name": "completed",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "coverColourCode": {
+          "name": "coverColourCode",
+          "type": "varchar(7)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "coverAttachmentId": {
+          "name": "coverAttachmentId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "coverSize": {
+          "name": "coverSize",
+          "type": "card_cover_size",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'normal'"
+        },
+        "dueDateHasTime": {
+          "name": "dueDateHasTime",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "dueReminderMinutes": {
+          "name": "dueReminderMinutes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dueReminderCustom": {
+          "name": "dueReminderCustom",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dueReminderAt": {
+          "name": "dueReminderAt",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "recurrenceRule": {
+          "name": "recurrenceRule",
+          "type": "card_recurrence_rule",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "recurrenceTimezone": {
+          "name": "recurrenceTimezone",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "recurrenceAnchorDate": {
+          "name": "recurrenceAnchorDate",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {
@@ -1606,65 +1861,132 @@
           "method": "btree",
           "where": "\"card\".\"archivedAt\" is not null",
           "concurrently": false
+        },
+        "card_cover_attachment_idx": {
+          "name": "card_cover_attachment_idx",
+          "columns": [
+            {
+              "expression": "coverAttachmentId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
         "card_createdBy_user_id_fk": {
           "name": "card_createdBy_user_id_fk",
           "tableFrom": "card",
-          "columnsFrom": ["createdBy"],
+          "columnsFrom": [
+            "createdBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         },
         "card_deletedBy_user_id_fk": {
           "name": "card_deletedBy_user_id_fk",
           "tableFrom": "card",
-          "columnsFrom": ["deletedBy"],
+          "columnsFrom": [
+            "deletedBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         },
         "card_archivedBy_user_id_fk": {
           "name": "card_archivedBy_user_id_fk",
           "tableFrom": "card",
-          "columnsFrom": ["archivedBy"],
+          "columnsFrom": [
+            "archivedBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         },
         "card_listId_list_id_fk": {
           "name": "card_listId_list_id_fk",
           "tableFrom": "card",
-          "columnsFrom": ["listId"],
+          "columnsFrom": [
+            "listId"
+          ],
           "tableTo": "list",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "card_importId_import_id_fk": {
           "name": "card_importId_import_id_fk",
           "tableFrom": "card",
-          "columnsFrom": ["importId"],
+          "columnsFrom": [
+            "importId"
+          ],
           "tableTo": "import",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "no action"
+        },
+        "card_coverAttachmentId_card_attachment_id_fk": {
+          "name": "card_coverAttachmentId_card_attachment_id_fk",
+          "tableFrom": "card",
+          "tableTo": "card_attachment",
+          "columnsFrom": [
+            "coverAttachmentId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "card_publicId_unique": {
           "name": "card_publicId_unique",
-          "columns": ["publicId"],
+          "columns": [
+            "publicId"
+          ],
           "nullsNotDistinct": false
         }
       },
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "card_cover_colour_code_check": {
+          "name": "card_cover_colour_code_check",
+          "value": "\"card\".\"coverColourCode\" IS NULL OR \"card\".\"coverColourCode\" ~ '^#[0-9A-Fa-f]{6}$'"
+        },
+        "card_cover_source_check": {
+          "name": "card_cover_source_check",
+          "value": "\"card\".\"coverColourCode\" IS NULL OR \"card\".\"coverAttachmentId\" IS NULL"
+        },
+        "card_recurrence_configuration_check": {
+          "name": "card_recurrence_configuration_check",
+          "value": "(\"card\".\"recurrenceRule\" IS NULL AND \"card\".\"recurrenceTimezone\" IS NULL AND \"card\".\"recurrenceAnchorDate\" IS NULL) OR (\"card\".\"recurrenceRule\" IS NOT NULL AND \"card\".\"dueDate\" IS NOT NULL AND \"card\".\"recurrenceTimezone\" IS NOT NULL AND \"card\".\"recurrenceAnchorDate\" IS NOT NULL)"
+        },
+        "card_due_reminder_configuration_check": {
+          "name": "card_due_reminder_configuration_check",
+          "value": "(\"card\".\"dueReminderMinutes\" IS NULL AND \"card\".\"dueReminderCustom\" IS NULL AND \"card\".\"dueReminderAt\" IS NULL) OR (\"card\".\"dueDate\" IS NOT NULL AND ((\"card\".\"dueReminderMinutes\" IS NOT NULL AND \"card\".\"dueReminderMinutes\" >= 0 AND \"card\".\"dueReminderCustom\" IS NULL AND \"card\".\"dueDateHasTime\" AND \"card\".\"dueReminderAt\" IS NOT NULL) OR (\"card\".\"dueReminderMinutes\" IS NULL AND \"card\".\"dueReminderCustom\" IS NOT NULL)))"
+        }
+      },
       "isRLSEnabled": true
     },
     "public._card_labels": {
@@ -1689,18 +2011,26 @@
         "_card_labels_cardId_card_id_fk": {
           "name": "_card_labels_cardId_card_id_fk",
           "tableFrom": "_card_labels",
-          "columnsFrom": ["cardId"],
+          "columnsFrom": [
+            "cardId"
+          ],
           "tableTo": "card",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "_card_labels_labelId_label_id_fk": {
           "name": "_card_labels_labelId_label_id_fk",
           "tableFrom": "_card_labels",
-          "columnsFrom": ["labelId"],
+          "columnsFrom": [
+            "labelId"
+          ],
           "tableTo": "label",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         }
@@ -1708,7 +2038,10 @@
       "compositePrimaryKeys": {
         "_card_labels_cardId_labelId_pk": {
           "name": "_card_labels_cardId_labelId_pk",
-          "columns": ["cardId", "labelId"]
+          "columns": [
+            "cardId",
+            "labelId"
+          ]
         }
       },
       "uniqueConstraints": {},
@@ -1797,27 +2130,39 @@
         "card_comments_cardId_card_id_fk": {
           "name": "card_comments_cardId_card_id_fk",
           "tableFrom": "card_comments",
-          "columnsFrom": ["cardId"],
+          "columnsFrom": [
+            "cardId"
+          ],
           "tableTo": "card",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "card_comments_createdBy_user_id_fk": {
           "name": "card_comments_createdBy_user_id_fk",
           "tableFrom": "card_comments",
-          "columnsFrom": ["createdBy"],
+          "columnsFrom": [
+            "createdBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         },
         "card_comments_deletedBy_user_id_fk": {
           "name": "card_comments_deletedBy_user_id_fk",
           "tableFrom": "card_comments",
-          "columnsFrom": ["deletedBy"],
+          "columnsFrom": [
+            "deletedBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         }
@@ -1826,7 +2171,9 @@
       "uniqueConstraints": {
         "card_comments_publicId_unique": {
           "name": "card_comments_publicId_unique",
-          "columns": ["publicId"],
+          "columns": [
+            "publicId"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -1912,6 +2259,25 @@
           "type": "uuid",
           "primaryKey": false,
           "notNull": false
+        },
+        "dueDate": {
+          "name": "dueDate",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dueDateHasTime": {
+          "name": "dueDateHasTime",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "assigneeId": {
+          "name": "assigneeId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {
@@ -1960,39 +2326,66 @@
         }
       },
       "foreignKeys": {
+        "card_checklist_item_assigneeId_workspace_members_id_fk": {
+          "name": "card_checklist_item_assigneeId_workspace_members_id_fk",
+          "tableFrom": "card_checklist_item",
+          "tableTo": "workspace_members",
+          "columnsFrom": [
+            "assigneeId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
         "card_checklist_item_checklistId_card_checklist_id_fk": {
           "name": "card_checklist_item_checklistId_card_checklist_id_fk",
           "tableFrom": "card_checklist_item",
-          "columnsFrom": ["checklistId"],
           "tableTo": "card_checklist",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "columnsFrom": [
+            "checklistId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "card_checklist_item_createdBy_user_id_fk": {
           "name": "card_checklist_item_createdBy_user_id_fk",
           "tableFrom": "card_checklist_item",
-          "columnsFrom": ["createdBy"],
           "tableTo": "user",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "columnsFrom": [
+            "createdBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
         },
         "card_checklist_item_deletedBy_user_id_fk": {
           "name": "card_checklist_item_deletedBy_user_id_fk",
           "tableFrom": "card_checklist_item",
-          "columnsFrom": ["deletedBy"],
           "tableTo": "user",
-          "columnsTo": ["id"],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "columnsFrom": [
+            "deletedBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "card_checklist_item_publicId_unique": {
           "name": "card_checklist_item_publicId_unique",
-          "columns": ["publicId"],
+          "columns": [
+            "publicId"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -2122,27 +2515,39 @@
         "card_checklist_cardId_card_id_fk": {
           "name": "card_checklist_cardId_card_id_fk",
           "tableFrom": "card_checklist",
-          "columnsFrom": ["cardId"],
+          "columnsFrom": [
+            "cardId"
+          ],
           "tableTo": "card",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "card_checklist_createdBy_user_id_fk": {
           "name": "card_checklist_createdBy_user_id_fk",
           "tableFrom": "card_checklist",
-          "columnsFrom": ["createdBy"],
+          "columnsFrom": [
+            "createdBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         },
         "card_checklist_deletedBy_user_id_fk": {
           "name": "card_checklist_deletedBy_user_id_fk",
           "tableFrom": "card_checklist",
-          "columnsFrom": ["deletedBy"],
+          "columnsFrom": [
+            "deletedBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         }
@@ -2151,7 +2556,9 @@
       "uniqueConstraints": {
         "card_checklist_publicId_unique": {
           "name": "card_checklist_publicId_unique",
-          "columns": ["publicId"],
+          "columns": [
+            "publicId"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -2213,9 +2620,13 @@
         "feedback_createdBy_user_id_fk": {
           "name": "feedback_createdBy_user_id_fk",
           "tableFrom": "feedback",
-          "columnsFrom": ["createdBy"],
+          "columnsFrom": [
+            "createdBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         }
@@ -2275,9 +2686,13 @@
         "import_createdBy_user_id_fk": {
           "name": "import_createdBy_user_id_fk",
           "tableFrom": "import",
-          "columnsFrom": ["createdBy"],
+          "columnsFrom": [
+            "createdBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         }
@@ -2286,7 +2701,9 @@
       "uniqueConstraints": {
         "import_publicId_unique": {
           "name": "import_publicId_unique",
-          "columns": ["publicId"],
+          "columns": [
+            "publicId"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -2371,36 +2788,52 @@
         "label_createdBy_user_id_fk": {
           "name": "label_createdBy_user_id_fk",
           "tableFrom": "label",
-          "columnsFrom": ["createdBy"],
+          "columnsFrom": [
+            "createdBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         },
         "label_boardId_board_id_fk": {
           "name": "label_boardId_board_id_fk",
           "tableFrom": "label",
-          "columnsFrom": ["boardId"],
+          "columnsFrom": [
+            "boardId"
+          ],
           "tableTo": "board",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "label_importId_import_id_fk": {
           "name": "label_importId_import_id_fk",
           "tableFrom": "label",
-          "columnsFrom": ["importId"],
+          "columnsFrom": [
+            "importId"
+          ],
           "tableTo": "import",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
         "label_deletedBy_user_id_fk": {
           "name": "label_deletedBy_user_id_fk",
           "tableFrom": "label",
-          "columnsFrom": ["deletedBy"],
+          "columnsFrom": [
+            "deletedBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         }
@@ -2409,7 +2842,9 @@
       "uniqueConstraints": {
         "label_publicId_unique": {
           "name": "label_publicId_unique",
-          "columns": ["publicId"],
+          "columns": [
+            "publicId"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -2524,36 +2959,52 @@
         "list_createdBy_user_id_fk": {
           "name": "list_createdBy_user_id_fk",
           "tableFrom": "list",
-          "columnsFrom": ["createdBy"],
+          "columnsFrom": [
+            "createdBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         },
         "list_deletedBy_user_id_fk": {
           "name": "list_deletedBy_user_id_fk",
           "tableFrom": "list",
-          "columnsFrom": ["deletedBy"],
+          "columnsFrom": [
+            "deletedBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         },
         "list_boardId_board_id_fk": {
           "name": "list_boardId_board_id_fk",
           "tableFrom": "list",
-          "columnsFrom": ["boardId"],
+          "columnsFrom": [
+            "boardId"
+          ],
           "tableTo": "board",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "list_importId_import_id_fk": {
           "name": "list_importId_import_id_fk",
           "tableFrom": "list",
-          "columnsFrom": ["importId"],
+          "columnsFrom": [
+            "importId"
+          ],
           "tableTo": "import",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "no action"
         }
@@ -2562,7 +3013,9 @@
       "uniqueConstraints": {
         "list_publicId_unique": {
           "name": "list_publicId_unique",
-          "columns": ["publicId"],
+          "columns": [
+            "publicId"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -2632,7 +3085,9 @@
       "uniqueConstraints": {
         "user_email_unique": {
           "name": "user_email_unique",
-          "columns": ["email"],
+          "columns": [
+            "email"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -2692,9 +3147,13 @@
         "integration_userId_user_id_fk": {
           "name": "integration_userId_user_id_fk",
           "tableFrom": "integration",
-          "columnsFrom": ["userId"],
+          "columnsFrom": [
+            "userId"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         }
@@ -2702,7 +3161,10 @@
       "compositePrimaryKeys": {
         "integration_pkey": {
           "name": "integration_pkey",
-          "columns": ["userId", "provider"]
+          "columns": [
+            "userId",
+            "provider"
+          ]
         }
       },
       "uniqueConstraints": {},
@@ -2763,18 +3225,26 @@
         "workspace_slug_checks_workspaceId_workspace_id_fk": {
           "name": "workspace_slug_checks_workspaceId_workspace_id_fk",
           "tableFrom": "workspace_slug_checks",
-          "columnsFrom": ["workspaceId"],
+          "columnsFrom": [
+            "workspaceId"
+          ],
           "tableTo": "workspace",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "no action"
         },
         "workspace_slug_checks_createdBy_user_id_fk": {
           "name": "workspace_slug_checks_createdBy_user_id_fk",
           "tableFrom": "workspace_slug_checks",
-          "columnsFrom": ["createdBy"],
+          "columnsFrom": [
+            "createdBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         }
@@ -2809,7 +3279,9 @@
       "uniqueConstraints": {
         "workspace_slugs_slug_unique": {
           "name": "workspace_slugs_slug_unique",
-          "columns": ["slug"],
+          "columns": [
+            "slug"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -2909,36 +3381,52 @@
         "workspace_members_userId_user_id_fk": {
           "name": "workspace_members_userId_user_id_fk",
           "tableFrom": "workspace_members",
-          "columnsFrom": ["userId"],
+          "columnsFrom": [
+            "userId"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         },
         "workspace_members_workspaceId_workspace_id_fk": {
           "name": "workspace_members_workspaceId_workspace_id_fk",
           "tableFrom": "workspace_members",
-          "columnsFrom": ["workspaceId"],
+          "columnsFrom": [
+            "workspaceId"
+          ],
           "tableTo": "workspace",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "workspace_members_deletedBy_user_id_fk": {
           "name": "workspace_members_deletedBy_user_id_fk",
           "tableFrom": "workspace_members",
-          "columnsFrom": ["deletedBy"],
+          "columnsFrom": [
+            "deletedBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         },
         "workspace_members_roleId_workspace_roles_id_fk": {
           "name": "workspace_members_roleId_workspace_roles_id_fk",
           "tableFrom": "workspace_members",
-          "columnsFrom": ["roleId"],
+          "columnsFrom": [
+            "roleId"
+          ],
           "tableTo": "workspace_roles",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "restrict"
         }
@@ -2947,7 +3435,9 @@
       "uniqueConstraints": {
         "workspace_members_publicId_unique": {
           "name": "workspace_members_publicId_unique",
-          "columns": ["publicId"],
+          "columns": [
+            "publicId"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -3078,18 +3568,26 @@
         "workspace_createdBy_user_id_fk": {
           "name": "workspace_createdBy_user_id_fk",
           "tableFrom": "workspace",
-          "columnsFrom": ["createdBy"],
+          "columnsFrom": [
+            "createdBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         },
         "workspace_deletedBy_user_id_fk": {
           "name": "workspace_deletedBy_user_id_fk",
           "tableFrom": "workspace",
-          "columnsFrom": ["deletedBy"],
+          "columnsFrom": [
+            "deletedBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         }
@@ -3098,12 +3596,16 @@
       "uniqueConstraints": {
         "workspace_publicId_unique": {
           "name": "workspace_publicId_unique",
-          "columns": ["publicId"],
+          "columns": [
+            "publicId"
+          ],
           "nullsNotDistinct": false
         },
         "workspace_slug_unique": {
           "name": "workspace_slug_unique",
-          "columns": ["slug"],
+          "columns": [
+            "slug"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -3256,9 +3758,13 @@
         "subscription_referenceId_workspace_publicId_fk": {
           "name": "subscription_referenceId_workspace_publicId_fk",
           "tableFrom": "subscription",
-          "columnsFrom": ["referenceId"],
+          "columnsFrom": [
+            "referenceId"
+          ],
           "tableTo": "workspace",
-          "columnsTo": ["publicId"],
+          "columnsTo": [
+            "publicId"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         }
@@ -3342,27 +3848,39 @@
         "workspace_invite_links_workspaceId_workspace_id_fk": {
           "name": "workspace_invite_links_workspaceId_workspace_id_fk",
           "tableFrom": "workspace_invite_links",
-          "columnsFrom": ["workspaceId"],
+          "columnsFrom": [
+            "workspaceId"
+          ],
           "tableTo": "workspace",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "workspace_invite_links_createdBy_user_id_fk": {
           "name": "workspace_invite_links_createdBy_user_id_fk",
           "tableFrom": "workspace_invite_links",
-          "columnsFrom": ["createdBy"],
+          "columnsFrom": [
+            "createdBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         },
         "workspace_invite_links_updatedBy_user_id_fk": {
           "name": "workspace_invite_links_updatedBy_user_id_fk",
           "tableFrom": "workspace_invite_links",
-          "columnsFrom": ["updatedBy"],
+          "columnsFrom": [
+            "updatedBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "set null"
         }
@@ -3371,12 +3889,16 @@
       "uniqueConstraints": {
         "workspace_invite_links_publicId_unique": {
           "name": "workspace_invite_links_publicId_unique",
-          "columns": ["publicId"],
+          "columns": [
+            "publicId"
+          ],
           "nullsNotDistinct": false
         },
         "workspace_invite_links_code_unique": {
           "name": "workspace_invite_links_code_unique",
-          "columns": ["code"],
+          "columns": [
+            "code"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -3551,9 +4073,13 @@
         "workspace_role_permissions_workspaceRoleId_workspace_roles_id_fk": {
           "name": "workspace_role_permissions_workspaceRoleId_workspace_roles_id_fk",
           "tableFrom": "workspace_role_permissions",
-          "columnsFrom": ["workspaceRoleId"],
+          "columnsFrom": [
+            "workspaceRoleId"
+          ],
           "tableTo": "workspace_roles",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         }
@@ -3667,9 +4193,13 @@
         "workspace_roles_workspaceId_workspace_id_fk": {
           "name": "workspace_roles_workspaceId_workspace_id_fk",
           "tableFrom": "workspace_roles",
-          "columnsFrom": ["workspaceId"],
+          "columnsFrom": [
+            "workspaceId"
+          ],
           "tableTo": "workspace",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         }
@@ -3678,7 +4208,9 @@
       "uniqueConstraints": {
         "workspace_roles_publicId_unique": {
           "name": "workspace_roles_publicId_unique",
-          "columns": ["publicId"],
+          "columns": [
+            "publicId"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -3888,36 +4420,52 @@
         "notification_userId_user_id_fk": {
           "name": "notification_userId_user_id_fk",
           "tableFrom": "notification",
-          "columnsFrom": ["userId"],
+          "columnsFrom": [
+            "userId"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "notification_cardId_card_id_fk": {
           "name": "notification_cardId_card_id_fk",
           "tableFrom": "notification",
-          "columnsFrom": ["cardId"],
+          "columnsFrom": [
+            "cardId"
+          ],
           "tableTo": "card",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "notification_commentId_card_comments_id_fk": {
           "name": "notification_commentId_card_comments_id_fk",
           "tableFrom": "notification",
-          "columnsFrom": ["commentId"],
+          "columnsFrom": [
+            "commentId"
+          ],
           "tableTo": "card_comments",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "notification_workspaceId_workspace_id_fk": {
           "name": "notification_workspaceId_workspace_id_fk",
           "tableFrom": "notification",
-          "columnsFrom": ["workspaceId"],
+          "columnsFrom": [
+            "workspaceId"
+          ],
           "tableTo": "workspace",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         }
@@ -3926,7 +4474,9 @@
       "uniqueConstraints": {
         "notification_publicId_unique": {
           "name": "notification_publicId_unique",
-          "columns": ["publicId"],
+          "columns": [
+            "publicId"
+          ],
           "nullsNotDistinct": false
         }
       },
@@ -4028,18 +4578,26 @@
         "workspace_webhooks_workspaceId_workspace_id_fk": {
           "name": "workspace_webhooks_workspaceId_workspace_id_fk",
           "tableFrom": "workspace_webhooks",
-          "columnsFrom": ["workspaceId"],
+          "columnsFrom": [
+            "workspaceId"
+          ],
           "tableTo": "workspace",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         },
         "workspace_webhooks_createdBy_user_id_fk": {
           "name": "workspace_webhooks_createdBy_user_id_fk",
           "tableFrom": "workspace_webhooks",
-          "columnsFrom": ["createdBy"],
+          "columnsFrom": [
+            "createdBy"
+          ],
           "tableTo": "user",
-          "columnsTo": ["id"],
+          "columnsTo": [
+            "id"
+          ],
           "onUpdate": "no action",
           "onDelete": "cascade"
         }
@@ -4048,12 +4606,2365 @@
       "uniqueConstraints": {
         "workspace_webhooks_publicId_unique": {
           "name": "workspace_webhooks_publicId_unique",
-          "columns": ["publicId"],
+          "columns": [
+            "publicId"
+          ],
           "nullsNotDistinct": false
         }
       },
       "policies": {},
       "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.card_reminder_delivery": {
+      "name": "card_reminder_delivery",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "cardId": {
+          "name": "cardId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "userId": {
+          "name": "userId",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reminderAt": {
+          "name": "reminderAt",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "claimUntil": {
+          "name": "claimUntil",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sentAt": {
+          "name": "sentAt",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "card_reminder_delivery_unique_idx": {
+          "name": "card_reminder_delivery_unique_idx",
+          "columns": [
+            {
+              "expression": "cardId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "userId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "reminderAt",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "card_reminder_delivery_cardId_card_id_fk": {
+          "name": "card_reminder_delivery_cardId_card_id_fk",
+          "tableFrom": "card_reminder_delivery",
+          "tableTo": "card",
+          "columnsFrom": [
+            "cardId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "card_reminder_delivery_userId_user_id_fk": {
+          "name": "card_reminder_delivery_userId_user_id_fk",
+          "tableFrom": "card_reminder_delivery",
+          "tableTo": "user",
+          "columnsFrom": [
+            "userId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.card_custom_field_value": {
+      "name": "card_custom_field_value",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "publicId": {
+          "name": "publicId",
+          "type": "varchar(12)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cardId": {
+          "name": "cardId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "customFieldId": {
+          "name": "customFieldId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fieldType": {
+          "name": "fieldType",
+          "type": "custom_field_type",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "optionId": {
+          "name": "optionId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "textValue": {
+          "name": "textValue",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "numberValue": {
+          "name": "numberValue",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dateValue": {
+          "name": "dateValue",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "checkboxValue": {
+          "name": "checkboxValue",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "createdBy": {
+          "name": "createdBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updatedAt": {
+          "name": "updatedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updatedBy": {
+          "name": "updatedBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "importId": {
+          "name": "importId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "card_custom_field_value_field_option_idx": {
+          "name": "card_custom_field_value_field_option_idx",
+          "columns": [
+            {
+              "expression": "customFieldId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "optionId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"card_custom_field_value\".\"optionId\" IS NOT NULL",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "card_custom_field_value_field_checkbox_idx": {
+          "name": "card_custom_field_value_field_checkbox_idx",
+          "columns": [
+            {
+              "expression": "customFieldId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "checkboxValue",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"card_custom_field_value\".\"checkboxValue\" IS NOT NULL",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "card_custom_field_value_cardId_card_id_fk": {
+          "name": "card_custom_field_value_cardId_card_id_fk",
+          "tableFrom": "card_custom_field_value",
+          "tableTo": "card",
+          "columnsFrom": [
+            "cardId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "card_custom_field_value_createdBy_user_id_fk": {
+          "name": "card_custom_field_value_createdBy_user_id_fk",
+          "tableFrom": "card_custom_field_value",
+          "tableTo": "user",
+          "columnsFrom": [
+            "createdBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "card_custom_field_value_updatedBy_user_id_fk": {
+          "name": "card_custom_field_value_updatedBy_user_id_fk",
+          "tableFrom": "card_custom_field_value",
+          "tableTo": "user",
+          "columnsFrom": [
+            "updatedBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "card_custom_field_value_importId_import_id_fk": {
+          "name": "card_custom_field_value_importId_import_id_fk",
+          "tableFrom": "card_custom_field_value",
+          "tableTo": "import",
+          "columnsFrom": [
+            "importId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "card_custom_field_value_field_type_fk": {
+          "name": "card_custom_field_value_field_type_fk",
+          "tableFrom": "card_custom_field_value",
+          "tableTo": "custom_field",
+          "columnsFrom": [
+            "customFieldId",
+            "fieldType"
+          ],
+          "columnsTo": [
+            "id",
+            "type"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "card_custom_field_value_option_field_fk": {
+          "name": "card_custom_field_value_option_field_fk",
+          "tableFrom": "card_custom_field_value",
+          "tableTo": "custom_field_option",
+          "columnsFrom": [
+            "optionId",
+            "customFieldId"
+          ],
+          "columnsTo": [
+            "id",
+            "customFieldId"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "card_custom_field_value_publicId_unique": {
+          "name": "card_custom_field_value_publicId_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "publicId"
+          ]
+        },
+        "card_custom_field_value_card_field_unique": {
+          "name": "card_custom_field_value_card_field_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "cardId",
+            "customFieldId"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "card_custom_field_value_shape_check": {
+          "name": "card_custom_field_value_shape_check",
+          "value": "(\n        \"card_custom_field_value\".\"fieldType\" = 'text'\n        AND \"card_custom_field_value\".\"textValue\" IS NOT NULL\n        AND \"card_custom_field_value\".\"numberValue\" IS NULL\n        AND \"card_custom_field_value\".\"dateValue\" IS NULL\n        AND \"card_custom_field_value\".\"checkboxValue\" IS NULL\n        AND \"card_custom_field_value\".\"optionId\" IS NULL\n      ) OR (\n        \"card_custom_field_value\".\"fieldType\" = 'number'\n        AND \"card_custom_field_value\".\"textValue\" IS NULL\n        AND \"card_custom_field_value\".\"numberValue\" IS NOT NULL\n        AND \"card_custom_field_value\".\"dateValue\" IS NULL\n        AND \"card_custom_field_value\".\"checkboxValue\" IS NULL\n        AND \"card_custom_field_value\".\"optionId\" IS NULL\n      ) OR (\n        \"card_custom_field_value\".\"fieldType\" = 'date'\n        AND \"card_custom_field_value\".\"textValue\" IS NULL\n        AND \"card_custom_field_value\".\"numberValue\" IS NULL\n        AND \"card_custom_field_value\".\"dateValue\" IS NOT NULL\n        AND \"card_custom_field_value\".\"checkboxValue\" IS NULL\n        AND \"card_custom_field_value\".\"optionId\" IS NULL\n      ) OR (\n        \"card_custom_field_value\".\"fieldType\" = 'checkbox'\n        AND \"card_custom_field_value\".\"textValue\" IS NULL\n        AND \"card_custom_field_value\".\"numberValue\" IS NULL\n        AND \"card_custom_field_value\".\"dateValue\" IS NULL\n        AND \"card_custom_field_value\".\"checkboxValue\" IS NOT NULL\n        AND \"card_custom_field_value\".\"optionId\" IS NULL\n      ) OR (\n        \"card_custom_field_value\".\"fieldType\" = 'select'\n        AND \"card_custom_field_value\".\"textValue\" IS NULL\n        AND \"card_custom_field_value\".\"numberValue\" IS NULL\n        AND \"card_custom_field_value\".\"dateValue\" IS NULL\n        AND \"card_custom_field_value\".\"checkboxValue\" IS NULL\n        AND \"card_custom_field_value\".\"optionId\" IS NOT NULL\n      )"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.custom_field_default_value": {
+      "name": "custom_field_default_value",
+      "schema": "",
+      "columns": {
+        "customFieldId": {
+          "name": "customFieldId",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "fieldType": {
+          "name": "fieldType",
+          "type": "custom_field_type",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "optionId": {
+          "name": "optionId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "textValue": {
+          "name": "textValue",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "numberValue": {
+          "name": "numberValue",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dateValue": {
+          "name": "dateValue",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "checkboxValue": {
+          "name": "checkboxValue",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "createdBy": {
+          "name": "createdBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updatedAt": {
+          "name": "updatedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updatedBy": {
+          "name": "updatedBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "custom_field_default_value_createdBy_user_id_fk": {
+          "name": "custom_field_default_value_createdBy_user_id_fk",
+          "tableFrom": "custom_field_default_value",
+          "tableTo": "user",
+          "columnsFrom": [
+            "createdBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "custom_field_default_value_updatedBy_user_id_fk": {
+          "name": "custom_field_default_value_updatedBy_user_id_fk",
+          "tableFrom": "custom_field_default_value",
+          "tableTo": "user",
+          "columnsFrom": [
+            "updatedBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "custom_field_default_value_field_type_fk": {
+          "name": "custom_field_default_value_field_type_fk",
+          "tableFrom": "custom_field_default_value",
+          "tableTo": "custom_field",
+          "columnsFrom": [
+            "customFieldId",
+            "fieldType"
+          ],
+          "columnsTo": [
+            "id",
+            "type"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "custom_field_default_value_option_field_fk": {
+          "name": "custom_field_default_value_option_field_fk",
+          "tableFrom": "custom_field_default_value",
+          "tableTo": "custom_field_option",
+          "columnsFrom": [
+            "optionId",
+            "customFieldId"
+          ],
+          "columnsTo": [
+            "id",
+            "customFieldId"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "custom_field_default_value_shape_check": {
+          "name": "custom_field_default_value_shape_check",
+          "value": "(\n        \"custom_field_default_value\".\"fieldType\" = 'text'\n        AND \"custom_field_default_value\".\"textValue\" IS NOT NULL\n        AND \"custom_field_default_value\".\"numberValue\" IS NULL\n        AND \"custom_field_default_value\".\"dateValue\" IS NULL\n        AND \"custom_field_default_value\".\"checkboxValue\" IS NULL\n        AND \"custom_field_default_value\".\"optionId\" IS NULL\n      ) OR (\n        \"custom_field_default_value\".\"fieldType\" = 'number'\n        AND \"custom_field_default_value\".\"textValue\" IS NULL\n        AND \"custom_field_default_value\".\"numberValue\" IS NOT NULL\n        AND \"custom_field_default_value\".\"dateValue\" IS NULL\n        AND \"custom_field_default_value\".\"checkboxValue\" IS NULL\n        AND \"custom_field_default_value\".\"optionId\" IS NULL\n      ) OR (\n        \"custom_field_default_value\".\"fieldType\" = 'date'\n        AND \"custom_field_default_value\".\"textValue\" IS NULL\n        AND \"custom_field_default_value\".\"numberValue\" IS NULL\n        AND \"custom_field_default_value\".\"dateValue\" IS NOT NULL\n        AND \"custom_field_default_value\".\"checkboxValue\" IS NULL\n        AND \"custom_field_default_value\".\"optionId\" IS NULL\n      ) OR (\n        \"custom_field_default_value\".\"fieldType\" = 'checkbox'\n        AND \"custom_field_default_value\".\"textValue\" IS NULL\n        AND \"custom_field_default_value\".\"numberValue\" IS NULL\n        AND \"custom_field_default_value\".\"dateValue\" IS NULL\n        AND \"custom_field_default_value\".\"checkboxValue\" IS NOT NULL\n        AND \"custom_field_default_value\".\"optionId\" IS NULL\n      ) OR (\n        \"custom_field_default_value\".\"fieldType\" = 'select'\n        AND \"custom_field_default_value\".\"textValue\" IS NULL\n        AND \"custom_field_default_value\".\"numberValue\" IS NULL\n        AND \"custom_field_default_value\".\"dateValue\" IS NULL\n        AND \"custom_field_default_value\".\"checkboxValue\" IS NULL\n        AND \"custom_field_default_value\".\"optionId\" IS NOT NULL\n      )"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.custom_field_mapping": {
+      "name": "custom_field_mapping",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "sourceFieldId": {
+          "name": "sourceFieldId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "targetBoardId": {
+          "name": "targetBoardId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "targetFieldId": {
+          "name": "targetFieldId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "createdBy": {
+          "name": "createdBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "custom_field_mapping_sourceFieldId_custom_field_id_fk": {
+          "name": "custom_field_mapping_sourceFieldId_custom_field_id_fk",
+          "tableFrom": "custom_field_mapping",
+          "tableTo": "custom_field",
+          "columnsFrom": [
+            "sourceFieldId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "custom_field_mapping_targetBoardId_board_id_fk": {
+          "name": "custom_field_mapping_targetBoardId_board_id_fk",
+          "tableFrom": "custom_field_mapping",
+          "tableTo": "board",
+          "columnsFrom": [
+            "targetBoardId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "custom_field_mapping_createdBy_user_id_fk": {
+          "name": "custom_field_mapping_createdBy_user_id_fk",
+          "tableFrom": "custom_field_mapping",
+          "tableTo": "user",
+          "columnsFrom": [
+            "createdBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "custom_field_mapping_target_field_board_fk": {
+          "name": "custom_field_mapping_target_field_board_fk",
+          "tableFrom": "custom_field_mapping",
+          "tableTo": "custom_field",
+          "columnsFrom": [
+            "targetFieldId",
+            "targetBoardId"
+          ],
+          "columnsTo": [
+            "id",
+            "boardId"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "custom_field_mapping_source_board_unique": {
+          "name": "custom_field_mapping_source_board_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "sourceFieldId",
+            "targetBoardId"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.custom_field_option_mapping": {
+      "name": "custom_field_option_mapping",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "sourceOptionId": {
+          "name": "sourceOptionId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "targetFieldId": {
+          "name": "targetFieldId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "targetOptionId": {
+          "name": "targetOptionId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "createdBy": {
+          "name": "createdBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "custom_field_option_mapping_sourceOptionId_custom_field_option_id_fk": {
+          "name": "custom_field_option_mapping_sourceOptionId_custom_field_option_id_fk",
+          "tableFrom": "custom_field_option_mapping",
+          "tableTo": "custom_field_option",
+          "columnsFrom": [
+            "sourceOptionId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "custom_field_option_mapping_targetFieldId_custom_field_id_fk": {
+          "name": "custom_field_option_mapping_targetFieldId_custom_field_id_fk",
+          "tableFrom": "custom_field_option_mapping",
+          "tableTo": "custom_field",
+          "columnsFrom": [
+            "targetFieldId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "custom_field_option_mapping_createdBy_user_id_fk": {
+          "name": "custom_field_option_mapping_createdBy_user_id_fk",
+          "tableFrom": "custom_field_option_mapping",
+          "tableTo": "user",
+          "columnsFrom": [
+            "createdBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "custom_field_option_mapping_target_option_field_fk": {
+          "name": "custom_field_option_mapping_target_option_field_fk",
+          "tableFrom": "custom_field_option_mapping",
+          "tableTo": "custom_field_option",
+          "columnsFrom": [
+            "targetOptionId",
+            "targetFieldId"
+          ],
+          "columnsTo": [
+            "id",
+            "customFieldId"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "custom_field_option_mapping_source_field_unique": {
+          "name": "custom_field_option_mapping_source_field_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "sourceOptionId",
+            "targetFieldId"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.custom_field_option": {
+      "name": "custom_field_option",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "publicId": {
+          "name": "publicId",
+          "type": "varchar(12)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "customFieldId": {
+          "name": "customFieldId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "colourCode": {
+          "name": "colourCode",
+          "type": "varchar(12)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "createdBy": {
+          "name": "createdBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updatedAt": {
+          "name": "updatedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updatedBy": {
+          "name": "updatedBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "deletedAt": {
+          "name": "deletedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "deletedBy": {
+          "name": "deletedBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "importId": {
+          "name": "importId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "custom_field_option_field_position_idx": {
+          "name": "custom_field_option_field_position_idx",
+          "columns": [
+            {
+              "expression": "customFieldId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "position",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"custom_field_option\".\"deletedAt\" IS NULL",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "custom_field_option_customFieldId_custom_field_id_fk": {
+          "name": "custom_field_option_customFieldId_custom_field_id_fk",
+          "tableFrom": "custom_field_option",
+          "tableTo": "custom_field",
+          "columnsFrom": [
+            "customFieldId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "custom_field_option_createdBy_user_id_fk": {
+          "name": "custom_field_option_createdBy_user_id_fk",
+          "tableFrom": "custom_field_option",
+          "tableTo": "user",
+          "columnsFrom": [
+            "createdBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "custom_field_option_updatedBy_user_id_fk": {
+          "name": "custom_field_option_updatedBy_user_id_fk",
+          "tableFrom": "custom_field_option",
+          "tableTo": "user",
+          "columnsFrom": [
+            "updatedBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "custom_field_option_deletedBy_user_id_fk": {
+          "name": "custom_field_option_deletedBy_user_id_fk",
+          "tableFrom": "custom_field_option",
+          "tableTo": "user",
+          "columnsFrom": [
+            "deletedBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "custom_field_option_importId_import_id_fk": {
+          "name": "custom_field_option_importId_import_id_fk",
+          "tableFrom": "custom_field_option",
+          "tableTo": "import",
+          "columnsFrom": [
+            "importId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "custom_field_option_publicId_unique": {
+          "name": "custom_field_option_publicId_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "publicId"
+          ]
+        },
+        "custom_field_option_id_field_unique": {
+          "name": "custom_field_option_id_field_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "id",
+            "customFieldId"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.custom_field": {
+      "name": "custom_field",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "publicId": {
+          "name": "publicId",
+          "type": "varchar(12)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "boardId": {
+          "name": "boardId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sectionLabel": {
+          "name": "sectionLabel",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "placement": {
+          "name": "placement",
+          "type": "custom_field_placement",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'sidebar'"
+        },
+        "type": {
+          "name": "type",
+          "type": "custom_field_type",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "showOnCard": {
+          "name": "showOnCard",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "createdBy": {
+          "name": "createdBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updatedAt": {
+          "name": "updatedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updatedBy": {
+          "name": "updatedBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "deletedAt": {
+          "name": "deletedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "deletedBy": {
+          "name": "deletedBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "importId": {
+          "name": "importId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "showEmptyOnCard": {
+          "name": "showEmptyOnCard",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {
+        "custom_field_board_position_idx": {
+          "name": "custom_field_board_position_idx",
+          "columns": [
+            {
+              "expression": "boardId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "position",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"custom_field\".\"deletedAt\" IS NULL",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "custom_field_boardId_board_id_fk": {
+          "name": "custom_field_boardId_board_id_fk",
+          "tableFrom": "custom_field",
+          "tableTo": "board",
+          "columnsFrom": [
+            "boardId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "custom_field_createdBy_user_id_fk": {
+          "name": "custom_field_createdBy_user_id_fk",
+          "tableFrom": "custom_field",
+          "tableTo": "user",
+          "columnsFrom": [
+            "createdBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "custom_field_updatedBy_user_id_fk": {
+          "name": "custom_field_updatedBy_user_id_fk",
+          "tableFrom": "custom_field",
+          "tableTo": "user",
+          "columnsFrom": [
+            "updatedBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "custom_field_deletedBy_user_id_fk": {
+          "name": "custom_field_deletedBy_user_id_fk",
+          "tableFrom": "custom_field",
+          "tableTo": "user",
+          "columnsFrom": [
+            "deletedBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "custom_field_importId_import_id_fk": {
+          "name": "custom_field_importId_import_id_fk",
+          "tableFrom": "custom_field",
+          "tableTo": "import",
+          "columnsFrom": [
+            "importId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "custom_field_publicId_unique": {
+          "name": "custom_field_publicId_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "publicId"
+          ]
+        },
+        "custom_field_id_type_unique": {
+          "name": "custom_field_id_type_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "id",
+            "type"
+          ]
+        },
+        "custom_field_id_board_unique": {
+          "name": "custom_field_id_board_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "id",
+            "boardId"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.time_tracking_active_timers": {
+      "name": "time_tracking_active_timers",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "publicId": {
+          "name": "publicId",
+          "type": "varchar(12)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "userId": {
+          "name": "userId",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "workspaceMemberId": {
+          "name": "workspaceMemberId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "boardId": {
+          "name": "boardId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cardId": {
+          "name": "cardId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "startedAt": {
+          "name": "startedAt",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "startTimezone": {
+          "name": "startTimezone",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "comment": {
+          "name": "comment",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updatedAt": {
+          "name": "updatedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "time_tracking_active_timers_user_idx": {
+          "name": "time_tracking_active_timers_user_idx",
+          "columns": [
+            {
+              "expression": "userId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "time_tracking_active_timers_board_idx": {
+          "name": "time_tracking_active_timers_board_idx",
+          "columns": [
+            {
+              "expression": "boardId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "time_tracking_active_timers_card_idx": {
+          "name": "time_tracking_active_timers_card_idx",
+          "columns": [
+            {
+              "expression": "cardId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "time_tracking_active_timers_userId_user_id_fk": {
+          "name": "time_tracking_active_timers_userId_user_id_fk",
+          "tableFrom": "time_tracking_active_timers",
+          "tableTo": "user",
+          "columnsFrom": [
+            "userId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "time_tracking_active_timers_workspaceMemberId_workspace_members_id_fk": {
+          "name": "time_tracking_active_timers_workspaceMemberId_workspace_members_id_fk",
+          "tableFrom": "time_tracking_active_timers",
+          "tableTo": "workspace_members",
+          "columnsFrom": [
+            "workspaceMemberId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "time_tracking_active_timers_boardId_board_id_fk": {
+          "name": "time_tracking_active_timers_boardId_board_id_fk",
+          "tableFrom": "time_tracking_active_timers",
+          "tableTo": "board",
+          "columnsFrom": [
+            "boardId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "time_tracking_active_timers_cardId_card_id_fk": {
+          "name": "time_tracking_active_timers_cardId_card_id_fk",
+          "tableFrom": "time_tracking_active_timers",
+          "tableTo": "card",
+          "columnsFrom": [
+            "cardId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "time_tracking_active_timers_publicId_unique": {
+          "name": "time_tracking_active_timers_publicId_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "publicId"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.time_tracking_board_settings": {
+      "name": "time_tracking_board_settings",
+      "schema": "",
+      "columns": {
+        "boardId": {
+          "name": "boardId",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "enabled": {
+          "name": "enabled",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "roundingIntervalSeconds": {
+          "name": "roundingIntervalSeconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 60
+        },
+        "minimumDurationSeconds": {
+          "name": "minimumDurationSeconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 60
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "createdBy": {
+          "name": "createdBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updatedAt": {
+          "name": "updatedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updatedBy": {
+          "name": "updatedBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "time_tracking_board_settings_boardId_board_id_fk": {
+          "name": "time_tracking_board_settings_boardId_board_id_fk",
+          "tableFrom": "time_tracking_board_settings",
+          "tableTo": "board",
+          "columnsFrom": [
+            "boardId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "time_tracking_board_settings_createdBy_user_id_fk": {
+          "name": "time_tracking_board_settings_createdBy_user_id_fk",
+          "tableFrom": "time_tracking_board_settings",
+          "tableTo": "user",
+          "columnsFrom": [
+            "createdBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "time_tracking_board_settings_updatedBy_user_id_fk": {
+          "name": "time_tracking_board_settings_updatedBy_user_id_fk",
+          "tableFrom": "time_tracking_board_settings",
+          "tableTo": "user",
+          "columnsFrom": [
+            "updatedBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "time_tracking_board_settings_rounding_interval_check": {
+          "name": "time_tracking_board_settings_rounding_interval_check",
+          "value": "\"time_tracking_board_settings\".\"roundingIntervalSeconds\" BETWEEN 1 AND 3600"
+        },
+        "time_tracking_board_settings_minimum_duration_check": {
+          "name": "time_tracking_board_settings_minimum_duration_check",
+          "value": "\"time_tracking_board_settings\".\"minimumDurationSeconds\" BETWEEN 1 AND 86400"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.time_tracking_worklogs": {
+      "name": "time_tracking_worklogs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "publicId": {
+          "name": "publicId",
+          "type": "varchar(12)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "boardId": {
+          "name": "boardId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cardId": {
+          "name": "cardId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "workspaceMemberId": {
+          "name": "workspaceMemberId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "workDate": {
+          "name": "workDate",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "durationSeconds": {
+          "name": "durationSeconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "comment": {
+          "name": "comment",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "entryMethod": {
+          "name": "entryMethod",
+          "type": "time_tracking_entry_method",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "timerStartedAt": {
+          "name": "timerStartedAt",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "timerStoppedAt": {
+          "name": "timerStoppedAt",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "timerTimezone": {
+          "name": "timerTimezone",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rawElapsedSeconds": {
+          "name": "rawElapsedSeconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "createdBy": {
+          "name": "createdBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updatedAt": {
+          "name": "updatedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updatedBy": {
+          "name": "updatedBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "deletedAt": {
+          "name": "deletedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "deletedBy": {
+          "name": "deletedBy",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "time_tracking_worklogs_card_date_idx": {
+          "name": "time_tracking_worklogs_card_date_idx",
+          "columns": [
+            {
+              "expression": "cardId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "workDate",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"time_tracking_worklogs\".\"deletedAt\" IS NULL",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "time_tracking_worklogs_board_date_idx": {
+          "name": "time_tracking_worklogs_board_date_idx",
+          "columns": [
+            {
+              "expression": "boardId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "workDate",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"time_tracking_worklogs\".\"deletedAt\" IS NULL",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "time_tracking_worklogs_member_date_idx": {
+          "name": "time_tracking_worklogs_member_date_idx",
+          "columns": [
+            {
+              "expression": "workspaceMemberId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "workDate",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"time_tracking_worklogs\".\"deletedAt\" IS NULL",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "time_tracking_worklogs_board_card_idx": {
+          "name": "time_tracking_worklogs_board_card_idx",
+          "columns": [
+            {
+              "expression": "boardId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "cardId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"time_tracking_worklogs\".\"deletedAt\" IS NULL",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "time_tracking_worklogs_board_all_idx": {
+          "name": "time_tracking_worklogs_board_all_idx",
+          "columns": [
+            {
+              "expression": "boardId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "time_tracking_worklogs_boardId_board_id_fk": {
+          "name": "time_tracking_worklogs_boardId_board_id_fk",
+          "tableFrom": "time_tracking_worklogs",
+          "tableTo": "board",
+          "columnsFrom": [
+            "boardId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "time_tracking_worklogs_cardId_card_id_fk": {
+          "name": "time_tracking_worklogs_cardId_card_id_fk",
+          "tableFrom": "time_tracking_worklogs",
+          "tableTo": "card",
+          "columnsFrom": [
+            "cardId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "time_tracking_worklogs_workspaceMemberId_workspace_members_id_fk": {
+          "name": "time_tracking_worklogs_workspaceMemberId_workspace_members_id_fk",
+          "tableFrom": "time_tracking_worklogs",
+          "tableTo": "workspace_members",
+          "columnsFrom": [
+            "workspaceMemberId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "time_tracking_worklogs_createdBy_user_id_fk": {
+          "name": "time_tracking_worklogs_createdBy_user_id_fk",
+          "tableFrom": "time_tracking_worklogs",
+          "tableTo": "user",
+          "columnsFrom": [
+            "createdBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "time_tracking_worklogs_updatedBy_user_id_fk": {
+          "name": "time_tracking_worklogs_updatedBy_user_id_fk",
+          "tableFrom": "time_tracking_worklogs",
+          "tableTo": "user",
+          "columnsFrom": [
+            "updatedBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "time_tracking_worklogs_deletedBy_user_id_fk": {
+          "name": "time_tracking_worklogs_deletedBy_user_id_fk",
+          "tableFrom": "time_tracking_worklogs",
+          "tableTo": "user",
+          "columnsFrom": [
+            "deletedBy"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "time_tracking_worklogs_publicId_unique": {
+          "name": "time_tracking_worklogs_publicId_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "publicId"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "time_tracking_worklogs_duration_check": {
+          "name": "time_tracking_worklogs_duration_check",
+          "value": "\"time_tracking_worklogs\".\"durationSeconds\" > 0"
+        },
+        "time_tracking_worklogs_raw_elapsed_check": {
+          "name": "time_tracking_worklogs_raw_elapsed_check",
+          "value": "\"time_tracking_worklogs\".\"rawElapsedSeconds\" IS NULL OR \"time_tracking_worklogs\".\"rawElapsedSeconds\" >= 0"
+        },
+        "time_tracking_worklogs_work_date_check": {
+          "name": "time_tracking_worklogs_work_date_check",
+          "value": "\"time_tracking_worklogs\".\"workDate\" BETWEEN DATE '1970-01-01' AND DATE '9999-12-31'"
+        },
+        "time_tracking_worklogs_entry_method_fields_check": {
+          "name": "time_tracking_worklogs_entry_method_fields_check",
+          "value": "(\n        \"time_tracking_worklogs\".\"entryMethod\" = 'manual'\n        AND \"time_tracking_worklogs\".\"cardId\" IS NOT NULL\n        AND \"time_tracking_worklogs\".\"workspaceMemberId\" IS NOT NULL\n        AND \"time_tracking_worklogs\".\"timerStartedAt\" IS NULL\n        AND \"time_tracking_worklogs\".\"timerStoppedAt\" IS NULL\n        AND \"time_tracking_worklogs\".\"timerTimezone\" IS NULL\n        AND \"time_tracking_worklogs\".\"rawElapsedSeconds\" IS NULL\n      ) OR (\n        \"time_tracking_worklogs\".\"entryMethod\" = 'timer'\n        AND \"time_tracking_worklogs\".\"cardId\" IS NOT NULL\n        AND \"time_tracking_worklogs\".\"workspaceMemberId\" IS NOT NULL\n        AND \"time_tracking_worklogs\".\"timerStartedAt\" IS NOT NULL\n        AND \"time_tracking_worklogs\".\"timerStoppedAt\" IS NOT NULL\n        AND \"time_tracking_worklogs\".\"timerTimezone\" IS NOT NULL\n        AND \"time_tracking_worklogs\".\"rawElapsedSeconds\" IS NOT NULL\n        AND \"time_tracking_worklogs\".\"timerStoppedAt\" >= \"time_tracking_worklogs\".\"timerStartedAt\"\n      ) OR (\n        \"time_tracking_worklogs\".\"entryMethod\"::text = 'import'\n        AND \"time_tracking_worklogs\".\"timerStartedAt\" IS NULL\n        AND \"time_tracking_worklogs\".\"timerStoppedAt\" IS NULL\n        AND \"time_tracking_worklogs\".\"timerTimezone\" IS NULL\n        AND \"time_tracking_worklogs\".\"rawElapsedSeconds\" IS NULL\n        AND \"time_tracking_worklogs\".\"createdBy\" IS NULL\n      )"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.time_tracking_import_quarantine": {
+      "name": "time_tracking_import_quarantine",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "publicId": {
+          "name": "publicId",
+          "type": "varchar(12)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "importRunId": {
+          "name": "importRunId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "provider": {
+          "name": "provider",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "externalId": {
+          "name": "externalId",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "externalBoardId": {
+          "name": "externalBoardId",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "externalCardId": {
+          "name": "externalCardId",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "externalMemberId": {
+          "name": "externalMemberId",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reason": {
+          "name": "reason",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "durationSeconds": {
+          "name": "durationSeconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "normalizedRecord": {
+          "name": "normalizedRecord",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sourceHash": {
+          "name": "sourceHash",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "overrideReference": {
+          "name": "overrideReference",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "resolvedAt": {
+          "name": "resolvedAt",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "time_tracking_import_quarantine_provider_external_idx": {
+          "name": "time_tracking_import_quarantine_provider_external_idx",
+          "columns": [
+            {
+              "expression": "provider",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "externalId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "time_tracking_import_quarantine_run_idx": {
+          "name": "time_tracking_import_quarantine_run_idx",
+          "columns": [
+            {
+              "expression": "importRunId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "time_tracking_import_quarantine_importRunId_time_tracking_import_runs_id_fk": {
+          "name": "time_tracking_import_quarantine_importRunId_time_tracking_import_runs_id_fk",
+          "tableFrom": "time_tracking_import_quarantine",
+          "tableTo": "time_tracking_import_runs",
+          "columnsFrom": [
+            "importRunId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "time_tracking_import_quarantine_publicId_unique": {
+          "name": "time_tracking_import_quarantine_publicId_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "publicId"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "time_tracking_import_quarantine_duration_check": {
+          "name": "time_tracking_import_quarantine_duration_check",
+          "value": "\"time_tracking_import_quarantine\".\"durationSeconds\" IS NULL OR \"time_tracking_import_quarantine\".\"durationSeconds\" > 0"
+        },
+        "time_tracking_import_quarantine_hash_check": {
+          "name": "time_tracking_import_quarantine_hash_check",
+          "value": "\"time_tracking_import_quarantine\".\"sourceHash\" ~ '^[0-9a-f]{64}$'"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.time_tracking_import_runs": {
+      "name": "time_tracking_import_runs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "publicId": {
+          "name": "publicId",
+          "type": "varchar(12)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "provider": {
+          "name": "provider",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bundleVersion": {
+          "name": "bundleVersion",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "manifestSha256": {
+          "name": "manifestSha256",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "time_tracking_import_run_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'running'"
+        },
+        "counters": {
+          "name": "counters",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "error": {
+          "name": "error",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "startedAt": {
+          "name": "startedAt",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "finishedAt": {
+          "name": "finishedAt",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "time_tracking_import_runs_provider_running_idx": {
+          "name": "time_tracking_import_runs_provider_running_idx",
+          "columns": [
+            {
+              "expression": "provider",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"time_tracking_import_runs\".\"status\" = 'running'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "time_tracking_import_runs_provider_started_idx": {
+          "name": "time_tracking_import_runs_provider_started_idx",
+          "columns": [
+            {
+              "expression": "provider",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "startedAt",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "time_tracking_import_runs_publicId_unique": {
+          "name": "time_tracking_import_runs_publicId_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "publicId"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "time_tracking_import_runs_manifest_hash_check": {
+          "name": "time_tracking_import_runs_manifest_hash_check",
+          "value": "\"time_tracking_import_runs\".\"manifestSha256\" ~ '^[0-9a-f]{64}$'"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.time_tracking_worklog_sources": {
+      "name": "time_tracking_worklog_sources",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "worklogId": {
+          "name": "worklogId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "importRunId": {
+          "name": "importRunId",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "provider": {
+          "name": "provider",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "externalId": {
+          "name": "externalId",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "externalBoardId": {
+          "name": "externalBoardId",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "externalCardId": {
+          "name": "externalCardId",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "externalMemberId": {
+          "name": "externalMemberId",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sourceCreatedAt": {
+          "name": "sourceCreatedAt",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sourceUpdatedAt": {
+          "name": "sourceUpdatedAt",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sourceCreatedAtRaw": {
+          "name": "sourceCreatedAtRaw",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sourceUpdatedAtRaw": {
+          "name": "sourceUpdatedAtRaw",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sourceTimestampTimezone": {
+          "name": "sourceTimestampTimezone",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sourceCreatedByExternalMemberId": {
+          "name": "sourceCreatedByExternalMemberId",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sourceCreatedByDisplayName": {
+          "name": "sourceCreatedByDisplayName",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sourceUpdatedByExternalMemberId": {
+          "name": "sourceUpdatedByExternalMemberId",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sourceUpdatedByDisplayName": {
+          "name": "sourceUpdatedByDisplayName",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "billable": {
+          "name": "billable",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "invoiced": {
+          "name": "invoiced",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sourceHash": {
+          "name": "sourceHash",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "time_tracking_worklog_sources_worklog_idx": {
+          "name": "time_tracking_worklog_sources_worklog_idx",
+          "columns": [
+            {
+              "expression": "worklogId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "time_tracking_worklog_sources_provider_external_idx": {
+          "name": "time_tracking_worklog_sources_provider_external_idx",
+          "columns": [
+            {
+              "expression": "provider",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "externalId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "time_tracking_worklog_sources_run_idx": {
+          "name": "time_tracking_worklog_sources_run_idx",
+          "columns": [
+            {
+              "expression": "importRunId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "time_tracking_worklog_sources_worklogId_time_tracking_worklogs_id_fk": {
+          "name": "time_tracking_worklog_sources_worklogId_time_tracking_worklogs_id_fk",
+          "tableFrom": "time_tracking_worklog_sources",
+          "tableTo": "time_tracking_worklogs",
+          "columnsFrom": [
+            "worklogId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "time_tracking_worklog_sources_importRunId_time_tracking_import_runs_id_fk": {
+          "name": "time_tracking_worklog_sources_importRunId_time_tracking_import_runs_id_fk",
+          "tableFrom": "time_tracking_worklog_sources",
+          "tableTo": "time_tracking_import_runs",
+          "columnsFrom": [
+            "importRunId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "time_tracking_worklog_sources_hash_check": {
+          "name": "time_tracking_worklog_sources_hash_check",
+          "value": "\"time_tracking_worklog_sources\".\"sourceHash\" ~ '^[0-9a-f]{64}$'"
+        }
+      },
       "isRLSEnabled": true
     }
   },
@@ -4061,17 +6972,26 @@
     "public.board_member_role": {
       "name": "board_member_role",
       "schema": "public",
-      "values": ["admin", "member"]
+      "values": [
+        "admin",
+        "member"
+      ]
     },
     "public.board_type": {
       "name": "board_type",
       "schema": "public",
-      "values": ["regular", "template"]
+      "values": [
+        "regular",
+        "template"
+      ]
     },
     "public.board_visibility": {
       "name": "board_visibility",
       "schema": "public",
-      "values": ["private", "public"]
+      "values": [
+        "private",
+        "public"
+      ]
     },
     "public.card_activity_type": {
       "name": "card_activity_type",
@@ -4096,12 +7016,25 @@
         "card.updated.checklist.item.updated",
         "card.updated.checklist.item.completed",
         "card.updated.checklist.item.uncompleted",
+        "card.updated.checklist.item.dueDate.added",
+        "card.updated.checklist.item.dueDate.updated",
+        "card.updated.checklist.item.dueDate.removed",
+        "card.updated.checklist.item.assignee.assigned",
+        "card.updated.checklist.item.assignee.unassigned",
         "card.updated.checklist.item.deleted",
         "card.updated.attachment.added",
         "card.updated.attachment.removed",
         "card.updated.dueDate.added",
         "card.updated.dueDate.updated",
         "card.updated.dueDate.removed",
+        "card.updated.startDate.added",
+        "card.updated.startDate.updated",
+        "card.updated.startDate.removed",
+        "card.updated.recurrence.updated",
+        "card.updated.recurrence.advanced",
+        "card.updated.cover",
+        "card.updated.completed",
+        "card.updated.uncompleted",
         "card.archived",
         "card.unarchived",
         "card.deleted"
@@ -4110,37 +7043,64 @@
     "public.source": {
       "name": "source",
       "schema": "public",
-      "values": ["trello", "github"]
+      "values": [
+        "trello",
+        "github"
+      ]
     },
     "public.status": {
       "name": "status",
       "schema": "public",
-      "values": ["started", "success", "failed"]
+      "values": [
+        "started",
+        "success",
+        "failed"
+      ]
     },
     "public.role": {
       "name": "role",
       "schema": "public",
-      "values": ["admin", "member", "guest"]
+      "values": [
+        "admin",
+        "member",
+        "guest"
+      ]
     },
     "public.member_status": {
       "name": "member_status",
       "schema": "public",
-      "values": ["invited", "active", "removed", "paused"]
+      "values": [
+        "invited",
+        "active",
+        "removed",
+        "paused"
+      ]
     },
     "public.slug_type": {
       "name": "slug_type",
       "schema": "public",
-      "values": ["reserved", "premium"]
+      "values": [
+        "reserved",
+        "premium"
+      ]
     },
     "public.workspace_plan": {
       "name": "workspace_plan",
       "schema": "public",
-      "values": ["free", "team", "pro", "enterprise"]
+      "values": [
+        "free",
+        "team",
+        "pro",
+        "enterprise"
+      ]
     },
     "public.invite_link_status": {
       "name": "invite_link_status",
       "schema": "public",
-      "values": ["active", "inactive"]
+      "values": [
+        "active",
+        "inactive"
+      ]
     },
     "public.notification_type": {
       "name": "notification_type",
@@ -4150,6 +7110,61 @@
         "workspace.member.added",
         "workspace.member.removed",
         "workspace.role.changed"
+      ]
+    },
+    "public.card_cover_size": {
+      "name": "card_cover_size",
+      "schema": "public",
+      "values": [
+        "normal",
+        "full"
+      ]
+    },
+    "public.card_recurrence_rule": {
+      "name": "card_recurrence_rule",
+      "schema": "public",
+      "values": [
+        "daily",
+        "weekdays",
+        "weekly",
+        "monthly"
+      ]
+    },
+    "public.custom_field_placement": {
+      "name": "custom_field_placement",
+      "schema": "public",
+      "values": [
+        "main",
+        "sidebar"
+      ]
+    },
+    "public.custom_field_type": {
+      "name": "custom_field_type",
+      "schema": "public",
+      "values": [
+        "text",
+        "number",
+        "date",
+        "checkbox",
+        "select"
+      ]
+    },
+    "public.time_tracking_entry_method": {
+      "name": "time_tracking_entry_method",
+      "schema": "public",
+      "values": [
+        "manual",
+        "timer",
+        "import"
+      ]
+    },
+    "public.time_tracking_import_run_status": {
+      "name": "time_tracking_import_run_status",
+      "schema": "public",
+      "values": [
+        "running",
+        "completed",
+        "failed"
       ]
     }
   },

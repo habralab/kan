@@ -20,6 +20,10 @@ import { NewWorkspaceForm } from "~/components/NewWorkspaceForm";
 import { PageHead } from "~/components/PageHead";
 import { EditYouTubeModal } from "~/components/YouTubeEmbed/EditYouTubeModal";
 import {
+  setActivityFeedFilter,
+  useActivityFeedFilter,
+} from "~/hooks/useActivityFeedFilter";
+import {
   setActivitySortOrder,
   useActivitySortOrder,
 } from "~/hooks/useActivitySortOrder";
@@ -197,6 +201,7 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
 export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
   const router = useRouter();
   const activitySortOrder = useActivitySortOrder();
+  const activityFeedFilter = useActivityFeedFilter();
   const cardCache = useCardCache();
   const { unarchive } = useCardArchive();
   const {
@@ -627,40 +632,68 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                   )}
                   <div className="border-t border-light-300 pt-12 dark:border-dark-300">
                     <header className="flex items-center justify-between pb-4">
-                      <h2 className="text-md font-medium text-light-1000 dark:text-dark-1000">
-                        {t`Activity`}
-                      </h2>
+                      <h2 className="sr-only">{t`Activity`}</h2>
+                      <nav
+                        aria-label={t`Activity tabs`}
+                        role="tablist"
+                        className="flex items-center gap-5"
+                      >
+                        {(
+                          [
+                            { key: "all", label: t`All` },
+                            { key: "comments", label: t`Comments` },
+                            { key: "activity", label: t`Activity` },
+                          ] as const
+                        ).map((tab) => {
+                          const isActive = activityFeedFilter === tab.key;
+
+                          return (
+                            <button
+                              key={tab.key}
+                              type="button"
+                              role="tab"
+                              id={`activity-tab-${tab.key}`}
+                              aria-controls="activity-feed-panel"
+                              aria-selected={isActive}
+                              onClick={() => setActivityFeedFilter(tab.key)}
+                              className={`whitespace-nowrap border-b-2 pb-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                                isActive
+                                  ? "border-light-1000 text-light-1000 dark:border-dark-1000 dark:text-dark-1000"
+                                  : "text-light-900 hover:border-light-950 hover:text-light-950 dark:text-dark-900 dark:hover:text-dark-950 border-transparent dark:hover:border-white/20"
+                              }`}
+                            >
+                              {tab.label}
+                            </button>
+                          );
+                        })}
+                      </nav>
                       <ActivitySortOrderToggle
                         order={activitySortOrder}
                         onChange={setActivitySortOrder}
                       />
                     </header>
-                    {!isTemplate && activitySortOrder === "newest" && (
-                      <div className="mb-2">
-                        <NewCommentForm
-                          cardPublicId={cardId}
-                          workspaceMembers={editorWorkspaceMembers}
-                          onCommentCreated={handleCommentCreated}
-                        />
-                      </div>
-                    )}
-                    <div>
+                    <div
+                      id="activity-feed-panel"
+                      role="tabpanel"
+                      aria-labelledby={`activity-tab-${activityFeedFilter}`}
+                    >
                       <ActivityList
                         cardPublicId={cardId}
                         isLoading={!card}
                         order={activitySortOrder}
+                        filter={activityFeedFilter}
                         recentCommentPublicIds={recentCommentPublicIds}
+                        commentComposer={
+                          !isTemplate ? (
+                            <NewCommentForm
+                              cardPublicId={cardId}
+                              workspaceMembers={editorWorkspaceMembers}
+                              onCommentCreated={handleCommentCreated}
+                            />
+                          ) : undefined
+                        }
                       />
                     </div>
-                    {!isTemplate && activitySortOrder === "oldest" && (
-                      <div className="mt-6">
-                        <NewCommentForm
-                          cardPublicId={cardId}
-                          workspaceMembers={editorWorkspaceMembers}
-                          onCommentCreated={handleCommentCreated}
-                        />
-                      </div>
-                    )}
                   </div>
                 </>
               )}

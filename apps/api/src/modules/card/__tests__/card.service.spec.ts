@@ -320,7 +320,7 @@ describe("CardService.getActivities", () => {
     ).rejects.toMatchObject({ status: 401 });
   });
 
-  it("passes the cursor through and returns the next one", async () => {
+  it("passes the filter and cursor through and returns the next cursor", async () => {
     vi.spyOn(cardRepo, "getWorkspaceAndCardIdByCardPublicId").mockResolvedValue(
       cardMeta("public") as never,
     );
@@ -332,12 +332,14 @@ describe("CardService.getActivities", () => {
       cardPublicId: "card_1234567",
       limit: 5,
       cursor: "activity_999",
+      filter: "comments",
       order: "oldest",
     });
 
     expect(paginated).toHaveBeenCalledWith(expect.anything(), 5, {
       limit: 5,
       cursor: "activity_999",
+      filter: "comments",
       order: "oldest",
     });
     expect(result).toMatchObject({ nextCursor: "activity_123" });

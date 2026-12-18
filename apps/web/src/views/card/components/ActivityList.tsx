@@ -1,4 +1,5 @@
 import type { Locale as DateFnsLocale } from "date-fns";
+import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { formatDistanceToNow, isSameYear } from "date-fns";
@@ -23,6 +24,7 @@ import {
 import { useGetCardActivities } from "@kan/api-client/hooks";
 import { authClient } from "@kan/auth/client";
 
+import type { ActivityFeedFilter } from "~/hooks/useActivityFeedFilter";
 import type { ActivitySortOrder } from "~/hooks/useActivitySortOrder";
 import type { CardActivities } from "~/utils/cardCache";
 import Avatar from "~/components/Avatar";
@@ -538,20 +540,32 @@ const ActivityItems = ({
   });
 };
 
-const ActivityList = ({
-  cardPublicId,
-  isLoading: cardIsLoading,
-  order,
-  recentCommentPublicIds = [],
-  isViewOnly,
-}: {
+interface ActivityListProps {
   cardPublicId: string;
   isLoading: boolean;
   order: ActivitySortOrder;
+  filter?: ActivityFeedFilter;
   recentCommentPublicIds?: string[];
   isViewOnly?: boolean;
+  commentComposer?: ReactNode;
+}
+
+const ActivityFeed = ({
+  cardPublicId,
+  isLoading: cardIsLoading,
+  order,
+  filter = "all",
+  recentCommentPublicIds = [],
+  isViewOnly,
+  firstPageData,
+  isFetchingFirst,
+  dataUpdatedAt,
+}: Omit<ActivityListProps, "commentComposer"> & {
+  firstPageData: CardActivities | undefined;
+  isFetchingFirst: boolean;
+  dataUpdatedAt: number;
 }) => {
-  const cardCache = useCardCache();
+  const { fetch: fetchActivities } = useCardCache().getActivities;
   const { showPopup } = usePopup();
   const showLoadError = useCallback(
     () =>
@@ -571,28 +585,16 @@ const ActivityList = ({
 
   const isFullyExpandedRef = useRef(false);
   const lastDataUpdatedAtRef = useRef<number | null>(null);
+  const requestGenerationRef = useRef(0);
 
-  const {
-    data: firstPageData,
-    isFetching: isFetchingFirst,
-    dataUpdatedAt,
-  } = useGetCardActivities(
-    cardPublicId,
-    { limit: ACTIVITIES_PAGE_SIZE, order },
-    {
-      query: {
-        enabled: !!cardPublicId && cardPublicId.length >= 12,
-        select: (res) => res.data,
-      },
-    },
-  );
   const { data: recentPageData } = useGetCardActivities(
     cardPublicId,
-    { limit: 100, order: "newest" },
+    { limit: 100, order: "newest", filter },
     {
       query: {
         enabled:
           order === "oldest" &&
+          filter !== "activity" &&
           recentCommentPublicIds.length > 0 &&
           !!cardPublicId &&
           cardPublicId.length >= 12,
@@ -602,17 +604,11 @@ const ActivityList = ({
   );
 
   useEffect(() => {
-    setAllActivities([]);
-    setNextCursor(null);
-    isFullyExpandedRef.current = false;
-    lastDataUpdatedAtRef.current = null;
-  }, [cardPublicId, order]);
-
-  useEffect(() => {
     let cancelled = false;
 
     if (firstPageData && dataUpdatedAt !== lastDataUpdatedAtRef.current) {
       lastDataUpdatedAtRef.current = dataUpdatedAt;
+      setIsLoadingMore(false);
 
       if (isFullyExpandedRef.current && firstPageData.nextCursor) {
         setAllActivities(firstPageData.results);
@@ -622,11 +618,12 @@ const ActivityList = ({
           let currentCursor = firstPageData.nextCursor;
 
           while (currentCursor) {
-            const nextPage = await cardCache.getActivities.fetch({
+            const nextPage = await fetchActivities({
               cardPublicId,
               limit: ACTIVITIES_PAGE_SIZE,
               cursor: currentCursor,
               order,
+              filter,
             });
             if (cancelled) return;
 
@@ -645,7 +642,12 @@ const ActivityList = ({
           setNextCursor(currentCursor);
         };
 
-        fetchAllRemaining().catch(showLoadError);
+        fetchAllRemaining().catch(() => {
+          if (cancelled) return;
+          isFullyExpandedRef.current = false;
+          setNextCursor(firstPageData.nextCursor);
+          showLoadError();
+        });
       } else {
         setAllActivities(firstPageData.results);
         setNextCursor(firstPageData.nextCursor);
@@ -658,42 +660,54 @@ const ActivityList = ({
 
     return () => {
       cancelled = true;
+      requestGenerationRef.current += 1;
     };
   }, [
     firstPageData,
     dataUpdatedAt,
     cardPublicId,
+    filter,
     order,
-    cardCache.getActivities,
+    fetchActivities,
     showLoadError,
   ]);
 
   const handleLoadMore = async () => {
     if (isLoadingMore || !nextCursor) return;
 
+    const requestGeneration = requestGenerationRef.current;
     setIsLoadingMore(true);
     try {
-      const nextPage = await cardCache.getActivities.fetch({
+      const nextPage = await fetchActivities({
         cardPublicId,
         limit: ACTIVITIES_PAGE_SIZE,
         cursor: nextCursor,
         order,
+        filter,
       });
+      if (requestGeneration !== requestGenerationRef.current) return;
 
-      const existingIds = new Set(allActivities.map((a) => a.publicId));
-      const newActivities = nextPage.results.filter(
-        (a: { publicId: string }) => !existingIds.has(a.publicId),
-      );
-      setAllActivities((prev) => [...prev, ...newActivities]);
+      setAllActivities((previous) => {
+        const existingIds = new Set(
+          previous.map((activity) => activity.publicId),
+        );
+        return [
+          ...previous,
+          ...nextPage.results.filter(
+            (activity) => !existingIds.has(activity.publicId),
+          ),
+        ];
+      });
       setNextCursor(nextPage.nextCursor);
 
       if (!nextPage.nextCursor) {
         isFullyExpandedRef.current = true;
       }
     } catch {
-      showLoadError();
+      if (requestGeneration === requestGenerationRef.current) showLoadError();
     } finally {
-      setIsLoadingMore(false);
+      if (requestGeneration === requestGenerationRef.current)
+        setIsLoadingMore(false);
     }
   };
 
@@ -705,7 +719,7 @@ const ActivityList = ({
   );
   const recentCommentIds = new Set(recentCommentPublicIds);
   const recentActivities =
-    order === "oldest"
+    order === "oldest" && filter !== "activity"
       ? (recentPageData?.results ?? [])
           .filter(
             (activity) =>
@@ -745,4 +759,45 @@ const ActivityList = ({
   );
 };
 
-export default ActivityList;
+export default function ActivityList({
+  commentComposer,
+  ...props
+}: ActivityListProps) {
+  const { cardPublicId, order, filter = "all" } = props;
+  const {
+    data: firstPageData,
+    isFetching: isFetchingFirst,
+    dataUpdatedAt,
+  } = useGetCardActivities(
+    cardPublicId,
+    { limit: ACTIVITIES_PAGE_SIZE, order, filter },
+    {
+      query: {
+        enabled: !!cardPublicId && cardPublicId.length >= 12,
+        select: (res) => res.data,
+      },
+    },
+  );
+
+  const composerFirst = order === "newest" || !firstPageData?.results.length;
+  const composer = commentComposer ? (
+    <div
+      key={cardPublicId}
+      className={composerFirst ? "mb-2" : "mt-6"}
+      hidden={filter === "activity"}
+    >
+      {commentComposer}
+    </div>
+  ) : null;
+  const feed = (
+    <ActivityFeed
+      key={`feed:${cardPublicId}:${order}:${filter}`}
+      {...props}
+      firstPageData={firstPageData}
+      isFetchingFirst={isFetchingFirst}
+      dataUpdatedAt={dataUpdatedAt}
+    />
+  );
+
+  return composerFirst ? [composer, feed] : [feed, composer];
+}

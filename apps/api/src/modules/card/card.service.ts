@@ -1002,6 +1002,7 @@ export class CardService {
     limit: number;
     cursor?: string;
     order: "oldest" | "newest";
+    filter?: cardActivityRepo.ActivityFeedFilter;
     userId?: string;
   }) {
     const { card, showEmails } = await this.getViewableCard(input);
@@ -1011,6 +1012,7 @@ export class CardService {
         limit: input.limit,
         cursor: input.cursor,
         order: input.order,
+        filter: input.filter,
       })
       .catch(badCursorAs400);
 

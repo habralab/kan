@@ -4918,6 +4918,8 @@ export type GetCardActivitiesParams = {
   cursor?: string;
   /** Return the oldest or newest activities first. */
   order?: GetCardActivitiesOrder;
+  /** Return all entries, only comment events, or only other activity. */
+  filter?: GetCardActivitiesFilter;
 };
 
 export type GetCardActivitiesOrder = typeof GetCardActivitiesOrder[keyof typeof GetCardActivitiesOrder];
@@ -4926,6 +4928,15 @@ export type GetCardActivitiesOrder = typeof GetCardActivitiesOrder[keyof typeof 
 export const GetCardActivitiesOrder = {
   oldest: 'oldest',
   newest: 'newest',
+} as const;
+
+export type GetCardActivitiesFilter = typeof GetCardActivitiesFilter[keyof typeof GetCardActivitiesFilter];
+
+
+export const GetCardActivitiesFilter = {
+  all: 'all',
+  activity: 'activity',
+  comments: 'comments',
 } as const;
 
 export type GetIntegrationAuthorizationUrlParams = {

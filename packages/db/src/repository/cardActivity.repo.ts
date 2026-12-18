@@ -1,4 +1,14 @@
-import { and, asc, count, desc, eq, inArray, isNull, or } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  inArray,
+  isNull,
+  notInArray,
+  or,
+} from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
 import type { ActivityType } from "@kan/db/schema";
@@ -116,6 +126,15 @@ export const bulkCreate = async (
   return results;
 };
 
+const commentActivityTypes: ActivityType[] = [
+  "card.updated.comment.added",
+  "card.updated.comment.updated",
+  "card.updated.comment.deleted",
+];
+
+export const activityFeedFilters = ["all", "activity", "comments"] as const;
+export type ActivityFeedFilter = (typeof activityFeedFilters)[number];
+
 export const getPaginatedActivities = async (
   db: dbClient,
   cardId: number,
@@ -123,9 +142,17 @@ export const getPaginatedActivities = async (
     limit: number;
     cursor?: string;
     order: "oldest" | "newest";
+    filter?: ActivityFeedFilter;
   },
 ) => {
-  const { limit, order } = options;
+  const { limit, order, filter } = options;
+
+  const filterCondition =
+    filter === "comments"
+      ? inArray(cardActivities.type, commentActivityTypes)
+      : filter === "activity"
+        ? notInArray(cardActivities.type, commentActivityTypes)
+        : undefined;
 
   const validComments = await db
     .select({ id: comments.id })
@@ -166,6 +193,7 @@ export const getPaginatedActivities = async (
     where: and(
       eq(cardActivities.cardId, cardId),
       cursorCondition,
+      filterCondition,
       or(
         isNull(cardActivities.commentId),
         inArray(cardActivities.commentId, validCommentIds),

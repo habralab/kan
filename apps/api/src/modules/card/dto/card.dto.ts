@@ -1,6 +1,7 @@
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 
+import { activityFeedFilters } from "@kan/db/repository/cardActivity.repo";
 import { MAX_CUSTOM_FIELDS_PER_BOARD } from "@kan/db/repository/custom-field.repo";
 import { memberStatuses } from "@kan/db/schema";
 
@@ -294,6 +295,12 @@ export const ActivitiesQuerySchema = z.object({
     .optional()
     .default("oldest")
     .describe("Return the oldest or newest activities first."),
+  filter: z
+    .enum(activityFeedFilters)
+    .optional()
+    .describe(
+      "Return all entries, only comment events, or only other activity.",
+    ),
 });
 
 export class ActivitiesQueryDto extends createZodDto(ActivitiesQuerySchema) {}

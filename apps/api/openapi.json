@@ -2404,6 +2404,20 @@
                 "newest"
               ]
             }
+          },
+          {
+            "name": "filter",
+            "required": false,
+            "in": "query",
+            "description": "Return all entries, only comment events, or only other activity.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "activity",
+                "comments"
+              ]
+            }
           }
         ],
         "responses": {

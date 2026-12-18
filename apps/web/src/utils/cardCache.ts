@@ -1,4 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
+import { useCallback } from "react";
 
 import type {
   ActivitiesResponseDtoOutput,
@@ -37,6 +38,16 @@ const cardActivities = (input: CardInput) =>
 
 export function useCardCache() {
   const queryClient = useQueryClient();
+  const fetchActivities = useCallback(
+    async ({ cardPublicId, ...params }: CardInput & GetCardActivitiesParams) =>
+      (
+        await queryClient.fetchQuery({
+          queryKey: getGetCardActivitiesQueryKey(cardPublicId, params),
+          queryFn: () => getCardActivities(cardPublicId, params),
+        })
+      ).data,
+    [queryClient],
+  );
 
   return {
     byId: {
@@ -74,16 +85,7 @@ export function useCardCache() {
       invalidate: (input: CardInput) =>
         queryClient.invalidateQueries(cardActivities(input)),
 
-      fetch: async ({
-        cardPublicId,
-        ...params
-      }: CardInput & GetCardActivitiesParams) =>
-        (
-          await queryClient.fetchQuery({
-            queryKey: getGetCardActivitiesQueryKey(cardPublicId, params),
-            queryFn: () => getCardActivities(cardPublicId, params),
-          })
-        ).data,
+      fetch: fetchActivities,
     },
   };
 }

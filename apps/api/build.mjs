@@ -1,4 +1,4 @@
-import { access, cp, readFile } from "node:fs/promises";
+import { access, cp, readFile, realpath, rm } from "node:fs/promises";
 import { builtinModules, createRequire } from "node:module";
 import { join } from "node:path";
 import { transform } from "@swc/core";
@@ -112,14 +112,12 @@ if (leftover.length) {
   );
 }
 
-// Copy the exact dependency tree selected by the frozen install on the
-// runtime platform. Nested copies preserve versions even with pnpm hoisting.
-async function copyRuntimePackage(
-  name,
-  requireFrom,
-  destination,
-  optional = false,
-) {
+// Resolve Sharp's locked packages in the build tree and copy only the native
+// binary and libvips for this target. They must be siblings for the loader.
+const destination = "dist/node_modules";
+const copied = new Map();
+
+async function copyRuntimePackage(name, requireFrom, optional = false) {
   for (const root of requireFrom.resolve.paths(name) ?? []) {
     const source = join(root, name);
     const manifest = join(source, "package.json");
@@ -130,40 +128,47 @@ async function copyRuntimePackage(
       throw error;
     }
 
-    const target = join(destination, name);
+    const resolved = await realpath(source);
+    if (copied.has(name)) {
+      if (copied.get(name) !== resolved) {
+        throw new Error(`Conflicting versions of runtime dependency: ${name}`);
+      }
+      return;
+    }
+    copied.set(name, resolved);
+
     const { dependencies = {}, optionalDependencies = {} } = JSON.parse(
       await readFile(manifest, "utf8"),
     );
-    await cp(source, target, {
+    await cp(source, join(destination, name), {
       recursive: true,
       dereference: true,
       filter: (entry) => entry !== join(source, "node_modules"),
     });
+
     const nestedRequire = createRequire(manifest);
     for (const dependency of Object.keys(dependencies)) {
       if (!(dependency in optionalDependencies)) {
-        await copyRuntimePackage(
-          dependency,
-          nestedRequire,
-          join(target, "node_modules"),
-        );
+        await copyRuntimePackage(dependency, nestedRequire);
       }
     }
+
+    const libc =
+      name === "sharp" &&
+      process.platform === "linux" &&
+      nestedRequire("detect-libc").familySync() === "musl"
+        ? "musl"
+        : "";
+    const target = `${process.platform}${libc}-${process.arch}`;
     for (const dependency of Object.keys(optionalDependencies)) {
-      await copyRuntimePackage(
-        dependency,
-        nestedRequire,
-        join(target, "node_modules"),
-        true,
-      );
+      if (name !== "sharp" || dependency.endsWith(`-${target}`)) {
+        await copyRuntimePackage(dependency, nestedRequire, true);
+      }
     }
     return;
   }
   if (!optional) throw new Error(`Missing production dependency: ${name}`);
 }
 
-await copyRuntimePackage(
-  "sharp",
-  createRequire(import.meta.url),
-  "dist/node_modules",
-);
+await rm(destination, { recursive: true, force: true });
+await copyRuntimePackage("sharp", createRequire(import.meta.url));

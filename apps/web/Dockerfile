@@ -85,7 +85,7 @@ FROM deps-api AS builder-api
 
 COPY --from=pruner-api /app/out/full/ .
 
-RUN cd apps/api && node build.mjs
+RUN pnpm --filter @kan/jobs... build && cd apps/api && node build.mjs
 
 # ============================================
 # Stage 4: Build the web application

@@ -22,6 +22,7 @@ import DateSelector from "~/components/DateSelector";
 import Editor from "~/components/Editor";
 import Input from "~/components/Input";
 import LabelIcon from "~/components/LabelIcon";
+import MemberPicker from "~/components/MemberPicker";
 import Toggle from "~/components/Toggle";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { useModalFormState } from "~/hooks/useModalFormState";
@@ -282,6 +283,7 @@ export function NewCardForm({
       member.user?.name ?? null,
       member.user?.email ?? member.email ?? null,
     ),
+    email: member.user?.email ?? member.email,
     selected: memberPublicIds.includes(member.publicId),
     leftIcon: (
       <Avatar
@@ -571,17 +573,16 @@ export function NewCardForm({
           </div>
           {!isTemplate && (
             <div className="w-fit">
-              <CheckboxDropdown
+              <MemberPicker
                 items={formattedMembers}
-                handleSelect={(_groupKey, item) =>
-                  handleSelectMembers(item.key)
-                }
+                onSelect={(member) => handleSelectMembers(member.key)}
+                ariaLabel={t`Members`}
               >
-                <div className="flex h-full w-full items-center rounded-md px-2 py-1 text-left text-xs text-light-900 ring-1 ring-light-500 ring-inset hover:bg-light-200 hover:text-light-1000 dark:text-dark-950 dark:ring-dark-600 dark:hover:bg-dark-300">
+                <span className="flex h-full w-full items-center rounded-md px-2 py-1 text-left text-xs text-light-900 ring-1 ring-light-500 ring-inset hover:bg-light-200 hover:text-light-1000 dark:text-dark-950 dark:ring-dark-600 dark:hover:bg-dark-300">
                   {!memberPublicIds.length ? (
                     t`Members`
                   ) : (
-                    <div className="flex -space-x-1 overflow-hidden">
+                    <span className="flex -space-x-1 overflow-hidden">
                       {memberPublicIds.map((memberPublicId) => {
                         const member = formattedMembers.find(
                           (member) => member.key === memberPublicId,
@@ -603,10 +604,10 @@ export function NewCardForm({
                           </span>
                         );
                       })}
-                    </div>
+                    </span>
                   )}
-                </div>
-              </CheckboxDropdown>
+                </span>
+              </MemberPicker>
             </div>
           )}
           <div className="w-fit">

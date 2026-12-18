@@ -68,6 +68,7 @@ import { useDragToScroll } from "~/hooks/useDragToScroll";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useScrollRestore } from "~/hooks/useScrollRestore";
 import { useTrialEligible } from "~/hooks/useTrialEligible";
+import { useBoardSearchScope } from "~/providers/board-search-scope";
 import { useKeyboardShortcut } from "~/providers/keyboard-shortcuts";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
@@ -371,7 +372,35 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     }
   }, [router, boardId, isQueryLoading, error, boardData]);
 
+  const { setBoardScope } = useBoardSearchScope();
+  const searchBoardName = boardData?.name;
+  const searchBoardId = boardData?.publicId;
   const boardWorkspacePublicId = boardData?.workspace.publicId;
+  useEffect(() => {
+    if (
+      isTemplate ||
+      !searchBoardId ||
+      searchBoardId !== boardId ||
+      searchBoardName === undefined ||
+      !boardWorkspacePublicId
+    )
+      return;
+
+    setBoardScope({
+      publicId: searchBoardId,
+      name: searchBoardName,
+      workspacePublicId: boardWorkspacePublicId,
+    });
+    return () => setBoardScope(null);
+  }, [
+    boardId,
+    boardWorkspacePublicId,
+    isTemplate,
+    searchBoardId,
+    searchBoardName,
+    setBoardScope,
+  ]);
+
   useEffect(() => {
     if (boardWorkspacePublicId) selectWorkspaceById(boardWorkspacePublicId);
   }, [boardWorkspacePublicId, selectWorkspaceById]);

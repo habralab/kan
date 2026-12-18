@@ -450,6 +450,7 @@ export const searchBoardsAndCards = async (
     limit: number;
     offset: number;
     type?: SearchResultType;
+    boardPublicId?: string;
     // Undefined for workspace admins; otherwise the user's board memberships,
     // matching the scoping in boardRepo.getAllByWorkspaceId.
     memberBoardIds?: number[];
@@ -533,6 +534,9 @@ export const searchBoardsAndCards = async (
     .where(
       and(
         eq(boards.workspaceId, workspaceId),
+        args.boardPublicId
+          ? eq(boards.publicId, args.boardPublicId)
+          : undefined,
         activeCard,
         isNull(lists.deletedAt),
         isNull(boards.deletedAt),
@@ -550,7 +554,7 @@ export const searchBoardsAndCards = async (
       ),
     );
 
-  const withBoards = !ticketId && args.type !== "card";
+  const withBoards = !args.boardPublicId && !ticketId && args.type !== "card";
   const withCards = args.type !== "board";
   if (!text || (!withBoards && !withCards)) return [];
   const results =

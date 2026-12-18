@@ -247,6 +247,11 @@ export const SearchQuerySchema = z.object({
     .enum(["board", "card"])
     .optional()
     .describe("Only return boards or only cards. Omit for both."),
+  boardPublicId: z
+    .string()
+    .min(12)
+    .optional()
+    .describe("Restrict card results to a single board in this workspace."),
   limit: z.coerce
     .number()
     .int()

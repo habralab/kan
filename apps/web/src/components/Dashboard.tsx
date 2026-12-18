@@ -15,6 +15,7 @@ import { authClient } from "@kan/auth/client";
 import { env } from "@kan/shared/env";
 
 import { useClickOutside } from "~/hooks/useClickOutside";
+import { BoardSearchScopeProvider } from "~/providers/board-search-scope";
 import { useModal } from "~/providers/modal";
 import { useWorkspace, WorkspaceProvider } from "~/providers/workspace";
 import { ChangePasswordFormConfirmation } from "~/views/settings/components/ChangePasswordConfirmation";
@@ -35,9 +36,11 @@ export function getDashboardLayout(
 ) {
   return (
     <WorkspaceProvider>
-      <Dashboard rightPanel={rightPanel} hasRightPanel={hasRightPanel}>
-        {page}
-      </Dashboard>
+      <BoardSearchScopeProvider>
+        <Dashboard rightPanel={rightPanel} hasRightPanel={hasRightPanel}>
+          {page}
+        </Dashboard>
+      </BoardSearchScopeProvider>
     </WorkspaceProvider>
   );
 }

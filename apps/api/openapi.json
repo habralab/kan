@@ -6757,6 +6757,16 @@
             }
           },
           {
+            "name": "boardPublicId",
+            "required": false,
+            "in": "query",
+            "description": "Restrict card results to a single board in this workspace.",
+            "schema": {
+              "minLength": 12,
+              "type": "string"
+            }
+          },
+          {
             "name": "limit",
             "required": false,
             "in": "query",

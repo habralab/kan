@@ -14,6 +14,7 @@ import {
   menuItemClass,
   menuSeparatorClass,
 } from "~/components/menuStyles";
+import { useBoardSearchScope } from "~/providers/board-search-scope";
 import { useKeyboardShortcut } from "~/providers/keyboard-shortcuts";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
@@ -29,6 +30,9 @@ export default function WorkspaceMenu({
   const { workspace, isLoading, availableWorkspaces, switchWorkspace } =
     useWorkspace();
   const { openModal } = useModal();
+  const { boardScope } = useBoardSearchScope();
+  const searchScope =
+    boardScope?.workspacePublicId === workspace.publicId ? boardScope : null;
   const { showPopup } = usePopup();
   const { refetch: checkPartnerSlot, isFetching } = useHasAvailablePartnerSlot({
     query: { enabled: false, select: (res) => res.data },
@@ -79,7 +83,13 @@ export default function WorkspaceMenu({
 
   return (
     <>
-      <CommandPallette isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      {isOpen && (
+        <CommandPallette
+          key={searchScope?.publicId ?? workspace.publicId}
+          onClose={() => setIsOpen(false)}
+          boardScope={searchScope}
+        />
+      )}
       <Menu as="div" className="relative inline-block w-full pb-3 text-left">
         <div>
           {isLoading ? (

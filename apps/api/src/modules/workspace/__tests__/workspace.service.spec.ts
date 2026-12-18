@@ -465,7 +465,13 @@ describe("WorkspaceService.search", () => {
       expect.anything(),
       1,
       "foo",
-      { limit: 11, offset: 0, type: undefined, memberBoardIds: undefined },
+      {
+        limit: 11,
+        offset: 0,
+        type: undefined,
+        boardPublicId: undefined,
+        memberBoardIds: undefined,
+      },
     );
   });
 
@@ -484,7 +490,36 @@ describe("WorkspaceService.search", () => {
       expect.anything(),
       1,
       "foo",
-      { limit: 11, offset: 0, type: undefined, memberBoardIds: [3, 4] },
+      {
+        limit: 11,
+        offset: 0,
+        type: undefined,
+        boardPublicId: undefined,
+        memberBoardIds: [3, 4],
+      },
+    );
+  });
+
+  it("applies the board scope alongside the caller's memberships", async () => {
+    vi.spyOn(permissions, "isWorkspaceAdmin").mockResolvedValue(false);
+    vi.spyOn(boardMemberRepo, "getMemberBoardIds").mockResolvedValue([3, 4]);
+
+    await service.search({
+      workspacePublicId: "workspace_12345",
+      boardPublicId: "board_123456",
+      query: "foo",
+      limit: 10,
+      userId: "user_1",
+    });
+
+    expect(workspaceRepo.searchBoardsAndCards).toHaveBeenCalledWith(
+      expect.anything(),
+      1,
+      "foo",
+      expect.objectContaining({
+        boardPublicId: "board_123456",
+        memberBoardIds: [3, 4],
+      }),
     );
   });
 

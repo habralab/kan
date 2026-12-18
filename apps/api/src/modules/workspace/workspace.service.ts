@@ -379,6 +379,7 @@ export class WorkspaceService {
     workspacePublicId: string;
     query: string;
     type?: "board" | "card";
+    boardPublicId?: string;
     limit: number;
     cursor?: string;
     userId: string;
@@ -412,6 +413,7 @@ export class WorkspaceService {
         limit: limit + 1,
         offset,
         type: input.type,
+        boardPublicId: input.boardPublicId,
         memberBoardIds,
       },
     );

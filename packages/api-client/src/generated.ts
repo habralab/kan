@@ -4972,6 +4972,11 @@ export type SearchWorkspaceParams = {
   /** Only return boards or only cards. Omit for both. */
   type?: SearchWorkspaceType;
   /**
+   * Restrict card results to a single board in this workspace.
+   * @minLength 12
+   */
+  boardPublicId?: string;
+  /**
    * Maximum number of results.
    * @minimum 1
    * @maximum 50

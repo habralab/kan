@@ -9,59 +9,66 @@ import {
   DialogPanel,
 } from "@headlessui/react";
 import { t } from "@lingui/core/macro";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { HiDocumentText, HiFolder, HiMagnifyingGlass } from "react-icons/hi2";
+import {
+  HiDocumentText,
+  HiFolder,
+  HiMagnifyingGlass,
+  HiXMark,
+} from "react-icons/hi2";
 
-import { useSearchWorkspace } from "@kan/api-client/hooks";
+import {
+  getSearchWorkspaceQueryKey,
+  searchWorkspace,
+} from "@kan/api-client/hooks";
 
 import { useDebounce } from "~/hooks/useDebounce";
 import { useWorkspace } from "~/providers/workspace";
 
 export default function CommandPallette({
-  isOpen,
   onClose,
+  boardScope,
 }: {
-  isOpen: boolean;
   onClose: () => void;
+  boardScope: { publicId: string; name: string } | null;
 }) {
   const [query, setQuery] = useState("");
+  const [searchAllBoards, setSearchAllBoards] = useState(false);
   const { workspace } = useWorkspace();
   const router = useRouter();
+  const boardPublicId = searchAllBoards ? undefined : boardScope?.publicId;
 
-  const [debouncedQuery] = useDebounce(query, 300);
+  const [debouncedQuery] = useDebounce(query.trim(), 300);
+  const currentQuery = query.trim() === debouncedQuery;
+  const params = {
+    query: debouncedQuery,
+    ...(boardPublicId ? { boardPublicId, limit: 30 } : {}),
+  };
 
-  const {
-    data: searchResults,
-    isLoading,
-    isPlaceholderData,
-  } = useSearchWorkspace(
-    workspace.publicId,
-    { query: debouncedQuery },
-    {
-      query: {
-        enabled: Boolean(
-          workspace.publicId && debouncedQuery.trim().length > 0,
-        ),
-        placeholderData: (previousData) => previousData,
-        select: (res) => res.data.results,
-      },
-    },
-  );
+  const search = useInfiniteQuery({
+    queryKey: [
+      ...getSearchWorkspaceQueryKey(workspace.publicId, params),
+      "pages",
+    ],
+    enabled: Boolean(workspace.publicId && debouncedQuery),
+    initialPageParam: undefined as string | undefined,
+    queryFn: ({ pageParam, signal }) =>
+      searchWorkspace(
+        workspace.publicId,
+        { ...params, cursor: pageParam },
+        { signal },
+      ),
+    getNextPageParam: (lastPage) => lastPage.data.nextCursor ?? undefined,
+  });
 
   const results =
-    debouncedQuery.trim().length === 0 ? [] : (searchResults ?? []);
-
-  const hasSearched = Boolean(debouncedQuery.trim().length > 0);
+    debouncedQuery && currentQuery
+      ? (search.data?.pages.flatMap(({ data }) => data.results) ?? [])
+      : [];
 
   return (
-    <Dialog
-      className="relative z-50"
-      open={isOpen}
-      onClose={() => {
-        onClose();
-        setQuery("");
-      }}
-    >
+    <Dialog className="relative z-50" open onClose={onClose}>
       <DialogBackdrop
         transition
         className="fixed inset-0 bg-light-50/40 transition-opacity data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in dark:bg-dark-50/40"
@@ -78,7 +85,16 @@ export default function CommandPallette({
                 <ComboboxInput
                   autoFocus
                   className="col-start-1 row-start-1 h-12 w-full border-0 bg-transparent pr-4 pl-11 text-sm text-light-900 placeholder:text-light-700 focus:ring-0 focus:outline-hidden dark:text-dark-900 dark:placeholder:text-dark-700"
-                  placeholder={t`Search boards and cards...`}
+                  placeholder={
+                    boardPublicId
+                      ? t`Search cards on this board...`
+                      : t`Search boards and cards...`
+                  }
+                  aria-label={
+                    boardPublicId
+                      ? t`Search cards on this board`
+                      : t`Search boards and cards`
+                  }
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   onKeyDown={(event) => {
@@ -102,18 +118,48 @@ export default function CommandPallette({
                 />
               </div>
 
+              {boardScope && (
+                <div className="border-t border-light-300 px-4 py-2 text-left dark:border-dark-300">
+                  {boardPublicId ? (
+                    <button
+                      type="button"
+                      onClick={() => setSearchAllBoards(true)}
+                      className="inline-flex max-w-full items-center gap-1.5 rounded-md bg-light-200 px-2 py-1 text-xs text-light-950 hover:bg-light-300 dark:bg-dark-200 dark:text-dark-950 dark:hover:bg-dark-300"
+                      aria-label={t`Search all boards in this workspace`}
+                    >
+                      <span className="truncate">{t`In ${boardScope.name}`}</span>
+                      <HiXMark
+                        className="size-3.5 shrink-0"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setSearchAllBoards(false)}
+                      className="text-xs text-light-700 hover:text-light-1000 dark:text-dark-700 dark:hover:text-dark-1000"
+                    >
+                      {t`Search in ${boardScope.name}`}
+                    </button>
+                  )}
+                </div>
+              )}
+
               {results.length > 0 && (
                 <ComboboxOptions
                   static
-                  className={`max-h-72 scroll-py-2 overflow-y-auto py-2 ${
-                    isPlaceholderData ? "opacity-75" : ""
-                  }`}
+                  modal={false}
+                  className="max-h-72 scroll-py-2 overflow-y-auto py-2"
                 >
                   {results.map((result) => {
                     const url =
                       result.type === "board"
                         ? `/boards/${result.publicId}`
-                        : `/cards/${result.publicId}`;
+                        : `/cards/${result.publicId}${
+                            result.boardPublicId === boardScope?.publicId
+                              ? `?returnUrl=${encodeURIComponent(router.asPath)}`
+                              : ""
+                          }`;
 
                     return (
                       <ComboboxOption
@@ -123,7 +169,6 @@ export default function CommandPallette({
                         onClick={() => {
                           void router.push(url);
                           onClose();
-                          setQuery("");
                         }}
                       >
                         <div className="flex items-start gap-3">
@@ -160,9 +205,22 @@ export default function CommandPallette({
                 </ComboboxOptions>
               )}
 
-              {hasSearched &&
-                !isLoading &&
-                searchResults !== undefined &&
+              {search.hasNextPage && results.length > 0 && (
+                <div className="border-t border-light-300 p-2 dark:border-dark-300">
+                  <button
+                    type="button"
+                    onClick={() => void search.fetchNextPage()}
+                    disabled={search.isFetchingNextPage}
+                    className="w-full rounded-md px-3 py-2 text-sm text-light-900 hover:bg-light-200 disabled:opacity-60 dark:text-dark-900 dark:hover:bg-dark-200"
+                  >
+                    {search.isFetchingNextPage ? t`Loading...` : t`Show more`}
+                  </button>
+                </div>
+              )}
+
+              {debouncedQuery &&
+                currentQuery &&
+                search.isSuccess &&
                 results.length === 0 && (
                   <div className="p-4 text-sm text-light-950 dark:text-dark-950">
                     {t`No results found for "${debouncedQuery}".`}

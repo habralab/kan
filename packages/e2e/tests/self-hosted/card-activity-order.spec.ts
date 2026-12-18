@@ -89,7 +89,7 @@ test(
     await board.createCard("Activity order test card");
     await board.openCard("Activity order test card");
 
-    const cardPublicId = page.url().split("/cards/")[1];
+    const cardPublicId = new URL(page.url()).pathname.split("/cards/")[1];
     if (!cardPublicId) throw new Error("Could not resolve cardPublicId");
 
     await seedComments(cardPublicId, user.email, 21);

@@ -1,8 +1,9 @@
 {
   "extends": "@kan/tsconfig/base.json",
   "compilerOptions": {
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
     "outDir": "dist",
     "noEmit": false,
     "declaration": false,

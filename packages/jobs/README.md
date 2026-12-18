@@ -2,8 +2,8 @@
 
 `@kan/jobs` owns the PostgreSQL job queue. Producers and the independent
 `apps/worker` process use the same package; card and checklist logic should
-depend on this small API rather than on pg-boss directly. No product job is
-registered yet, so starting the worker currently processes nothing.
+depend on this small API for job scheduling. The worker currently handles
+[card due reminders](../../apps/worker/README.md).
 
 The worker requires `POSTGRES_URL` and fails if it is absent. It does not fall
 back to PGlite. Web producers and workers never migrate the job schema during
@@ -13,6 +13,7 @@ startup. Apply the separately invoked schema migration first:
 pnpm --filter @kan/jobs build
 POSTGRES_URL=postgresql://... pnpm --filter @kan/jobs migrate
 pnpm --filter @kan/worker... build
+POSTGRES_URL=postgresql://... pnpm --filter @kan/worker migrate:queues
 POSTGRES_URL=postgresql://... pnpm --filter @kan/worker start
 ```
 

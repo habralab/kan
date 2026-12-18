@@ -1,9 +1,11 @@
 import { render } from "react-email";
 import nodemailer from "nodemailer";
+import { createElement } from "react";
 import { createLogger } from "@kan/logger";
 
 const log = createLogger("email");
 
+import DueReminderTemplate from "./templates/due-reminder";
 import JoinWorkspaceTemplate from "./templates/join-workspace";
 import MagicLinkTemplate from "./templates/magic-link";
 import MentionTemplate from "./templates/mention";
@@ -15,7 +17,8 @@ type Templates =
   | "SIGN_IN_CODE"
   | "JOIN_WORKSPACE"
   | "RESET_PASSWORD"
-  | "MENTION";
+  | "MENTION"
+  | "DUE_REMINDER";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- each template takes different props
 const emailTemplates: Record<Templates, React.ComponentType<any>> = {
@@ -24,6 +27,7 @@ const emailTemplates: Record<Templates, React.ComponentType<any>> = {
   JOIN_WORKSPACE: JoinWorkspaceTemplate,
   RESET_PASSWORD: ResetPasswordTemplate,
   MENTION: MentionTemplate,
+  DUE_REMINDER: DueReminderTemplate,
 };
 
 const transporter = nodemailer.createTransport({
@@ -58,7 +62,7 @@ export const sendEmail = async (
   try {
     const EmailTemplate = emailTemplates[template];
 
-    const html = await render(<EmailTemplate {...data} />, { pretty: true });
+    const html = await render(createElement(EmailTemplate, data), { pretty: true });
 
     const options = {
       from: process.env.EMAIL_FROM,

@@ -8,14 +8,20 @@
   },
   "scripts": {
     "build": "tsc --noEmit false --declaration false --emitDeclarationOnly false --outDir dist",
-    "start": "node dist/index.js",
+    "start": "node --import tsx dist/index.js",
     "typecheck": "tsc --noEmit",
     "format": "prettier --check . --ignore-path ../../.gitignore",
-    "lint": "eslint"
+    "lint": "eslint",
+    "migrate:queues": "node dist/migrate-queues.js",
+    "test": "pnpm --filter @kan/jobs build && vitest run"
   },
   "dependencies": {
+    "@kan/db": "workspace:^",
+    "@kan/email": "workspace:^",
     "@kan/jobs": "workspace:^",
-    "@kan/logger": "workspace:^"
+    "@kan/logger": "workspace:^",
+    "pg-boss": "12.38.0",
+    "tsx": "^4.23.15"
   },
   "devDependencies": {
     "@kan/eslint-config": "workspace:*",
@@ -23,7 +29,8 @@
     "@kan/tsconfig": "workspace:*",
     "eslint": "catalog:",
     "prettier": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "^5.1.0"
   },
   "prettier": "@kan/prettier-config"
 }

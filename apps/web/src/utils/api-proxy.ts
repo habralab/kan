@@ -60,6 +60,7 @@ export async function proxyToApi(
   req: NextApiRequest,
   res: NextApiResponse,
   path: string,
+  options?: { streamCsv?: boolean },
 ) {
   const apiBaseUrl = getApiBaseUrl();
 
@@ -100,11 +101,14 @@ export async function proxyToApi(
   const cookies = upstream.headers.getSetCookie();
   if (cookies.length) res.setHeader("set-cookie", cookies);
 
+  const contentType = upstream.headers.get("content-type");
+  const isCsv = options?.streamCsv && contentType?.startsWith("text/csv");
   if (
     req.method === "GET" &&
     upstream.body &&
-    upstream.headers.get("content-type")?.startsWith("text/event-stream")
+    (contentType?.startsWith("text/event-stream") || isCsv)
   ) {
+    if (isCsv) passHeaders("content-disposition");
     // These stop the stream being compressed or buffered.
     passHeaders("cache-control", "x-accel-buffering");
     res.flushHeaders();

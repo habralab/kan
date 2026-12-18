@@ -34,10 +34,10 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        212
+        226
       ]
     ],
-    "translation": ""
+    "translation": "{0, plural, one {# etiket} other {# etiketter}}"
   },
   "8prZNK": {
     "message": "{0, plural, one {# list} other {# lists}}",
@@ -50,10 +50,48 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        166
+        180
       ]
     ],
-    "translation": ""
+    "translation": "{0, plural, one {# liste} other {# lister}}"
+  },
+  "VEnTjc": {
+    "message": "{0, plural, one {1 active timer can still be stopped or discarded if time tracking is disabled.} other {{1} active timers can still be stopped or discarded if time tracking is disabled.}}",
+    "placeholders": {
+      "0": [
+        "settings.data.activeTimerCount"
+      ],
+      "1": [
+        "settings.data.activeTimerCount"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        118
+      ]
+    ],
+    "translation": "{0, plural, one {1 aktiv timer kan stadig stoppes eller kasseres, hvis tidsregistrering slås fra.} other {{1} aktive timere kan stadig stoppes eller kasseres, hvis tidsregistrering slås fra.}}"
+  },
+  "INSeGm": {
+    "message": "{0, plural, one {1 entry} other {{1} entries}}",
+    "placeholders": {
+      "0": [
+        "group.entryCount"
+      ],
+      "1": [
+        "group.entryCount"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        374
+      ]
+    ],
+    "translation": "{0, plural, one {1 registrering} other {{1} registreringer}}"
   },
   "J_hVSQ": {
     "message": "{0}",
@@ -92,7 +130,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        398
       ]
     ],
     "translation": "{0} | {1}"
@@ -111,7 +149,7 @@
         419
       ]
     ],
-    "translation": ""
+    "translation": "{0} tavler kunne ikke importeres. Prøv igen, eller kontakt support, hvis problemet fortsætter."
   },
   "baIPh3": {
     "message": "{0} cards due",
@@ -127,7 +165,8 @@
         476
       ]
     ],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "mU-M00": {
     "message": "{0} has been added to your favorites.",
@@ -140,7 +179,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        76
+        79
       ]
     ],
     "translation": "{0} er føjet til dine favoritter."
@@ -156,7 +195,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        77
+        80
       ]
     ],
     "translation": "{0} er fjernet fra dine favoritter."
@@ -172,7 +211,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        555
+        659
       ]
     ],
     "translation": "{0} etiketter"
@@ -188,7 +227,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        869
+        1052
       ]
     ],
     "translation": "{0} blev ikke fundet"
@@ -207,7 +246,7 @@
         367
       ]
     ],
-    "translation": ""
+    "translation": "{board} blev ikke fundet i Trello."
   },
   "X2Hje9": {
     "message": "{board} couldn't be imported. Please try again, or contact support if this keeps happening.",
@@ -223,7 +262,7 @@
         372
       ]
     ],
-    "translation": ""
+    "translation": "{board} kunne ikke importeres. Prøv igen, eller kontakt support, hvis problemet fortsætter."
   },
   "0xWkkH": {
     "message": "{boardCount, plural, one {Import board (1)} other {Import boards ({boardCount})}}",
@@ -281,10 +320,10 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        411
+        627
       ]
     ],
-    "translation": ""
+    "translation": "+ {overflowCount} flere"
   },
   "be30i9": {
     "message": "$0",
@@ -330,6 +369,30 @@
     ],
     "translation": "$8/måned"
   },
+  "1t5Pn5": {
+    "message": "1 day before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        122
+      ]
+    ],
+    "translation": "1 dag før"
+  },
+  "l3g2XN": {
+    "message": "1 hour before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        120
+      ]
+    ],
+    "translation": "1 time før"
+  },
   "zMlxCA": {
     "message": "1 user",
     "placeholders": {},
@@ -345,6 +408,18 @@
       ]
     ],
     "translation": "1 bruger"
+  },
+  "oRN1Zq": {
+    "message": "10 minutes before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        115
+      ]
+    ],
+    "translation": "10 minutter før"
   },
   "o8adVG": {
     "message": "10mb file uploads",
@@ -369,7 +444,7 @@
         172
       ]
     ],
-    "translation": ""
+    "translation": "Upload filer på op til 10 MB"
   },
   "gkxGkF": {
     "message": "14 day free trial · Switch plans or cancel anytime",
@@ -395,10 +470,10 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        568
+        851
       ]
     ],
-    "translation": ""
+    "translation": "14 dages gratis prøveperiode · opsig når som helst"
   },
   "M5sSHj": {
     "message": "14-day free trial, cancel anytime",
@@ -418,7 +493,55 @@
         68
       ]
     ],
-    "translation": ""
+    "translation": "14 dages gratis prøveperiode, opsig når som helst"
+  },
+  "Bxh8FW": {
+    "message": "15 minutes before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        119
+      ]
+    ],
+    "translation": "15 minutter før"
+  },
+  "PqP8GL": {
+    "message": "1h 30m",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        137
+      ]
+    ],
+    "translation": "1:30"
+  },
+  "Gij8ju": {
+    "message": "2 days before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        123
+      ]
+    ],
+    "translation": "2 dage før"
+  },
+  "yPmBS7": {
+    "message": "2 hours before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        121
+      ]
+    ],
+    "translation": "2 timer før"
   },
   "4obmDr": {
     "message": "404 - Page Not Found | kan.bn",
@@ -431,6 +554,42 @@
       ]
     ],
     "translation": "404 - Siden blev ikke fundet | kan.bn"
+  },
+  "cauGGg": {
+    "message": "5 minutes before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        111
+      ]
+    ],
+    "translation": "5 minutter før"
+  },
+  "kivpVi": {
+    "message": "7 days before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        127
+      ]
+    ],
+    "translation": "7 dage før"
+  },
+  "UtNgHP": {
+    "message": "A date and optional time.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        74
+      ]
+    ],
+    "translation": "En dato med et valgfrit klokkeslæt."
   },
   "_rn4RE": {
     "message": "A powerful, flexible kanban app that helps you organise work, track progress, and deliver results—all in one place.",
@@ -445,6 +604,18 @@
     "translation": "En kraftfuld og fleksibel Kanban-app, der hjælper dig med at organisere arbejdet, følge fremdriften og levere resultater – alt samlet ét sted.",
     "obsolete": true
   },
+  "BGS7EI": {
+    "message": "A simple checked or unchecked flag.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        76
+      ]
+    ],
+    "translation": "Et afkrydsningsfelt, der kan markeres eller stå tomt."
+  },
   "CK1KoJ": {
     "message": "A simpler, faster alternative to Trello.",
     "placeholders": {},
@@ -455,7 +626,7 @@
         91
       ]
     ],
-    "translation": ""
+    "translation": "Et enklere og hurtigere alternativ til Trello."
   },
   "AeXO77": {
     "message": "Account",
@@ -537,8 +708,16 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        37
+      ],
+      [
         "src/views/boards/index.tsx",
         24
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        44
       ],
       [
         "src/views/settings/components/NewWebhookModal.tsx",
@@ -551,6 +730,18 @@
     ],
     "translation": "Aktiv"
   },
+  "l6IDc0": {
+    "message": "Active card members will receive an email.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        179
+      ]
+    ],
+    "translation": "Aktive medlemmer på kortet får en e-mail."
+  },
   "XJOV1Y": {
     "message": "Activity",
     "placeholders": {},
@@ -558,11 +749,15 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        538
+        635
+      ],
+      [
+        "src/views/card/index.tsx",
+        645
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        223
+        249
       ]
     ],
     "translation": "Aktivitet"
@@ -590,6 +785,30 @@
       ]
     ],
     "translation": "Aktivitetslogs"
+  },
+  "q93YxQ": {
+    "message": "Activity tabs",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/index.tsx",
+        637
+      ]
+    ],
+    "translation": "Aktivitetsfaner"
+  },
+  "m16xKo": {
+    "message": "Add",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        280
+      ]
+    ],
+    "translation": "Tilføj"
   },
   "UGCIzB": {
     "message": "Add / edit label",
@@ -623,7 +842,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        158
+        164
       ]
     ],
     "translation": "Tilføj et punkt..."
@@ -638,7 +857,7 @@
         61
       ]
     ],
-    "translation": ""
+    "translation": "Tilføj medlem til tavlen"
   },
   "sFY-gw": {
     "message": "Add card",
@@ -647,7 +866,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        507
+        736
       ],
       [
         "src/views/board/components/List.tsx",
@@ -658,7 +877,7 @@
         234
       ]
     ],
-    "translation": ""
+    "translation": "Tilføj kort"
   },
   "n973gb": {
     "message": "Add card to {0}",
@@ -674,7 +893,7 @@
         229
       ]
     ],
-    "translation": ""
+    "translation": "Tilføj kort til {0}"
   },
   "Gxxi5J": {
     "message": "Add checklist",
@@ -683,7 +902,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentUpload.tsx",
-        116
+        107
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -699,10 +918,10 @@
     "origin": [
       [
         "src/views/card/components/Checklists.tsx",
-        202
+        199
       ]
     ],
-    "translation": ""
+    "translation": "Tilføj punkt til tjeklisten"
   },
   "Uc1bn2": {
     "message": "Add comment...",
@@ -718,7 +937,7 @@
         94
       ]
     ],
-    "translation": ""
+    "translation": "Tilføj kommentar..."
   },
   "ngBZOd": {
     "message": "Add comment... (type '/' to open commands or '@' to mention)",
@@ -737,6 +956,18 @@
     "translation": "Tilføj kommentar... (skriv '/' for at åbne kommandoer eller '@' for at nævne)",
     "obsolete": true
   },
+  "3kS8Hp": {
+    "message": "Add cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        213
+      ]
+    ],
+    "translation": "Tilføj kortforside"
+  },
   "tsqtLt": {
     "message": "Add description...",
     "placeholders": {},
@@ -747,7 +978,7 @@
         492
       ]
     ],
-    "translation": ""
+    "translation": "Tilføj beskrivelse..."
   },
   "gL_7jw": {
     "message": "Add description... (type '/' to open commands or '@' to mention)",
@@ -769,7 +1000,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        179
+        359
       ]
     ],
     "translation": "Tilføj detaljer..."
@@ -805,7 +1036,7 @@
       ],
       [
         "src/views/card/components/MemberSelector.tsx",
-        140
+        139
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
@@ -814,6 +1045,22 @@
     ],
     "translation": "Tilføj medlem"
   },
+  "MdyqML": {
+    "message": "Add time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        100
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        459
+      ]
+    ],
+    "translation": "Registrer tid"
+  },
   "pBsoKL": {
     "message": "Add to favorites",
     "placeholders": {},
@@ -821,7 +1068,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        216
+        248
       ]
     ],
     "translation": "Føj til favoritter"
@@ -852,7 +1099,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        101
+        110
       ]
     ],
     "translation": "tilføjede {0} etiketter: <0>{labelList}</0>"
@@ -867,7 +1114,7 @@
         35
       ]
     ],
-    "translation": ""
+    "translation": "Tilføjede 3 kort til listen Planlagt på tavlen Køreplan."
   },
   "h4VV67": {
     "message": "added a checklist",
@@ -876,7 +1123,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        131
+        140
       ]
     ],
     "translation": "tilføjede en tjekliste"
@@ -888,7 +1135,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        134
+        143
       ]
     ],
     "translation": "tilføjede et punkt på tjeklisten"
@@ -900,7 +1147,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        127
+        136
       ]
     ],
     "translation": "tilføjede en etiket til kortet"
@@ -912,7 +1159,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        129
+        138
       ]
     ],
     "translation": "tilføjede et medlem til kortet"
@@ -924,7 +1171,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        139
+        148
       ]
     ],
     "translation": "tilføjede en vedhæftet fil"
@@ -940,7 +1187,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        279
+        301
       ]
     ],
     "translation": "tilføjede en vedhæftet fil <0>{0}</0>"
@@ -956,7 +1203,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        209
+        231
       ]
     ],
     "translation": "tilføjede tjeklisten <0>{0}</0>"
@@ -972,7 +1219,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        233
+        255
       ]
     ],
     "translation": "tilføjede tjeklistepunktet <0>{0}</0>"
@@ -988,7 +1235,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        193
+        215
       ]
     ],
     "translation": "tilføjede etiketten <0>{0}</0>"
@@ -1000,7 +1247,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        73
+        76
       ]
     ],
     "translation": "Føjet til favoritter"
@@ -1116,6 +1363,34 @@
     ],
     "translation": "Avanceret sikkerhed, compliance og dedikeret support til store organisationer."
   },
+  "VNgKZz": {
+    "message": "Advanced settings",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        107
+      ]
+    ],
+    "translation": "Avancerede indstillinger"
+  },
+  "NawEr2": {
+    "message": "After",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        195
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        215
+      ]
+    ],
+    "translation": "Efter"
+  },
   "HbXHSp": {
     "message": "AI agents",
     "placeholders": {},
@@ -1130,7 +1405,7 @@
         367
       ]
     ],
-    "translation": ""
+    "translation": "AI-agenter"
   },
   "c78QDU": {
     "message": "AI agents via MCP",
@@ -1142,7 +1417,31 @@
         57
       ]
     ],
-    "translation": ""
+    "translation": "AI-agenter via MCP"
+  },
+  "N40H-G": {
+    "message": "All",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/index.tsx",
+        643
+      ]
+    ],
+    "translation": "Alle"
+  },
+  "4upC5z": {
+    "message": "All cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        279
+      ]
+    ],
+    "translation": "Alle kort"
   },
   "h2ztFt": {
     "message": "All Free features +",
@@ -1156,6 +1455,30 @@
     ],
     "translation": "Alle funktioner i Gratis +"
   },
+  "zDDU1o": {
+    "message": "All labels",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        299
+      ]
+    ],
+    "translation": "Alle etiketter"
+  },
+  "qe9rVr": {
+    "message": "All lists",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        264
+      ]
+    ],
+    "translation": "Alle lister"
+  },
   "nryrgW": {
     "message": "All member permission overrides have been reset to their role defaults.",
     "placeholders": {},
@@ -1168,6 +1491,18 @@
     ],
     "translation": "Alle brugerdefinerede medlemsrettigheder er nulstillet til standardindstillingerne for deres roller."
   },
+  "RevbX8": {
+    "message": "All members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        243
+      ]
+    ],
+    "translation": "Alle medlemmer"
+  },
   "p9qpdm": {
     "message": "All of the essentials, none of the bloat.",
     "placeholders": {},
@@ -1178,7 +1513,7 @@
         117
       ]
     ],
-    "translation": ""
+    "translation": "Alt det nødvendige uden overflødige funktioner."
   },
   "ZAs2NN": {
     "message": "All Pro features +",
@@ -1216,6 +1551,18 @@
       ]
     ],
     "translation": "Alle funktioner i Teams +"
+  },
+  "XOJDc9": {
+    "message": "All time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        7
+      ]
+    ],
+    "translation": "Hele perioden"
   },
   "Z3krJD": {
     "message": "Allow workspace members to see each other's email addresses",
@@ -1287,7 +1634,7 @@
         147
       ]
     ],
-    "translation": ""
+    "translation": "En eksempeltavle i Kan"
   },
   "ZXSPJt": {
     "message": "An unexpected error occurred. Please try again later.",
@@ -1312,6 +1659,18 @@
       ]
     ],
     "translation": "Årligt"
+  },
+  "Nf0qFI": {
+    "message": "Any text, including numbers.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        70
+      ]
+    ],
+    "translation": "Vilkårlig tekst, også tal."
   },
   "3bqt9U": {
     "message": "Anyone with this link can join your workspace",
@@ -1425,6 +1784,18 @@
     ],
     "translation": "Ansøgere"
   },
+  "DB8zMK": {
+    "message": "Apply",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        316
+      ]
+    ],
+    "translation": "Anvend"
+  },
   "yb_fjw": {
     "message": "Approval",
     "placeholders": {},
@@ -1444,7 +1815,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        228
       ]
     ],
     "translation": "Arkivér tavle"
@@ -1460,10 +1831,10 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        164
+        165
       ]
     ],
-    "translation": ""
+    "translation": "Arkivér kort"
   },
   "TdfEV7": {
     "message": "Archived",
@@ -1475,8 +1846,24 @@
         235
       ],
       [
+        "src/views/board/components/custom-fields/custom-field-badges.tsx",
+        92
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        226
+      ],
+      [
         "src/views/boards/index.tsx",
         25
+      ],
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        274
+      ],
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        436
       ]
     ],
     "translation": "Arkiveret"
@@ -1492,10 +1879,10 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        160
+        163
       ]
     ],
-    "translation": ""
+    "translation": "Arkiverede kort"
   },
   "hl6TvQ": {
     "message": "Archived cards | {0}",
@@ -1511,7 +1898,7 @@
         183
       ]
     ],
-    "translation": ""
+    "translation": "Arkiverede kort | {0}"
   },
   "T5_ohn": {
     "message": "Archived lists and cards aren't imported.",
@@ -1523,7 +1910,19 @@
         503
       ]
     ],
-    "translation": ""
+    "translation": "Arkiverede lister og kort importeres ikke."
+  },
+  "yF2aJL": {
+    "message": "Archived options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        703
+      ]
+    ],
+    "translation": "Arkiverede valgmuligheder"
   },
   "vx_87p": {
     "message": "archived the card",
@@ -1532,10 +1931,10 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        144
+        166
       ]
     ],
-    "translation": ""
+    "translation": "arkiverede kortet"
   },
   "lo8xBK": {
     "message": "Are you sure want to remove {entityLabel}?",
@@ -1675,7 +2074,7 @@
         58
       ]
     ],
-    "translation": ""
+    "translation": "Er du sikker på, at du vil fjerne {entityLabel}?"
   },
   "MK5ttw": {
     "message": "Ask your agent…",
@@ -1687,7 +2086,7 @@
         163
       ]
     ],
-    "translation": ""
+    "translation": "Spørg din agent…"
   },
   "PyYD_v": {
     "message": "assigned <0>{0}</0> to the card",
@@ -1700,10 +2099,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        173
+        195
       ]
     ],
     "translation": "tildelte <0>{0}</0> til kortet"
+  },
+  "B8YQwA": {
+    "message": "assigned a checklist item",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        156
+      ]
+    ],
+    "translation": "tildelte et punkt på tjeklisten"
   },
   "JUce1S": {
     "message": "Assignees",
@@ -1717,6 +2128,30 @@
     ],
     "translation": "Ansvarlige"
   },
+  "6bmWla": {
+    "message": "At a specific time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        128
+      ]
+    ],
+    "translation": "På et bestemt tidspunkt"
+  },
+  "1IVA51": {
+    "message": "At due time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        110
+      ]
+    ],
+    "translation": "Ved fristens udløb"
+  },
   "N7m8E-": {
     "message": "Attach files",
     "placeholders": {},
@@ -1724,14 +2159,14 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        618
+        809
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        619
+        810
       ]
     ],
-    "translation": ""
+    "translation": "Vedhæft filer"
   },
   "iVIGZb": {
     "message": "Attachment uploaded",
@@ -1740,7 +2175,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentUpload.tsx",
-        38
+        29
       ]
     ],
     "translation": "Vedhæftet fil uploadet"
@@ -1762,6 +2197,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/components/CheckboxDropdown.tsx",
+        227
+      ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
         285
@@ -1805,6 +2244,22 @@
     ],
     "translation": "Grundlæggende roadmap"
   },
+  "EmSrGB": {
+    "message": "Before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        194
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        215
+      ]
+    ],
+    "translation": "Før"
+  },
   "_XCg57": {
     "message": "Best for growing teams that need collaboration",
     "placeholders": {},
@@ -1815,7 +2270,7 @@
         53
       ]
     ],
-    "translation": ""
+    "translation": "Til teams i vækst, der har brug for at samarbejde"
   },
   "Cd4sTD": {
     "message": "Best for individuals and solo creators getting started",
@@ -1890,7 +2345,7 @@
         104
       ]
     ],
-    "translation": ""
+    "translation": "Til teams, der vil samarbejde og komme hurtigere frem sammen."
   },
   "ARvBT_": {
     "message": "billed annually",
@@ -1958,7 +2413,7 @@
         411
       ]
     ],
-    "translation": ""
+    "translation": "Blokcitat"
   },
   "4RoY9J": {
     "message": "Blog Post",
@@ -1983,7 +2438,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        841
+        1019
       ],
       [
         "src/views/board/members/index.tsx",
@@ -1991,11 +2446,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        398
       ],
       [
         "src/views/public/board/index.tsx",
-        122
+        141
       ]
     ],
     "translation": "Tavle"
@@ -2020,7 +2475,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        62
+        65
       ]
     ],
     "translation": "Tavle arkiveret"
@@ -2035,7 +2490,7 @@
         172
       ]
     ],
-    "translation": ""
+    "translation": "Tavlens etiketter"
   },
   "uxBHQx": {
     "message": "Board member options",
@@ -2047,7 +2502,7 @@
         213
       ]
     ],
-    "translation": ""
+    "translation": "Indstillinger for tavlemedlemmer"
   },
   "tKo0Sh": {
     "message": "Board members",
@@ -2056,14 +2511,14 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        149
+        152
       ],
       [
         "src/views/board/members/index.tsx",
         235
       ]
     ],
-    "translation": ""
+    "translation": "Tavlemedlemmer"
   },
   "vTPHCg": {
     "message": "Board members | {0}",
@@ -2079,7 +2534,7 @@
         230
       ]
     ],
-    "translation": ""
+    "translation": "Tavlemedlemmer | {0}"
   },
   "wE3hGS": {
     "message": "Board moved",
@@ -2100,10 +2555,10 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        859
+        1042
       ]
     ],
-    "translation": ""
+    "translation": "Tavlens navn"
   },
   "wewm3j": {
     "message": "Board name cannot exceed 100 characters",
@@ -2136,7 +2591,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        178
+        205
       ]
     ],
     "translation": "Tavlen blev ikke fundet"
@@ -2148,10 +2603,10 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        245
+        277
       ]
     ],
-    "translation": ""
+    "translation": "Tavleindstillinger"
   },
   "XNxYxq": {
     "message": "Board templates",
@@ -2172,7 +2627,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        63
+        66
       ]
     ],
     "translation": "Tavle fjernet fra arkivet"
@@ -2208,11 +2663,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        122
+        125
       ],
       [
         "src/views/public/board/index.tsx",
-        87
+        103
       ]
     ],
     "translation": "Tavlens URL er kopieret til udklipsholderen"
@@ -2227,7 +2682,7 @@
         47
       ]
     ],
-    "translation": ""
+    "translation": "Tavlens URL er påkrævet"
   },
   "TmvrjU": {
     "message": "Board URL must be at least 3 characters long",
@@ -2305,7 +2760,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        103
+        107
       ]
     ],
     "translation": "Tavler, du arkiverer, vises her."
@@ -2356,7 +2811,7 @@
         401
       ]
     ],
-    "translation": ""
+    "translation": "Punktliste"
   },
   "aC1R98": {
     "message": "by {archivedByName}",
@@ -2372,7 +2827,7 @@
         149
       ]
     ],
-    "translation": ""
+    "translation": "af {archivedByName}"
   },
   "AjVXBS": {
     "message": "Calendar",
@@ -2384,7 +2839,7 @@
         42
       ]
     ],
-    "translation": ""
+    "translation": "Kalender"
   },
   "t6FvJH": {
     "message": "Can add comments",
@@ -2401,6 +2856,22 @@
       ]
     ],
     "translation": "Kan tilføje kommentarer"
+  },
+  "VPUvtP": {
+    "message": "Can add time entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/members/components/EditMemberPermissionsModal.tsx",
+        163
+      ],
+      [
+        "src/views/settings/components/RolePermissions.tsx",
+        55
+      ]
+    ],
+    "translation": "Kan tilføje tidsregistreringer"
   },
   "N3380t": {
     "message": "Can create boards",
@@ -2514,6 +2985,22 @@
     ],
     "translation": "Kan slette lister"
   },
+  "2BD2mA": {
+    "message": "Can delete own time entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/members/components/EditMemberPermissionsModal.tsx",
+        165
+      ],
+      [
+        "src/views/settings/components/RolePermissions.tsx",
+        57
+      ]
+    ],
+    "translation": "Kan slette egne tidsregistreringer"
+  },
   "Cmudpi": {
     "message": "Can delete workspace",
     "placeholders": {},
@@ -2601,6 +3088,22 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
+        170
+      ],
+      [
+        "src/views/settings/components/RolePermissions.tsx",
+        62
+      ]
+    ],
+    "translation": "Kan redigere medlemsroller og rettigheder"
+  },
+  "kImq1u": {
+    "message": "Can edit own time entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/members/components/EditMemberPermissionsModal.tsx",
         164
       ],
       [
@@ -2608,7 +3111,7 @@
         56
       ]
     ],
-    "translation": "Kan redigere medlemsroller og rettigheder"
+    "translation": "Kan redigere egne tidsregistreringer"
   },
   "iLbjv-": {
     "message": "Can edit workspace",
@@ -2633,14 +3136,30 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        163
+        169
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
-        55
+        61
       ]
     ],
     "translation": "Kan invitere medlemmer"
+  },
+  "xLuBnq": {
+    "message": "Can manage all time entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/members/components/EditMemberPermissionsModal.tsx",
+        166
+      ],
+      [
+        "src/views/settings/components/RolePermissions.tsx",
+        58
+      ]
+    ],
+    "translation": "Kan administrere alle tidsregistreringer"
   },
   "qQXocp": {
     "message": "Can manage workspace settings",
@@ -2665,11 +3184,11 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        165
+        171
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
-        57
+        63
       ]
     ],
     "translation": "Kan fjerne medlemmer"
@@ -2745,6 +3264,22 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
+        168
+      ],
+      [
+        "src/views/settings/components/RolePermissions.tsx",
+        60
+      ]
+    ],
+    "translation": "Kan se medlemmer"
+  },
+  "DgC8eZ": {
+    "message": "Can view time entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/members/components/EditMemberPermissionsModal.tsx",
         162
       ],
       [
@@ -2752,7 +3287,7 @@
         54
       ]
     ],
-    "translation": "Kan se medlemmer"
+    "translation": "Kan se tidsregistreringer"
   },
   "SNfg0e": {
     "message": "Can view workspace",
@@ -2784,6 +3319,22 @@
         169
       ],
       [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        308
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        716
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        749
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        997
+      ],
+      [
         "src/views/board/components/DeleteBoardConfirmation.tsx",
         44
       ],
@@ -2792,12 +3343,20 @@
         95
       ],
       [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        142
+      ],
+      [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
         101
       ],
       [
         "src/views/board/members/components/RemoveBoardMemberConfirmation.tsx",
         66
+      ],
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        283
       ],
       [
         "src/views/card/components/Comment.tsx",
@@ -2814,6 +3373,26 @@
       [
         "src/views/card/components/DeleteCommentConfirmation.tsx",
         62
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        534
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        179
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        491
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        543
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        713
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -2857,10 +3436,10 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        569
+        852
       ]
     ],
-    "translation": ""
+    "translation": "Opsig når som helst"
   },
   "CAjul7": {
     "message": "Cancel anytime.",
@@ -2872,7 +3451,7 @@
         173
       ]
     ],
-    "translation": ""
+    "translation": "Opsig når som helst."
   },
   "kryGs-": {
     "message": "Card",
@@ -2884,8 +3463,20 @@
         230
       ],
       [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        273
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        353
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        471
+      ],
+      [
         "src/views/card/index.tsx",
-        354
+        398
       ]
     ],
     "translation": "Kort"
@@ -2900,7 +3491,31 @@
         39
       ]
     ],
-    "translation": ""
+    "translation": "Kort arkiveret"
+  },
+  "zw1cIi": {
+    "message": "Card cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        195
+      ]
+    ],
+    "translation": "Kortforside"
+  },
+  "32ptHT": {
+    "message": "Card covers",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AccountSettings.tsx",
+        64
+      ]
+    ],
+    "translation": "Kortforsider"
   },
   "sU2uWc": {
     "message": "Card duplicated",
@@ -2909,7 +3524,7 @@
     "origin": [
       [
         "src/views/board/useCardQuickActions.ts",
-        141
+        161
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -2925,7 +3540,7 @@
     "origin": [
       [
         "src/views/board/useCardQuickActions.ts",
-        142
+        162
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -2953,10 +3568,10 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        957
+        1151
       ]
     ],
-    "translation": ""
+    "translation": "Kort flyttet"
   },
   "fEY2vP": {
     "message": "Card not found",
@@ -2965,11 +3580,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        417
+        461
       ],
       [
         "src/views/card/index.tsx",
-        479
+        557
       ]
     ],
     "translation": "Kortet blev ikke fundet"
@@ -2989,10 +3604,10 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        192
+        193
       ]
     ],
-    "translation": ""
+    "translation": "Kortindstillinger"
   },
   "ZH7TVS": {
     "message": "Card title",
@@ -3001,7 +3616,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        412
+        477
       ]
     ],
     "translation": "Korttitel"
@@ -3016,7 +3631,7 @@
         53
       ]
     ],
-    "translation": ""
+    "translation": "Kort fjernet fra arkivet"
   },
   "rQXTmd": {
     "message": "Card URL copied to clipboard",
@@ -3033,7 +3648,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        42
+        44
       ]
     ],
     "translation": "Kortets URL er kopieret til udklipsholderen"
@@ -3046,9 +3661,13 @@
       [
         "src/utils/permission-category-label.ts",
         16
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        323
       ]
     ],
-    "translation": ""
+    "translation": "Kort"
   },
   "Oolif7": {
     "message": "Cards you archive will appear here.",
@@ -3060,7 +3679,35 @@
         221
       ]
     ],
-    "translation": ""
+    "translation": "Kort, du arkiverer, vises her."
+  },
+  "sIpTuZ": {
+    "message": "Change background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        151
+      ],
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        185
+      ]
+    ],
+    "translation": "Skift baggrund"
+  },
+  "isn2eh": {
+    "message": "Change cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        208
+      ]
+    ],
+    "translation": "Skift kortforside"
   },
   "VhMDMg": {
     "message": "Change Password",
@@ -3069,11 +3716,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        65
+        73
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        77
+        85
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -3093,7 +3740,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        57
+        58
       ]
     ],
     "translation": "Skift appens skriftstørrelse."
@@ -3105,10 +3752,22 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        50
+        51
       ]
     ],
     "translation": "Skift dine sprogindstillinger."
+  },
+  "WfLyB5": {
+    "message": "changed the card cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        165
+      ]
+    ],
+    "translation": "ændrede kortets forside"
   },
   "gZxH_p": {
     "message": "changed the due date to <0>{formattedDate}</0>",
@@ -3121,14 +3780,30 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        304
+        344
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        318
+        358
       ]
     ],
     "translation": "ændrede forfaldsdatoen til <0>{formattedDate}</0>"
+  },
+  "GJZBKx": {
+    "message": "changed the start date to <0>{0}</0>",
+    "placeholders": {
+      "0": [
+        "formatCardDate(toStartDate, { locale: dateLocale })"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        374
+      ]
+    ],
+    "translation": "ændrede startdatoen til <0>{0}</0>"
   },
   "CWe7wB": {
     "message": "Changelog",
@@ -3140,7 +3815,7 @@
         186
       ]
     ],
-    "translation": ""
+    "translation": "Ændringslog"
   },
   "pFGfsR": {
     "message": "Check out some of our favorite open source projects.",
@@ -3175,6 +3850,50 @@
     ],
     "translation": "Tjek din indbakke"
   },
+  "G1XxbZ": {
+    "message": "Checkbox",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        61
+      ]
+    ],
+    "translation": "Afkrydsningsfelt"
+  },
+  "VSGGki": {
+    "message": "Checked",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-badges.tsx",
+        75
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        654
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        255
+      ]
+    ],
+    "translation": "Afkrydset"
+  },
+  "fnUE2i": {
+    "message": "Checklist item assignee",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        81
+      ]
+    ],
+    "translation": "Ansvarlig for tjeklistepunktet"
+  },
   "GnRmu4": {
     "message": "Checklist name",
     "placeholders": {},
@@ -3182,7 +3901,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        134
+        129
       ]
     ],
     "translation": "Navn på tjekliste"
@@ -3203,6 +3922,42 @@
     ],
     "translation": "Tjeklister"
   },
+  "fb0Jyp": {
+    "message": "Choice",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        63
+      ]
+    ],
+    "translation": "Valg"
+  },
+  "WQ5uca": {
+    "message": "Choose a grouping to export a summary",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        417
+      ]
+    ],
+    "translation": "Vælg en gruppering for at eksportere en oversigt"
+  },
+  "jM7ASy": {
+    "message": "Choose a JPEG, PNG, WebP, GIF, or AVIF image.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        109
+      ]
+    ],
+    "translation": "Vælg et billede i JPEG-, PNG-, WebP-, GIF- eller AVIF-format."
+  },
   "zMquA7": {
     "message": "Choose a plan",
     "placeholders": {},
@@ -3214,6 +3969,58 @@
       ]
     ],
     "translation": "Vælg et abonnement"
+  },
+  "3BFDAP": {
+    "message": "Choose a valid time zone and a reminder no later than the due time.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        340
+      ],
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        174
+      ]
+    ],
+    "translation": "Vælg en gyldig tidszone og et tidspunkt for påmindelsen, der ligger senest ved fristens udløb."
+  },
+  "SYb0Ub": {
+    "message": "Choose an image smaller than 50 MB.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        118
+      ]
+    ],
+    "translation": "Vælg et billede på under 50 MB."
+  },
+  "R6XtNF": {
+    "message": "Choose how card covers appear on this device.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AccountSettings.tsx",
+        65
+      ]
+    ],
+    "translation": "Vælg, hvordan kortforsider vises på denne enhed."
+  },
+  "AE6obc": {
+    "message": "Choose one option from a list.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        78
+      ]
+    ],
+    "translation": "Vælg én mulighed fra en liste."
   },
   "5EMoSo": {
     "message": "Choose plan",
@@ -3230,6 +4037,18 @@
       ]
     ],
     "translation": "Vælg abonnement"
+  },
+  "xCJdfg": {
+    "message": "Clear",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        298
+      ]
+    ],
+    "translation": "Ryd"
   },
   "VHS0aJ": {
     "message": "Clear all custom permissions?",
@@ -3271,6 +4090,30 @@
     ],
     "translation": "Ryd brugerdefinerede rettigheder"
   },
+  "UAzNjT": {
+    "message": "Clear date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        274
+      ]
+    ],
+    "translation": "Ryd dato"
+  },
+  "0Czky2": {
+    "message": "Clear dates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        524
+      ]
+    ],
+    "translation": "Ryd datoer"
+  },
   "u8JHrO": {
     "message": "Clear filters",
     "placeholders": {},
@@ -3278,11 +4121,11 @@
     "origin": [
       [
         "src/components/CheckboxDropdown.tsx",
-        224
+        256
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
-        114
+        118
       ]
     ],
     "translation": "Ryd filtre"
@@ -3314,15 +4157,31 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        269
+        272
       ],
       [
         "src/components/WhatsNew.tsx",
         116
       ],
       [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        156
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        1043
+      ],
+      [
         "src/views/board/components/NewCardForm.tsx",
-        423
+        488
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        181
+      ],
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        73
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -3330,15 +4189,15 @@
       ],
       [
         "src/views/card/index.tsx",
-        408
+        452
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        184
+        190
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        135
+        143
       ],
       [
         "src/views/settings/components/NewApiKeyModal.tsx",
@@ -3357,7 +4216,7 @@
         416
       ]
     ],
-    "translation": ""
+    "translation": "Kodeblok"
   },
   "TcXcmk": {
     "message": "Code Review",
@@ -3395,6 +4254,18 @@
     ],
     "translation": "Samarbejde"
   },
+  "xHwgs0": {
+    "message": "Colours",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        177
+      ]
+    ],
+    "translation": "Farver"
+  },
   "AUYALh": {
     "message": "Coming soon",
     "placeholders": {},
@@ -3408,6 +4279,22 @@
     "translation": "Kommer snart",
     "obsolete": true
   },
+  "NBdIgR": {
+    "message": "Comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        478
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        166
+      ]
+    ],
+    "translation": "Kommentar"
+  },
   "dYbQ1T": {
     "message": "Comment options",
     "placeholders": {},
@@ -3418,7 +4305,7 @@
         169
       ]
     ],
-    "translation": ""
+    "translation": "Kommentarindstillinger"
   },
   "VbyRUy": {
     "message": "Comments",
@@ -3428,6 +4315,10 @@
       [
         "src/utils/permission-category-label.ts",
         18
+      ],
+      [
+        "src/views/card/index.tsx",
+        644
       ],
       [
         "src/views/home/components/Features.tsx",
@@ -3458,6 +4349,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/Filters.tsx",
+        180
+      ],
+      [
         "src/views/boards/components/TemplateBoards.tsx",
         101
       ]
@@ -3484,7 +4379,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        136
+        145
       ]
     ],
     "translation": "fuldførte et punkt på tjeklisten"
@@ -3500,10 +4395,50 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        250
+        272
       ]
     ],
     "translation": "fuldførte tjeklistepunktet <0>{0}</0>"
+  },
+  "B2oUbk": {
+    "message": "completed this occurrence",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        161
+      ]
+    ],
+    "translation": "fuldførte denne gentagelse"
+  },
+  "faXEMy": {
+    "message": "completed this occurrence and moved the due date to <0>{formattedDate}</0>",
+    "placeholders": {
+      "formattedDate": [
+        "formattedDate"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        325
+      ]
+    ],
+    "translation": "fuldførte denne gentagelse og flyttede forfaldsdatoen til <0>{formattedDate}</0>"
+  },
+  "d2CzhT": {
+    "message": "Completion",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Filters.tsx",
+        336
+      ]
+    ],
+    "translation": "Fuldførelse"
   },
   "tOZp9v": {
     "message": "Configurable user roles and permissions",
@@ -3564,7 +4499,7 @@
         109
       ]
     ],
-    "translation": ""
+    "translation": "Bekræft din adgangskode"
   },
   "iSLIjg": {
     "message": "Connect",
@@ -3588,7 +4523,7 @@
         107
       ]
     ],
-    "translation": ""
+    "translation": "Forbind Claude, Cursor og andre agenter med dine tavler via Kans MCP-server."
   },
   "3jod3l": {
     "message": "Connect GitHub",
@@ -3699,6 +4634,22 @@
     ],
     "translation": "Kontakt os"
   },
+  "_5mghO": {
+    "message": "Contains",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        187
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        205
+      ]
+    ],
+    "translation": "Indeholder"
+  },
   "AX4ktp": {
     "message": "Content Creation",
     "placeholders": {},
@@ -3789,7 +4740,7 @@
         283
       ]
     ],
-    "translation": ""
+    "translation": "Kopieret"
   },
   "he3ygx": {
     "message": "Copy",
@@ -3801,7 +4752,7 @@
         283
       ]
     ],
-    "translation": ""
+    "translation": "Kopiér"
   },
   "5RkSzq": {
     "message": "Copy board link",
@@ -3810,7 +4761,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        133
+        136
       ]
     ],
     "translation": "Kopiér link til tavle"
@@ -3890,10 +4841,10 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        140
+        143
       ]
     ],
-    "translation": ""
+    "translation": "Kopiér offentligt link"
   },
   "7mrkyO": {
     "message": "Copy ticket ID",
@@ -3923,6 +4874,18 @@
     ],
     "translation": "Kernefunktioner"
   },
+  "IF7RiR": {
+    "message": "Cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/index.tsx",
+        175
+      ]
+    ],
+    "translation": "Forside"
+  },
   "b9XOHo": {
     "message": "Create {0}",
     "placeholders": {
@@ -3950,7 +4913,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        650
+        841
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -3978,7 +4941,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        661
+        852
       ]
     ],
     "translation": "Opret kort"
@@ -3990,10 +4953,22 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        151
+        146
       ]
     ],
     "translation": "Opret tjekliste"
+  },
+  "A3eIjV": {
+    "message": "Create field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        1004
+      ]
+    ],
+    "translation": "Opret felt"
   },
   "zKY5xi": {
     "message": "Create invite link",
@@ -4046,10 +5021,10 @@
     "origin": [
       [
         "src/components/CheckboxDropdown.tsx",
-        130
+        144
       ]
     ],
-    "translation": ""
+    "translation": "Opret ny"
   },
   "VKoDQD": {
     "message": "Create new {0}",
@@ -4062,7 +5037,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        127
+        131
       ],
       [
         "src/views/boards/index.tsx",
@@ -4070,6 +5045,18 @@
       ]
     ],
     "translation": "Opret ny {0}"
+  },
+  "mlqmxU": {
+    "message": "Create new field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        839
+      ]
+    ],
+    "translation": "Opret nyt felt"
   },
   "okpxfB": {
     "message": "Create new key",
@@ -4094,7 +5081,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        517
+        621
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -4110,11 +5097,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        160
+        187
       ],
       [
         "src/views/board/index.tsx",
-        1023
+        1221
       ]
     ],
     "translation": "Opret ny liste"
@@ -4154,7 +5141,7 @@
       ],
       [
         "src/components/WorkspaceMenu.tsx",
-        199
+        194
       ]
     ],
     "translation": "Opret arbejdsområde"
@@ -4178,7 +5165,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        123
+        132
       ]
     ],
     "translation": "oprettede kortet"
@@ -4225,7 +5212,7 @@
         90
       ]
     ],
-    "translation": ""
+    "translation": "Nuværende liste"
   },
   "D3C4Yx": {
     "message": "Current password is required",
@@ -4281,6 +5268,34 @@
     "translation": "Brugerdefineret domæne",
     "obsolete": true
   },
+  "oPwQt4": {
+    "message": "Custom fields",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        201
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        1037
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        345
+      ],
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        526
+      ],
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        382
+      ]
+    ],
+    "translation": "Brugerdefinerede felter"
+  },
   "2M84k3": {
     "message": "Custom permissions",
     "placeholders": {},
@@ -4292,6 +5307,18 @@
       ]
     ],
     "translation": "Brugerdefinerede rettigheder"
+  },
+  "ioxL7D": {
+    "message": "Custom range",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        200
+      ]
+    ],
+    "translation": "Brugerdefineret datointerval"
   },
   "UirJfL": {
     "message": "Custom SLA",
@@ -4345,7 +5372,7 @@
         239
       ]
     ],
-    "translation": ""
+    "translation": "Brugerdefinerede brugernavne kræver et Team-abonnement"
   },
   "j9IZZ0": {
     "message": "Custom workspace URL",
@@ -4388,6 +5415,26 @@
     ],
     "translation": "Kundesupport"
   },
+  "U0sC6H": {
+    "message": "Daily",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        770
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        356
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        498
+      ]
+    ],
+    "translation": "Dagligt"
+  },
   "pvnfJD": {
     "message": "Dark",
     "placeholders": {},
@@ -4403,6 +5450,26 @@
       ]
     ],
     "translation": "Mørk"
+  },
+  "mYGY3B": {
+    "message": "Date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        59
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        469
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        153
+      ]
+    ],
+    "translation": "Dato"
   },
   "cp1rsD": {
     "message": "Deactivate invite link",
@@ -4441,6 +5508,18 @@
     "translation": "Standardbrugernavn",
     "obsolete": true
   },
+  "TlEEts": {
+    "message": "Default value",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        599
+      ]
+    ],
+    "translation": "Standardværdi"
+  },
   "cnGeoo": {
     "message": "Delete",
     "placeholders": {},
@@ -4459,6 +5538,10 @@
         52
       ],
       [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        726
+      ],
+      [
         "src/views/board/components/DeleteBoardConfirmation.tsx",
         51
       ],
@@ -4473,6 +5556,14 @@
       [
         "src/views/card/components/DeleteCommentConfirmation.tsx",
         69
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        697
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        725
       ],
       [
         "src/views/settings/components/DeleteWebhookConfirmation.tsx",
@@ -4492,11 +5583,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        84
+        92
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        92
+        100
       ],
       [
         "src/views/settings/components/DeleteAccountConfirmation.tsx",
@@ -4512,7 +5603,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        227
+        259
       ]
     ],
     "translation": "Slet tavle"
@@ -4532,7 +5623,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        177
+        178
       ]
     ],
     "translation": "Slet kort"
@@ -4544,10 +5635,26 @@
     "origin": [
       [
         "src/views/card/components/Checklists.tsx",
-        193
+        190
       ]
     ],
-    "translation": ""
+    "translation": "Slet tjekliste"
+  },
+  "G6Dacx": {
+    "message": "Delete checklist item “{0}”",
+    "placeholders": {
+      "0": [
+        "item.title"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        379
+      ]
+    ],
+    "translation": "Slet tjeklistepunktet “{0}”"
   },
   "njJFtc": {
     "message": "Delete comment",
@@ -4560,6 +5667,18 @@
       ]
     ],
     "translation": "Slet kommentar"
+  },
+  "x2p4_4": {
+    "message": "Delete field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        738
+      ]
+    ],
+    "translation": "Slet felt"
   },
   "lYT7pQ": {
     "message": "Delete list",
@@ -4580,10 +5699,34 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        227
+        259
       ]
     ],
     "translation": "Slet skabelon"
+  },
+  "2Xn0EE": {
+    "message": "Delete this field? It will be removed from the board and all cards.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        709
+      ]
+    ],
+    "translation": "Vil du slette dette felt? Det fjernes fra tavlen og alle kort."
+  },
+  "AmfkGS": {
+    "message": "Delete this time entry?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        706
+      ]
+    ],
+    "translation": "Vil du slette denne tidsregistrering?"
   },
   "snMaH4": {
     "message": "Delete webhook",
@@ -4624,7 +5767,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        133
+        142
       ]
     ],
     "translation": "slettede en tjekliste"
@@ -4636,7 +5779,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        138
+        147
       ]
     ],
     "translation": "slettede et punkt på tjeklisten"
@@ -4652,7 +5795,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        225
+        247
       ]
     ],
     "translation": "slettede tjeklisten <0>{0}</0>"
@@ -4668,10 +5811,26 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        268
+        290
       ]
     ],
     "translation": "slettede tjeklistepunktet <0>{0}</0>"
+  },
+  "Nu4oKW": {
+    "message": "Description",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        587
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        937
+      ]
+    ],
+    "translation": "Beskrivelse"
   },
   "f8fH8W": {
     "message": "Design",
@@ -4696,6 +5855,30 @@
       ]
     ],
     "translation": "Målarbejdsområde"
+  },
+  "sGi_t4": {
+    "message": "Detected from your browser and saved with this card.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        161
+      ]
+    ],
+    "translation": "Hentes fra din browser og gemmes sammen med kortet."
+  },
+  "bzSI52": {
+    "message": "Discard",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        335
+      ]
+    ],
+    "translation": "Kassér"
   },
   "Odv3J6": {
     "message": "Disconnect GitHub",
@@ -4743,7 +5926,7 @@
         75
       ]
     ],
-    "translation": ""
+    "translation": "Diskussioner"
   },
   "1QfxQT": {
     "message": "Dismiss",
@@ -4755,7 +5938,7 @@
         201
       ]
     ],
-    "translation": ""
+    "translation": "Luk"
   },
   "pfa8F0": {
     "message": "Display name",
@@ -4764,7 +5947,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        37
+        38
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -4895,6 +6078,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/CardDueDateModal.tsx",
+        49
+      ],
+      [
         "src/views/boards/components/TemplateBoards.tsx",
         17
       ],
@@ -4928,7 +6115,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        144
+        145
       ]
     ],
     "translation": "Download mislykkedes"
@@ -4944,15 +6131,23 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        190
+        329
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        572
+        715
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        426
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        428
       ],
       [
         "src/views/card/index.tsx",
-        147
+        157
       ]
     ],
     "translation": "Forfaldsdato"
@@ -4964,7 +6159,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        141
+        166
       ]
     ],
     "translation": "Forfalder næste måned"
@@ -4976,7 +6171,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        136
+        161
       ]
     ],
     "translation": "Forfalder i næste uge"
@@ -4988,7 +6183,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        126
+        151
       ]
     ],
     "translation": "Forfalder i dag"
@@ -5000,7 +6195,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        131
+        156
       ]
     ],
     "translation": "Forfalder i morgen"
@@ -5057,6 +6252,10 @@
         42
       ],
       [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        688
+      ],
+      [
         "src/views/settings/components/WebhookList.tsx",
         124
       ]
@@ -5074,10 +6273,10 @@
     "origin": [
       [
         "src/components/CheckboxDropdown.tsx",
-        108
+        121
       ]
     ],
-    "translation": ""
+    "translation": "Rediger {0}"
   },
   "tIdipJ": {
     "message": "Edit board URL",
@@ -5086,7 +6285,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        187
+        208
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
@@ -5094,6 +6293,18 @@
       ]
     ],
     "translation": "Rediger tavlens URL"
+  },
+  "PGd4fd": {
+    "message": "Edit checklist item due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        232
+      ]
+    ],
+    "translation": "Rediger tjeklistepunktets forfaldsdato"
   },
   "rF8SEQ": {
     "message": "Edit comment",
@@ -5130,7 +6341,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        174
+        180
       ],
       [
         "src/views/members/index.tsx",
@@ -5138,6 +6349,18 @@
       ]
     ],
     "translation": "Rediger rettigheder"
+  },
+  "CtkaqE": {
+    "message": "Edit time entry",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        100
+      ]
+    ],
+    "translation": "Rediger tidsregistrering"
   },
   "fW5sSv": {
     "message": "Edit webhook",
@@ -5210,7 +6433,7 @@
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        40
+        41
       ]
     ],
     "translation": "E-mail"
@@ -5239,6 +6462,18 @@
     ],
     "translation": "E-mailnotifikationer ved omtaler"
   },
+  "mcNDOZ": {
+    "message": "Email reminder",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        79
+      ]
+    ],
+    "translation": "Påmindelse via e-mail"
+  },
   "IqjpYe": {
     "message": "Email visibility",
     "placeholders": {},
@@ -5254,6 +6489,22 @@
       ]
     ],
     "translation": "E-mailsynlighed"
+  },
+  "WY7Cmx": {
+    "message": "Enable time tracking",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        97
+      ],
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        106
+      ]
+    ],
+    "translation": "Slå tidsregistrering til"
   },
   "bFREhu": {
     "message": "End of list",
@@ -5312,6 +6563,18 @@
     ],
     "translation": "Indtast en brugerdefineret titel"
   },
+  "vJiLfv": {
+    "message": "Enter a duration such as 2h, 90m, or 1:30.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        148
+      ]
+    ],
+    "translation": "Angiv en varighed, f.eks. 2h, 90m eller 1:30."
+  },
   "dDyAXD": {
     "message": "Enter a new password",
     "placeholders": {},
@@ -5322,7 +6585,35 @@
         97
       ]
     ],
-    "translation": ""
+    "translation": "Indtast en ny adgangskode"
+  },
+  "GkEcAu": {
+    "message": "Enter a single number.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        72
+      ]
+    ],
+    "translation": "Indtast et enkelt tal."
+  },
+  "gXN54C": {
+    "message": "Enter a valid number.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        612
+      ],
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        233
+      ]
+    ],
+    "translation": "Indtast et gyldigt tal."
   },
   "rQRXo8": {
     "message": "Enter new secret to update",
@@ -5427,6 +6718,34 @@
       ]
     ],
     "translation": "Enterprise"
+  },
+  "ef6vAZ": {
+    "message": "Entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        321
+      ]
+    ],
+    "translation": "Registreringer"
+  },
+  "f9yJNM": {
+    "message": "Equals",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        190
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        209
+      ]
+    ],
+    "translation": "Er lig med"
   },
   "SlfejT": {
     "message": "Error",
@@ -5683,7 +7002,7 @@
         73
       ]
     ],
-    "translation": ""
+    "translation": "Alle aktive medlemmer af arbejdsområdet er allerede på denne tavle."
   },
   "8iP0S8": {
     "message": "Everything in the free plan, plus:",
@@ -5711,6 +7030,22 @@
     "translation": "Alt, hvad du behøver, gratis for altid. Ubegrænsede tavler, ubegrænsede lister og ubegrænsede kort. Opgrader når som helst.",
     "obsolete": true
   },
+  "pjqgie": {
+    "message": "Example or expected format",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        681
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        970
+      ]
+    ],
+    "translation": "Eksempel eller forventet format"
+  },
   "t-R8-P": {
     "message": "Execution",
     "placeholders": {},
@@ -5722,6 +7057,54 @@
       ]
     ],
     "translation": "Udførelse"
+  },
+  "AoQvBa": {
+    "message": "Explain how this field should be used",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        592
+      ]
+    ],
+    "translation": "Forklar, hvordan feltet skal bruges"
+  },
+  "WoSfea": {
+    "message": "Export entries CSV",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        404
+      ]
+    ],
+    "translation": "Eksportér registreringer som CSV"
+  },
+  "85rIwg": {
+    "message": "Export full CSV",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        429
+      ]
+    ],
+    "translation": "Eksportér alle data som CSV"
+  },
+  "o7dpgY": {
+    "message": "Export summary CSV",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        420
+      ]
+    ],
+    "translation": "Eksportér oversigt som CSV"
   },
   "GwNIE2": {
     "message": "Extended Roadmap",
@@ -5858,10 +7241,26 @@
     "origin": [
       [
         "src/views/card/components/AttachmentUpload.tsx",
-        45
+        36
+      ],
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        152
       ]
     ],
     "translation": "Den vedhæftede fil kunne ikke uploades. Prøv igen."
+  },
+  "MnzgwU": {
+    "message": "Failed to upload the board background. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        137
+      ]
+    ],
+    "translation": "Tavlens baggrund kunne ikke uploades. Prøv igen."
   },
   "_lDBHm": {
     "message": "FAQ",
@@ -5975,6 +7374,46 @@
     ],
     "translation": "Feedback sendt"
   },
+  "YZsaTf": {
+    "message": "Field description (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        942
+      ]
+    ],
+    "translation": "Feltbeskrivelse (valgfri)"
+  },
+  "nrXDdR": {
+    "message": "Field name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        544
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        873
+      ]
+    ],
+    "translation": "Feltnavn"
+  },
+  "zXgopL": {
+    "message": "Field type",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        883
+      ]
+    ],
+    "translation": "Felttype"
+  },
   "F6m23G": {
     "message": "File uploads",
     "placeholders": {},
@@ -5994,10 +7433,26 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        237
+        428
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        433
       ]
     ],
     "translation": "Filter"
+  },
+  "wP7Cju": {
+    "message": "Filter by value",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        222
+      ]
+    ],
+    "translation": "Filtrér efter værdi"
   },
   "cSev-j": {
     "message": "Filters",
@@ -6009,7 +7464,7 @@
         354
       ]
     ],
-    "translation": ""
+    "translation": "Filtre"
   },
   "l31EoQ": {
     "message": "Find answers to common questions about Kan. Can't find what you're looking for? Feel free to <0>contact us</0>.",
@@ -6034,7 +7489,7 @@
         40
       ]
     ],
-    "translation": ""
+    "translation": "Find kortet under Arkiverede kort i tavlens menu."
   },
   "o1n7hQ": {
     "message": "Follow our <0>step-by-step guide</0> to bring your Trello boards across in a few clicks.",
@@ -6046,7 +7501,7 @@
         53
       ]
     ],
-    "translation": ""
+    "translation": "Følg vores <0>trin-for-trin-guide</0> for at flytte dine Trello-tavler med få klik."
   },
   "q3il6U": {
     "message": "Font size",
@@ -6055,7 +7510,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        56
+        57
       ]
     ],
     "translation": "Skriftstørrelse"
@@ -6083,7 +7538,7 @@
         58
       ]
     ],
-    "translation": ""
+    "translation": "Glemt adgangskode | kan.bn"
   },
   "UNMVei": {
     "message": "Forgot password?",
@@ -6095,7 +7550,7 @@
         435
       ]
     ],
-    "translation": ""
+    "translation": "Glemt adgangskode?"
   },
   "glx6on": {
     "message": "Forgot your password?",
@@ -6107,7 +7562,7 @@
         60
       ]
     ],
-    "translation": ""
+    "translation": "Har du glemt din adgangskode?"
   },
   "2POOFK": {
     "message": "Free",
@@ -6185,6 +7640,38 @@
     ],
     "translation": "Gratis for altid",
     "obsolete": true
+  },
+  "ejVYRQ": {
+    "message": "From",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        253
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        256
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        211
+      ]
+    ],
+    "translation": "Fra"
+  },
+  "g2Tj8R": {
+    "message": "Full",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        244
+      ]
+    ],
+    "translation": "Hele kortet"
   },
   "6uBU1F": {
     "message": "Full API access",
@@ -6290,7 +7777,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        104
+        108
       ]
     ],
     "translation": "Kom i gang ved at oprette en ny {0}"
@@ -6302,7 +7789,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1005
+        1203
       ]
     ],
     "translation": "Kom i gang ved at oprette en ny liste"
@@ -6317,7 +7804,7 @@
         11
       ]
     ],
-    "translation": ""
+    "translation": "Kom gratis i gang"
   },
   "oW13KZ": {
     "message": "Get started for free today",
@@ -6512,7 +7999,7 @@
         70
       ]
     ],
-    "translation": ""
+    "translation": "Gå til medlemssiden i dit arbejdsområde, klik på »Invitér«, og indtast modtagerens e-mailadresse. Modtageren får et link til at blive medlem."
   },
   "SUvm1Y": {
     "message": "Good for individuals starting out who just need the essentials.",
@@ -6554,6 +8041,18 @@
     ],
     "translation": "Google SSO + SAML"
   },
+  "ALoP4W": {
+    "message": "Group by",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        341
+      ]
+    ],
+    "translation": "Gruppér efter"
+  },
   "O1wAlQ": {
     "message": "Guest",
     "placeholders": {},
@@ -6580,7 +8079,7 @@
         87
       ]
     ],
-    "translation": ""
+    "translation": "Overdrag opgaver til dine agenter."
   },
   "lXKZGw": {
     "message": "Heading 1",
@@ -6592,7 +8091,7 @@
         379
       ]
     ],
-    "translation": ""
+    "translation": "Overskrift 1"
   },
   "El7NbA": {
     "message": "Heading 2",
@@ -6604,7 +8103,7 @@
         385
       ]
     ],
-    "translation": ""
+    "translation": "Overskrift 2"
   },
   "SFN6dN": {
     "message": "Heading 3",
@@ -6616,7 +8115,19 @@
         391
       ]
     ],
-    "translation": ""
+    "translation": "Overskrift 3"
+  },
+  "D-zLDD": {
+    "message": "Hidden",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CardCoverDisplaySelector.tsx",
+        14
+      ]
+    ],
+    "translation": "Skjult"
   },
   "CB_NpV": {
     "message": "High Priority",
@@ -6677,7 +8188,7 @@
         30
       ]
     ],
-    "translation": ""
+    "translation": "Hvordan fungerer AI-agenter i Kan?"
   },
   "WI4eGo": {
     "message": "How do I get a custom URL?",
@@ -6739,7 +8250,7 @@
         38
       ]
     ],
-    "translation": ""
+    "translation": "Hvordan fungerer den gratis prøveperiode?"
   },
   "UeDFpo": {
     "message": "How is the project funded?",
@@ -6800,7 +8311,7 @@
         46
       ]
     ],
-    "translation": ""
+    "translation": "Jeg har rettet fejlen med de dobbelte e-mails. Opdater kortet, og giv teamet besked."
   },
   "VOwhhz": {
     "message": "ID copied",
@@ -6842,11 +8353,51 @@
     ],
     "translation": "Idéer til at forbedre denne side..."
   },
+  "kH-aRv": {
+    "message": "Image attachment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        287
+      ]
+    ],
+    "translation": "Vedhæftet billede"
+  },
+  "4HhvKN": {
+    "message": "Image is too large",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        117
+      ]
+    ],
+    "translation": "Billedet er for stort"
+  },
+  "an5hVd": {
+    "message": "Images",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        274
+      ]
+    ],
+    "translation": "Billeder"
+  },
   "l3s5ri": {
     "message": "Import",
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        524
+      ],
       [
         "src/views/boards/index.tsx",
         76
@@ -6914,6 +8465,22 @@
     ],
     "translation": "Vigtigt"
   },
+  "zawWn4": {
+    "message": "Imported colour",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        165
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-colour-picker.tsx",
+        33
+      ]
+    ],
+    "translation": "Importeret farve"
+  },
   "xMn-V9": {
     "message": "Importing from Trello",
     "placeholders": {},
@@ -6958,10 +8525,26 @@
     "origin": [
       [
         "src/components/CommandPallette.tsx",
-        152
+        197
       ]
     ],
     "translation": "i"
+  },
+  "15Qqe2": {
+    "message": "In {0}",
+    "placeholders": {
+      "0": [
+        "boardScope.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        130
+      ]
+    ],
+    "translation": "I {0}"
   },
   "WbTDwg": {
     "message": "In Progress",
@@ -7003,6 +8586,18 @@
     ],
     "translation": "Inaktiv"
   },
+  "mtGDyy": {
+    "message": "Incomplete",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Filters.tsx",
+        185
+      ]
+    ],
+    "translation": "Ikke fuldført"
+  },
   "6mbe4b": {
     "message": "Individuals",
     "placeholders": {},
@@ -7015,6 +8610,22 @@
     ],
     "translation": "Enkeltpersoner",
     "obsolete": true
+  },
+  "5xOefm": {
+    "message": "Input hint",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        676
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        965
+      ]
+    ],
+    "translation": "Hjælpetekst til feltet"
   },
   "nbfdhU": {
     "message": "Integrations",
@@ -7076,6 +8687,18 @@
     ],
     "translation": "Ugyldig invitation"
   },
+  "LAwBuJ": {
+    "message": "Invalid reminder time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        339
+      ]
+    ],
+    "translation": "Ugyldigt tidspunkt for påmindelsen"
+  },
   "MFKlMB": {
     "message": "Invite",
     "placeholders": {},
@@ -7098,7 +8721,7 @@
         273
       ]
     ],
-    "translation": ""
+    "translation": "Invitationslink"
   },
   "KLJ4eD": {
     "message": "Invite link copied",
@@ -7168,6 +8791,22 @@
     ],
     "translation": "Invitér medlem"
   },
+  "Dn4OyV": {
+    "message": "Invited",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        36
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        43
+      ]
+    ],
+    "translation": "Inviteret"
+  },
   "M2zwdn": {
     "message": "Inviting members requires a Team or Pro plan. You'll be redirected to upgrade your workspace.",
     "placeholders": {},
@@ -7191,7 +8830,7 @@
         321
       ]
     ],
-    "translation": ""
+    "translation": "Invitation af medlemmer kræver et Team-abonnement. Du bliver sendt videre for at opgradere dit arbejdsområde."
   },
   "WozTuy": {
     "message": "Is Kan open source?",
@@ -7203,7 +8842,7 @@
         75
       ]
     ],
-    "translation": ""
+    "translation": "Er Kan open source?"
   },
   "c9AJhn": {
     "message": "Join workspace",
@@ -7255,7 +8894,7 @@
         30
       ]
     ],
-    "translation": ""
+    "translation": "Der kunne ikke oprettes forbindelse til Kans API-tjeneste."
   },
   "JeVSbu": {
     "message": "Kan couldn't open {board} in Trello. Try reconnecting Trello and importing again.",
@@ -7271,7 +8910,7 @@
         365
       ]
     ],
-    "translation": ""
+    "translation": "Kan kunne ikke åbne {board} i Trello. Prøv at forbinde Trello igen og gentage importen."
   },
   "l5voKL": {
     "message": "Kan has a built-in MCP server. Connect Claude, Cursor or any MCP client to your workspace and agents can read boards, create cards and move work forward alongside your team. Available on Teams and Enterprise plans, and on every self-hosted install.",
@@ -7283,7 +8922,7 @@
         33
       ]
     ],
-    "translation": ""
+    "translation": "Kan har en indbygget MCP-server. Forbind Claude, Cursor eller en anden MCP-klient med dit arbejdsområde, så agenter kan læse tavler, oprette kort og hjælpe dit team med arbejdet. Funktionen er med i Teams- og Enterprise-abonnementer og i alle installationer, du selv hoster."
   },
   "wYWg7S": {
     "message": "Kan keeps the simplicity that made Trello great, without the bloat. It's open source, has a built-in MCP server for AI agents, and doesn't lock basic features like the number of boards behind a paywall.",
@@ -7295,7 +8934,7 @@
         25
       ]
     ],
-    "translation": ""
+    "translation": "Kan bevarer den enkelhed, der gjorde Trello populært. Kildekoden er åben, AI-agenter kan bruge den indbyggede MCP-server, og grundlæggende funktioner som antallet af tavler er gratis."
   },
   "HfhsLQ": {
     "message": "Kan's built-in MCP server lets agents work on your boards alongside your team.",
@@ -7307,7 +8946,7 @@
         90
       ]
     ],
-    "translation": ""
+    "translation": "Med Kans indbyggede MCP-server kan agenter arbejde på dine tavler sammen med dit team."
   },
   "rrj6MT": {
     "message": "Kanban for teams and agents",
@@ -7319,7 +8958,7 @@
         85
       ]
     ],
-    "translation": ""
+    "translation": "Kanban til teams og agenter"
   },
   "aWDhU5": {
     "message": "Kanban is better with a team. Perfect for small and growing teams looking to collaborate.",
@@ -7375,6 +9014,18 @@
     ],
     "translation": "Tastaturgenveje"
   },
+  "87a_t_": {
+    "message": "Label",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        293
+      ]
+    ],
+    "translation": "Etiket"
+  },
   "h8DugX": {
     "message": "Labels",
     "placeholders": {},
@@ -7382,7 +9033,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        182
+        196
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7390,11 +9041,15 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        172
+        311
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        521
+        625
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        473
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -7410,7 +9065,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        127
+        137
       ]
     ],
     "translation": "Etiketter"
@@ -7446,7 +9101,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        49
+        50
       ]
     ],
     "translation": "Sprog"
@@ -7462,6 +9117,66 @@
       ]
     ],
     "translation": "Stor"
+  },
+  "vfe90m": {
+    "message": "Last 14 days",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        12
+      ]
+    ],
+    "translation": "Seneste 14 dage"
+  },
+  "rTwgPH": {
+    "message": "Last month",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        14
+      ]
+    ],
+    "translation": "Sidste måned"
+  },
+  "xSn9Fa": {
+    "message": "Last quarter",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        16
+      ]
+    ],
+    "translation": "Sidste kvartal"
+  },
+  "j9tmna": {
+    "message": "Last week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        11
+      ]
+    ],
+    "translation": "Sidste uge"
+  },
+  "ayy6IJ": {
+    "message": "Last year",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        18
+      ]
+    ],
+    "translation": "Sidste år"
   },
   "8Is1ih": {
     "message": "Launch offer",
@@ -7535,7 +9250,7 @@
         38
       ]
     ],
-    "translation": ""
+    "translation": "Mere plads til det, du holder af."
   },
   "iQmbPb": {
     "message": "License",
@@ -7610,7 +9325,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        106
+        109
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7622,11 +9337,11 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        40
+        42
       ],
       [
         "src/views/public/board/index.tsx",
-        85
+        101
       ]
     ],
     "translation": "Link kopieret"
@@ -7641,8 +9356,20 @@
         234
       ],
       [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        255
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        354
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        472
+      ],
+      [
         "src/views/card/index.tsx",
-        118
+        128
       ]
     ],
     "translation": "Liste"
@@ -7673,7 +9400,7 @@
         215
       ]
     ],
-    "translation": ""
+    "translation": "Listeindstillinger"
   },
   "h16FyT": {
     "message": "Lists",
@@ -7686,7 +9413,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        181
+        320
       ],
       [
         "src/views/board/components/ViewToggle.tsx",
@@ -7703,9 +9430,17 @@
       [
         "src/views/board/archived/index.tsx",
         255
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        549
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        742
       ]
     ],
-    "translation": ""
+    "translation": "Indlæs flere"
   },
   "1rVAfU": {
     "message": "Load more activities",
@@ -7714,7 +9449,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        662
+        748
       ]
     ],
     "translation": "Indlæs flere aktiviteter"
@@ -7726,7 +9461,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        192
+        198
       ]
     ],
     "translation": "Indlæser rettigheder..."
@@ -7737,8 +9472,12 @@
     "comments": [],
     "origin": [
       [
+        "src/components/CommandPallette.tsx",
+        216
+      ],
+      [
         "src/views/card/components/ActivityList.tsx",
-        662
+        748
       ]
     ],
     "translation": "Indlæser..."
@@ -7816,6 +9555,26 @@
     ],
     "translation": "magisk link"
   },
+  "Ch2KQj": {
+    "message": "Main panel",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        83
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        564
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        914
+      ]
+    ],
+    "translation": "Hovedpanel"
+  },
   "DbZgsJ": {
     "message": "Make template",
     "placeholders": {},
@@ -7823,10 +9582,22 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        171
+        174
       ]
     ],
     "translation": "Gør til skabelon"
+  },
+  "BQuR-c": {
+    "message": "Manage custom fields",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        390
+      ]
+    ],
+    "translation": "Administrer brugerdefinerede felter"
   },
   "hB02vO": {
     "message": "Manage members",
@@ -7845,6 +9616,90 @@
     "translation": "Administrer medlemmer",
     "obsolete": true
   },
+  "BWTzAb": {
+    "message": "Manual",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        525
+      ]
+    ],
+    "translation": "Manuel"
+  },
+  "xl0pkC": {
+    "message": "Mark “{0}” complete",
+    "placeholders": {
+      "0": [
+        "item.title"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        339
+      ]
+    ],
+    "translation": "Markér “{0}” som fuldført"
+  },
+  "tpGPKX": {
+    "message": "Mark “{0}” incomplete",
+    "placeholders": {
+      "0": [
+        "item.title"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        338
+      ]
+    ],
+    "translation": "Markér “{0}” som ikke fuldført"
+  },
+  "p2sp9h": {
+    "message": "Mark card as complete",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Card.tsx",
+        241
+      ],
+      [
+        "src/views/board/components/Card.tsx",
+        244
+      ],
+      [
+        "src/views/card/index.tsx",
+        520
+      ]
+    ],
+    "translation": "Markér kortet som fuldført"
+  },
+  "Y87wQu": {
+    "message": "Mark card as incomplete",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Card.tsx",
+        241
+      ],
+      [
+        "src/views/board/components/Card.tsx",
+        244
+      ],
+      [
+        "src/views/card/index.tsx",
+        519
+      ]
+    ],
+    "translation": "Markér kortet som ikke fuldført"
+  },
   "IDvohQ": {
     "message": "marked a checklist item as incomplete",
     "placeholders": {},
@@ -7852,7 +9707,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        137
+        146
       ]
     ],
     "translation": "markerede et punkt på tjeklisten som ikke fuldført"
@@ -7868,10 +9723,34 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        259
+        281
       ]
     ],
     "translation": "markerede tjeklistepunktet <0>{0}</0> som ikke fuldført"
+  },
+  "sQKPzt": {
+    "message": "marked the card as complete",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        158
+      ]
+    ],
+    "translation": "markerede kortet som fuldført"
+  },
+  "383Sst": {
+    "message": "marked the card as incomplete",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        159
+      ]
+    ],
+    "translation": "markerede kortet som ikke fuldført"
   },
   "vo2a-a": {
     "message": "Marketing",
@@ -7903,7 +9782,7 @@
         271
       ]
     ],
-    "translation": ""
+    "translation": "MCP-server"
   },
   "agPptk": {
     "message": "Medium",
@@ -7947,6 +9826,18 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        235
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        352
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        470
+      ],
+      [
         "src/views/board/members/index.tsx",
         171
       ],
@@ -7956,11 +9847,15 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        54
+        59
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        87
+        96
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        105
       ],
       [
         "src/views/members/index.tsx",
@@ -7983,7 +9878,7 @@
         274
       ]
     ],
-    "translation": ""
+    "translation": "Medlemsindstillinger"
   },
   "GnG6Oy": {
     "message": "members",
@@ -8016,11 +9911,19 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        163
+        302
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        479
+        579
+      ],
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        583
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        322
       ],
       [
         "src/views/card/components/MemberSelector.tsx",
@@ -8028,7 +9931,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        137
+        147
       ],
       [
         "src/views/members/index.tsx",
@@ -8057,6 +9960,18 @@
     ],
     "translation": "Medlemmer | {0}"
   },
+  "bNv3ig": {
+    "message": "Members can add time entries and run timers on cards. Disabling this feature keeps existing history.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        100
+      ]
+    ],
+    "translation": "Medlemmer kan tilføje tidsregistreringer og bruge timere på kort. Den eksisterende historik bevares, hvis du slår funktionen fra."
+  },
   "_bZzdR": {
     "message": "Mentions",
     "placeholders": {},
@@ -8068,6 +9983,18 @@
       ]
     ],
     "translation": "Omtaler"
+  },
+  "fiPesM": {
+    "message": "Method",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        474
+      ]
+    ],
+    "translation": "Metode"
   },
   "hty0d5": {
     "message": "Monday",
@@ -8081,11 +10008,35 @@
     ],
     "translation": "Mandag"
   },
+  "HajiZl": {
+    "message": "Month",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/CalendarView.tsx",
+        433
+      ]
+    ],
+    "translation": "Måned"
+  },
   "-8Nek_": {
     "message": "Monthly",
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        773
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        362
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        501
+      ],
       [
         "src/views/onboarding/select-plan/index.tsx",
         80
@@ -8133,6 +10084,54 @@
     ],
     "translation": "Flyt tavle til et andet arbejdsområde"
   },
+  "rOdFNG": {
+    "message": "Move field down",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        494
+      ]
+    ],
+    "translation": "Flyt felt ned"
+  },
+  "Yls4DD": {
+    "message": "Move field up",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        478
+      ]
+    ],
+    "translation": "Flyt felt op"
+  },
+  "EyDEs6": {
+    "message": "Move option down",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        188
+      ]
+    ],
+    "translation": "Flyt valgmulighed ned"
+  },
+  "vL4DgO": {
+    "message": "Move option up",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        178
+      ]
+    ],
+    "translation": "Flyt valgmulighed op"
+  },
   "mcfB2A": {
     "message": "Move to",
     "placeholders": {},
@@ -8143,7 +10142,7 @@
         344
       ]
     ],
-    "translation": ""
+    "translation": "Flyt til"
   },
   "51UCsN": {
     "message": "Move to another list",
@@ -8178,7 +10177,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        207
+        239
       ]
     ],
     "translation": "Flyt til arbejdsområde"
@@ -8193,7 +10192,7 @@
         52
       ]
     ],
-    "translation": ""
+    "translation": "Jeg flyttede »Dublerede notifikationsmails« til Færdig og skrev en kommentar til teamet."
   },
   "BOqTi5": {
     "message": "moved the card from <0>{0}</0> to<1>{1}</1>",
@@ -8209,7 +10208,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        161
+        183
       ]
     ],
     "translation": "flyttede kortet fra <0>{0}</0> til <1>{1}</1>"
@@ -8221,7 +10220,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        126
+        135
       ]
     ],
     "translation": "flyttede kortet til en anden liste"
@@ -8290,6 +10289,22 @@
     ],
     "translation": "Brug for hjælp?"
   },
+  "qqeAJM": {
+    "message": "Never",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        769
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        497
+      ]
+    ],
+    "translation": "Aldrig"
+  },
   "PSXKxs": {
     "message": "Never lose track of what's due",
     "placeholders": {},
@@ -8297,10 +10312,10 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        558
+        841
       ]
     ],
-    "translation": ""
+    "translation": "Hold styr på alle dine frister"
   },
   "isRobC": {
     "message": "New",
@@ -8353,7 +10368,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        407
+        472
       ]
     ],
     "translation": "Nyt kort"
@@ -8365,7 +10380,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        118
+        113
       ]
     ],
     "translation": "Ny tjekliste"
@@ -8380,7 +10395,7 @@
         131
       ]
     ],
-    "translation": ""
+    "translation": "Vi lancerer nye funktioner hver uge."
   },
   "WYwN1G": {
     "message": "New import",
@@ -8417,10 +10432,22 @@
       ],
       [
         "src/views/board/index.tsx",
-        925
+        1119
       ]
     ],
     "translation": "Ny liste"
+  },
+  "CwwBeU": {
+    "message": "New option",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        262
+      ]
+    ],
+    "translation": "Ny valgmulighed"
   },
   "-MdEsf": {
     "message": "New password is required",
@@ -8504,7 +10531,7 @@
         96
       ]
     ],
-    "translation": ""
+    "translation": "Nyere"
   },
   "5ACX4z": {
     "message": "Newsletter",
@@ -8525,10 +10552,10 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        327
+        459
       ]
     ],
-    "translation": ""
+    "translation": "Næste måned"
   },
   "HeFWjW": {
     "message": "Next Steps",
@@ -8548,11 +10575,15 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/CalendarView.tsx",
+        459
+      ],
+      [
         "src/views/board/components/CardContextMenu.tsx",
         190
       ]
     ],
-    "translation": ""
+    "translation": "Næste uge"
   },
   "_glL9Q": {
     "message": "No {0}",
@@ -8565,7 +10596,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        98
+        102
       ]
     ],
     "translation": "Ingen {0}"
@@ -8577,7 +10608,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        97
+        101
       ]
     ],
     "translation": "Ingen arkiverede tavler"
@@ -8592,7 +10623,7 @@
         217
       ]
     ],
-    "translation": ""
+    "translation": "Ingen arkiverede kort"
   },
   "Eg99Sc": {
     "message": "No authentication methods are currently available",
@@ -8625,10 +10656,10 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        95
+        99
       ]
     ],
-    "translation": ""
+    "translation": "Ingen tavler matcher disse etiketter"
   },
   "WAQMrN": {
     "message": "No cards due",
@@ -8640,7 +10671,36 @@
         513
       ]
     ],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
+  },
+  "pjukd6": {
+    "message": "No cards scheduled",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/CalendarView.tsx",
+        742
+      ]
+    ],
+    "translation": "Ingen planlagte kort"
+  },
+  "07xRBp": {
+    "message": "No colour",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-colour-picker.tsx",
+        31
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-colour-picker.tsx",
+        38
+      ]
+    ],
+    "translation": "Ingen farve"
   },
   "OpNhRn": {
     "message": "No credit card required",
@@ -8662,10 +10722,30 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        146
+        171
       ]
     ],
     "translation": "Ingen datoer"
+  },
+  "xJne3c": {
+    "message": "No default",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        609
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        636
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        653
+      ]
+    ],
+    "translation": "Ingen standardværdi"
   },
   "sY2lzr": {
     "message": "No download URL available for this attachment.",
@@ -8674,10 +10754,22 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        145
+        146
       ]
     ],
     "translation": "Der er ingen download-URL tilgængelig for denne vedhæftede fil."
+  },
+  "dNhH8G": {
+    "message": "No grouping",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        351
+      ]
+    ],
+    "translation": "Ingen gruppering"
   },
   "dejGov": {
     "message": "No items",
@@ -8686,10 +10778,10 @@
     "origin": [
       [
         "src/components/CheckboxDropdown.tsx",
-        124
+        138
       ]
     ],
-    "translation": ""
+    "translation": "Ingen elementer"
   },
   "TXO5TM": {
     "message": "No keyboard shortcuts registered.",
@@ -8723,7 +10815,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1001
+        1199
       ]
     ],
     "translation": "Ingen lister"
@@ -8735,7 +10827,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1006
+        1204
       ]
     ],
     "translation": "Der er endnu ikke oprettet nogen lister"
@@ -8750,7 +10842,55 @@
         217
       ]
     ],
-    "translation": ""
+    "translation": "Ingen kort matcher"
+  },
+  "UwvrGq": {
+    "message": "No members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/MemberPicker.tsx",
+        136
+      ]
+    ],
+    "translation": "Ingen medlemmer"
+  },
+  "S4cMBI": {
+    "message": "No members available.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        167
+      ]
+    ],
+    "translation": "Ingen medlemmer at vælge imellem."
+  },
+  "FK5_sf": {
+    "message": "No members found",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/MemberPicker.tsx",
+        136
+      ]
+    ],
+    "translation": "Ingen medlemmer fundet"
+  },
+  "12wKrZ": {
+    "message": "No members found.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        166
+      ]
+    ],
+    "translation": "Ingen medlemmer fundet."
   },
   "i30J2U": {
     "message": "No projects found",
@@ -8764,6 +10904,18 @@
     ],
     "translation": "Ingen projekter fundet"
   },
+  "k98Jr9": {
+    "message": "No reminder will be sent for this occurrence because the reminder time has passed.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        178
+      ]
+    ],
+    "translation": "Der sendes ingen påmindelse denne gang, fordi tidspunktet for påmindelsen er passeret."
+  },
   "ERpq2P": {
     "message": "No results found for \"{debouncedQuery}\".",
     "placeholders": {
@@ -8775,7 +10927,7 @@
     "origin": [
       [
         "src/components/CommandPallette.tsx",
-        168
+        226
       ]
     ],
     "translation": "Ingen resultater fundet for \"{debouncedQuery}\"."
@@ -8787,10 +10939,46 @@
     "origin": [
       [
         "src/views/settings/components/RolePermissions.tsx",
-        131
+        137
       ]
     ],
     "translation": "Der er endnu ikke fundet nogen roller for dette arbejdsområde."
+  },
+  "q9gKtl": {
+    "message": "No section",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        669
+      ]
+    ],
+    "translation": "Ingen sektion"
+  },
+  "3M_nm-": {
+    "message": "No time entries match these filters.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        462
+      ]
+    ],
+    "translation": "Ingen tidsregistreringer matcher disse filtre."
+  },
+  "L2Mlhd": {
+    "message": "No time has been logged on this card yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        654
+      ]
+    ],
+    "translation": "Der er endnu ikke registreret tid på dette kort."
   },
   "TX0bT7": {
     "message": "No webhooks configured. Add a webhook to receive notifications.",
@@ -8803,6 +10991,58 @@
       ]
     ],
     "translation": "Ingen webhooks konfigureret. Tilføj en webhook for at modtage notifikationer."
+  },
+  "EdQY6l": {
+    "message": "None",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        109
+      ]
+    ],
+    "translation": "Ingen"
+  },
+  "CsekCi": {
+    "message": "Normal",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        244
+      ]
+    ],
+    "translation": "Normal"
+  },
+  "MTqQMG": {
+    "message": "Not set",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-draft-input.tsx",
+        94
+      ],
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        269
+      ]
+    ],
+    "translation": "Ikke angivet"
+  },
+  "HptUxX": {
+    "message": "Number",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        57
+      ]
+    ],
+    "translation": "Tal"
   },
   "9h7RDh": {
     "message": "Offer",
@@ -8826,7 +11066,7 @@
         106
       ]
     ],
-    "translation": ""
+    "translation": "Ældre"
   },
   "QnzD50": {
     "message": "On-premise",
@@ -8871,7 +11111,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        85
+        93
       ]
     ],
     "translation": "Når du sletter din konto, kan du ikke gå tilbage. Denne handling kan ikke fortrydes."
@@ -8898,7 +11138,35 @@
         362
       ]
     ],
-    "translation": ""
+    "translation": "En af dine tavler"
+  },
+  "qUP8x5": {
+    "message": "Open a field to edit its settings.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        1038
+      ]
+    ],
+    "translation": "Åbn et felt for at ændre dets indstillinger."
+  },
+  "dg1gDd": {
+    "message": "Open card {0}",
+    "placeholders": {
+      "0": [
+        "card.title"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/SortableCard.tsx",
+        80
+      ]
+    ],
+    "translation": "Åbn kortet {0}"
   },
   "69b7aE": {
     "message": "Open command menu",
@@ -8907,7 +11175,7 @@
     "origin": [
       [
         "src/components/WorkspaceMenu.tsx",
-        71
+        49
       ]
     ],
     "translation": "Åbn kommandomenu"
@@ -8922,7 +11190,7 @@
         231
       ]
     ],
-    "translation": ""
+    "translation": "Åbn i en ny fane"
   },
   "cFQEU_": {
     "message": "Open keyboard shortcuts",
@@ -8970,7 +11238,7 @@
         25
       ]
     ],
-    "translation": ""
+    "translation": "Venner fra open source-miljøet"
   },
   "qfUS_w": {
     "message": "Open Source Friends",
@@ -8984,6 +11252,58 @@
     ],
     "translation": "Open source-venner",
     "obsolete": true
+  },
+  "tgPwON": {
+    "message": "Operator",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        233
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        235
+      ]
+    ],
+    "translation": "Operator"
+  },
+  "7KcJ0c": {
+    "message": "Option colour",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-colour-picker.tsx",
+        47
+      ]
+    ],
+    "translation": "Valgmulighedens farve"
+  },
+  "I7idB7": {
+    "message": "Option name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        165
+      ]
+    ],
+    "translation": "Valgmulighedens navn"
+  },
+  "0zpgxV": {
+    "message": "Options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        232
+      ]
+    ],
+    "translation": "Valgmuligheder"
   },
   "BzEFor": {
     "message": "or",
@@ -9007,7 +11327,7 @@
         406
       ]
     ],
-    "translation": ""
+    "translation": "Nummereret liste"
   },
   "ZqDqbi": {
     "message": "Organize and find cards quickly with powerful filtering tools.",
@@ -9045,7 +11365,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        121
+        146
       ]
     ],
     "translation": "Overskredet"
@@ -9106,7 +11426,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        259
+        262
       ]
     ],
     "translation": "Adgangskode allerede indstillet"
@@ -9206,7 +11526,15 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        90
+        115
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        34
+      ],
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        38
       ],
       [
         "src/views/card/components/Comment.tsx",
@@ -9215,6 +11543,10 @@
       [
         "src/views/card/components/memberOptions.tsx",
         56
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        41
       ],
       [
         "src/views/members/index.tsx",
@@ -9287,6 +11619,22 @@
     ],
     "translation": "Perfekt til små og voksende teams, der vil samarbejde."
   },
+  "NtQvjo": {
+    "message": "Period",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        190
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        404
+      ]
+    ],
+    "translation": "Periode"
+  },
   "TH3Irz": {
     "message": "Permission",
     "placeholders": {},
@@ -9294,7 +11642,7 @@
     "origin": [
       [
         "src/views/settings/components/RolePermissions.tsx",
-        140
+        146
       ]
     ],
     "translation": "Rettighed"
@@ -9361,7 +11709,7 @@
         323
       ]
     ],
-    "translation": ""
+    "translation": "Vælg en dato..."
   },
   "vylyPT": {
     "message": "Pick a plan to get started.",
@@ -9373,7 +11721,7 @@
         176
       ]
     ],
-    "translation": ""
+    "translation": "Vælg et abonnement for at komme i gang."
   },
   "Oi-J-N": {
     "message": "Pick a plan to get started. All paid plans include a 14-day free trial.",
@@ -9386,6 +11734,22 @@
       ]
     ],
     "translation": "Vælg et abonnement for at komme i gang. Alle betalte abonnementer inkluderer 14 dages gratis prøveperiode."
+  },
+  "MFTZK8": {
+    "message": "Placement",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        554
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        904
+      ]
+    ],
+    "translation": "Placering"
   },
   "GdgCoi": {
     "message": "Plan",
@@ -9553,20 +11917,48 @@
         116
       ],
       [
-        "src/components/WorkspaceMenu.tsx",
-        49
-      ],
-      [
         "src/hooks/useCardArchive.ts",
         31
       ],
       [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        83
+      ],
+      [
         "src/views/board/components/BoardDropdown.tsx",
-        85
+        88
+      ],
+      [
+        "src/views/board/components/CardDueDateModal.tsx",
+        40
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        161
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        177
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        389
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        400
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        411
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        819
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        201
+        221
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -9586,11 +11978,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        312
+        458
       ],
       [
         "src/views/board/index.tsx",
-        377
+        523
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -9606,7 +11998,7 @@
       ],
       [
         "src/views/board/useCardQuickActions.ts",
-        49
+        50
       ],
       [
         "src/views/boards/components/ImportBoardsForm.tsx",
@@ -9618,19 +12010,23 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        488
+        574
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        77
+        78
+      ],
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        101
       ],
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        80
+        120
       ],
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        110
+        150
       ],
       [
         "src/views/card/components/ChecklistNameInput.tsx",
@@ -9638,11 +12034,19 @@
       ],
       [
         "src/views/card/components/Checklists.tsx",
-        97
+        94
       ],
       [
         "src/views/card/components/Comment.tsx",
         92
+      ],
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        116
+      ],
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        140
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -9658,7 +12062,7 @@
       ],
       [
         "src/views/card/components/DueDateSelector.tsx",
-        79
+        189
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -9674,11 +12078,11 @@
       ],
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        85
+        80
       ],
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        108
+        114
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
@@ -9686,11 +12090,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        238
+        282
       ],
       [
         "src/views/card/index.tsx",
-        252
+        296
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -9782,11 +12186,15 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        111
+        114
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
         179
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        117
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -9801,12 +12209,16 @@
         106
       ],
       [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        291
+      ],
+      [
         "src/views/public/board/CardModal.tsx",
-        49
+        51
       ],
       [
         "src/views/public/board/index.tsx",
-        94
+        110
       ]
     ],
     "translation": "Prøv igen."
@@ -9831,10 +12243,22 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        310
+        441
       ]
     ],
-    "translation": ""
+    "translation": "Forrige måned"
+  },
+  "mmShHA": {
+    "message": "Previous week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/CalendarView.tsx",
+        441
+      ]
+    ],
+    "translation": "Forrige uge"
   },
   "aHCEmh": {
     "message": "Pricing",
@@ -9968,10 +12392,22 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        34
+        35
       ]
     ],
     "translation": "Profilbillede"
+  },
+  "OQlTMJ": {
+    "message": "Prominent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CardCoverDisplaySelector.tsx",
+        12
+      ]
+    ],
+    "translation": "Fremhævet"
   },
   "7d1a0d": {
     "message": "Public",
@@ -9992,10 +12428,10 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        128
+        131
       ]
     ],
-    "translation": ""
+    "translation": "Linket til den offentlige tavle er kopieret til udklipsholderen"
   },
   "ABCjd9": {
     "message": "Publishing",
@@ -10046,6 +12482,22 @@
     ],
     "translation": "Hurtig gevinst"
   },
+  "6jAi8c": {
+    "message": "Range",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        191
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        196
+      ]
+    ],
+    "translation": "Interval"
+  },
   "vtWnZd": {
     "message": "Read the docs →",
     "placeholders": {},
@@ -10056,7 +12508,7 @@
         97
       ]
     ],
-    "translation": ""
+    "translation": "Læs dokumentationen →"
   },
   "6EWT6T": {
     "message": "Recruitment",
@@ -10096,7 +12548,19 @@
         83
       ]
     ],
-    "translation": ""
+    "translation": "Kom du i tanke om din adgangskode? <0><1>Log ind</1></0>"
+  },
+  "tLd30g": {
+    "message": "Reminder date and time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        133
+      ]
+    ],
+    "translation": "Dato og tidspunkt for påmindelsen"
   },
   "qlAIQ1": {
     "message": "Remote",
@@ -10126,21 +12590,41 @@
     ],
     "translation": "Fjern"
   },
+  "ylbfBl": {
+    "message": "Remove background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        230
+      ]
+    ],
+    "translation": "Fjern baggrund"
+  },
+  "xhcj8E": {
+    "message": "Remove cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        342
+      ]
+    ],
+    "translation": "Fjern kortets forside"
+  },
   "WliI9l": {
     "message": "Remove due date",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/components/DateSelector.tsx",
-        146
-      ],
-      [
         "src/views/board/components/CardContextMenu.tsx",
         337
       ]
     ],
-    "translation": ""
+    "translation": "Fjern forfaldsdato"
   },
   "cILfnJ": {
     "message": "Remove file",
@@ -10149,10 +12633,10 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        637
+        828
       ]
     ],
-    "translation": ""
+    "translation": "Fjern fil"
   },
   "Tir5Ud": {
     "message": "Remove from board",
@@ -10164,7 +12648,7 @@
         203
       ]
     ],
-    "translation": ""
+    "translation": "Fjern fra tavlen"
   },
   "T_pF0Z": {
     "message": "Remove from favorites",
@@ -10173,7 +12657,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        216
+        248
       ]
     ],
     "translation": "Fjern fra favoritter"
@@ -10190,6 +12674,42 @@
     ],
     "translation": "Fjern medlem"
   },
+  "00Lxnh": {
+    "message": "Remove option",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        198
+      ]
+    ],
+    "translation": "Fjern valgmulighed"
+  },
+  "eps54V": {
+    "message": "Removed",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        35
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        497
+      ],
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        40
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        42
+      ]
+    ],
+    "translation": "Fjernet"
+  },
   "BZkYSt": {
     "message": "removed {0} labels: <0>{labelList}</0>",
     "placeholders": {
@@ -10204,10 +12724,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        115
+        124
       ]
     ],
     "translation": "fjernede {0} etiketter: <0>{labelList}</0>"
+  },
+  "TQm_4p": {
+    "message": "removed a checklist item due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        155
+      ]
+    ],
+    "translation": "fjernede forfaldsdatoen for et tjeklistepunkt"
   },
   "kQwvU8": {
     "message": "removed a label from the card",
@@ -10216,7 +12748,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        128
+        137
       ]
     ],
     "translation": "fjernede en etiket fra kortet"
@@ -10228,7 +12760,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        130
+        139
       ]
     ],
     "translation": "fjernede et medlem fra kortet"
@@ -10240,7 +12772,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        140
+        149
       ]
     ],
     "translation": "fjernede en vedhæftet fil"
@@ -10256,7 +12788,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        289
+        311
       ]
     ],
     "translation": "fjernede en vedhæftet fil <0>{0}</0>"
@@ -10268,7 +12800,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        74
+        77
       ]
     ],
     "translation": "Fjernet fra favoritter"
@@ -10284,7 +12816,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        201
+        223
       ]
     ],
     "translation": "fjernede etiketten <0>{0}</0>"
@@ -10296,14 +12828,30 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        143
+        152
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        325
+        365
       ]
     ],
     "translation": "fjernede forfaldsdatoen"
+  },
+  "4kgcyZ": {
+    "message": "removed the start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        164
+      ],
+      [
+        "src/views/card/components/ActivityList.tsx",
+        384
+      ]
+    ],
+    "translation": "fjernede startdatoen"
   },
   "NypLoL": {
     "message": "renamed a checklist",
@@ -10312,7 +12860,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        132
+        141
       ]
     ],
     "translation": "omdøbte en tjekliste"
@@ -10328,7 +12876,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        217
+        239
       ]
     ],
     "translation": "omdøbte tjeklisten <0>{0}</0>"
@@ -10344,10 +12892,30 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        241
+        263
       ]
     ],
     "translation": "omdøbte tjeklistepunktet til <0>{0}</0>"
+  },
+  "BwWIp2": {
+    "message": "Repeat",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        753
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        483
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        485
+      ]
+    ],
+    "translation": "Gentag"
   },
   "Yx0Ud8": {
     "message": "Requested",
@@ -10387,7 +12955,7 @@
         124
       ]
     ],
-    "translation": ""
+    "translation": "Nulstil adgangskode"
   },
   "S57AHL": {
     "message": "Reset password | kan.bn",
@@ -10399,7 +12967,7 @@
         79
       ]
     ],
-    "translation": ""
+    "translation": "Nulstil adgangskode | kan.bn"
   },
   "e4hPSt": {
     "message": "Reset to role defaults",
@@ -10408,7 +12976,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        256
+        262
       ]
     ],
     "translation": "Nulstil til rollens standardindstillinger"
@@ -10531,6 +13099,30 @@
     "translation": "Kør på din egen infrastruktur",
     "obsolete": true
   },
+  "RiQMUh": {
+    "message": "Running",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Card.tsx",
+        385
+      ]
+    ],
+    "translation": "Kører"
+  },
+  "ZQyeYU": {
+    "message": "Running on this card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        307
+      ]
+    ],
+    "translation": "Kører på dette kort"
+  },
   "YEOVrT": {
     "message": "SAML SSO",
     "placeholders": {},
@@ -10565,8 +13157,28 @@
         177
       ],
       [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        757
+      ],
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        156
+      ],
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        291
+      ],
+      [
         "src/views/card/components/Comment.tsx",
         210
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        543
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        187
       ],
       [
         "src/views/settings/components/Avatar.tsx",
@@ -10585,7 +13197,7 @@
         120
       ]
     ],
-    "translation": ""
+    "translation": "Spar 20 %"
   },
   "y3aU20": {
     "message": "Save changes",
@@ -10611,6 +13223,22 @@
     ],
     "translation": "Spar tid med genanvendelige tavleskabeloner."
   },
+  "SnYrvp": {
+    "message": "Scheduled items: {0}",
+    "placeholders": {
+      "0": [
+        "day.cards.length + day.checklistItems.length"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/CalendarView.tsx",
+        699
+      ]
+    ],
+    "translation": "Planlagte elementer: {0}"
+  },
   "cOh-MI": {
     "message": "Screening",
     "placeholders": {},
@@ -10630,10 +13258,22 @@
     "origin": [
       [
         "src/components/WorkspaceMenu.tsx",
-        142
+        126
       ]
     ],
-    "translation": ""
+    "translation": "Søg"
+  },
+  "SiekAu": {
+    "message": "Search all boards in this workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        128
+      ]
+    ],
+    "translation": "Søg på alle tavler i dette arbejdsområde"
   },
   "09RshS": {
     "message": "Search archived cards",
@@ -10645,7 +13285,7 @@
         203
       ]
     ],
-    "translation": ""
+    "translation": "Søg i arkiverede kort"
   },
   "wJajDN": {
     "message": "Search archived cards...",
@@ -10657,7 +13297,19 @@
         202
       ]
     ],
-    "translation": ""
+    "translation": "Søg i arkiverede kort..."
+  },
+  "cQCXo5": {
+    "message": "Search boards and cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        96
+      ]
+    ],
+    "translation": "Søg efter tavler og kort"
   },
   "SkCNhl": {
     "message": "Search boards and cards...",
@@ -10666,10 +13318,74 @@
     "origin": [
       [
         "src/components/CommandPallette.tsx",
-        81
+        91
       ]
     ],
     "translation": "Søg i tavler og kort..."
+  },
+  "AjPHW5": {
+    "message": "Search cards on this board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        95
+      ]
+    ],
+    "translation": "Søg efter kort på denne tavle"
+  },
+  "aW4ks1": {
+    "message": "Search cards on this board...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        90
+      ]
+    ],
+    "translation": "Søg efter kort på denne tavle..."
+  },
+  "-UfRfW": {
+    "message": "Search in {0}",
+    "placeholders": {
+      "0": [
+        "boardScope.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        142
+      ]
+    ],
+    "translation": "Søg i {0}"
+  },
+  "AaDUlx": {
+    "message": "Search members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/MemberPicker.tsx",
+        81
+      ],
+      [
+        "src/components/MemberPicker.tsx",
+        82
+      ],
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        109
+      ],
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        112
+      ]
+    ],
+    "translation": "Søg efter medlemmer"
   },
   "66Jmqh": {
     "message": "Seat limit reached",
@@ -10723,6 +13439,34 @@
     ],
     "translation": "Hemmeligheden må højst være 512 tegn"
   },
+  "BhZ5PL": {
+    "message": "Section",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        664
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        953
+      ]
+    ],
+    "translation": "Sektion"
+  },
+  "1IoHLw": {
+    "message": "Section name (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        958
+      ]
+    ],
+    "translation": "Sektionsnavn (valgfrit)"
+  },
   "a3LDKx": {
     "message": "Security",
     "placeholders": {},
@@ -10742,10 +13486,10 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        561
+        844
       ]
     ],
-    "translation": ""
+    "translation": "Se alle månedens kort i kalenderen, og træk dem til en ny dato. Tilgængeligt med et betalt abonnement."
   },
   "jzBFWO": {
     "message": "See pricing",
@@ -10761,7 +13505,7 @@
         103
       ]
     ],
-    "translation": ""
+    "translation": "Se priser"
   },
   "K3iLeO": {
     "message": "See what our users are saying about Kan",
@@ -10786,7 +13530,7 @@
         136
       ]
     ],
-    "translation": ""
+    "translation": "Se, hvad der kommer →"
   },
   "zYRVNp": {
     "message": "Select a list",
@@ -10809,9 +13553,13 @@
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
         89
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        113
       ]
     ],
-    "translation": ""
+    "translation": "Vælg et medlem"
   },
   "NM2hyD": {
     "message": "Select a workspace",
@@ -10898,7 +13646,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        170
+        192
       ]
     ],
     "translation": "tildelte sig selv til kortet"
@@ -10913,7 +13661,7 @@
         67
       ]
     ],
-    "translation": ""
+    "translation": "Selvhosting"
   },
   "2gkp_u": {
     "message": "Self-hosting help",
@@ -10925,7 +13673,7 @@
         38
       ]
     ],
-    "translation": ""
+    "translation": "Hjælp til selvhosting"
   },
   "f2zPy_": {
     "message": "Self-hosting? Set <0>{CREDENTIALS_ENV_HINT}</0> to enable email and password sign in, or configure an OAuth provider. See the <1>self-hosting guide</1>.",
@@ -10941,7 +13689,7 @@
         360
       ]
     ],
-    "translation": ""
+    "translation": "Hoster du selv? Indstil <0>{CREDENTIALS_ENV_HINT}</0> for at aktivere login med e-mail og adgangskode, eller konfigurer en OAuth-udbyder. Se <1>vejledningen til selvhosting</1>."
   },
   "RoafuO": {
     "message": "Send feedback",
@@ -10965,7 +13713,7 @@
         94
       ]
     ],
-    "translation": ""
+    "translation": "Send link til nulstilling"
   },
   "eus61c": {
     "message": "Send test",
@@ -10991,6 +13739,42 @@
     ],
     "translation": "Senior"
   },
+  "UfyEy0": {
+    "message": "set a checklist item due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        153
+      ]
+    ],
+    "translation": "angav en forfaldsdato for et tjeklistepunkt"
+  },
+  "MX2GW9": {
+    "message": "Set a due date to enable email reminders.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        172
+      ]
+    ],
+    "translation": "Angiv en forfaldsdato for at aktivere e-mailpåmindelser."
+  },
+  "pF5GIx": {
+    "message": "Set a due time to use relative reminders.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        176
+      ]
+    ],
+    "translation": "Angiv et klokkeslæt for forfald, så du kan få påmindelser et bestemt tidsrum før fristen."
+  },
   "-DlsTY": {
     "message": "Set a new password",
     "placeholders": {},
@@ -11001,7 +13785,7 @@
         81
       ]
     ],
-    "translation": ""
+    "translation": "Vælg en ny adgangskode"
   },
   "GXGbXi": {
     "message": "Set a password to enable password-based login.",
@@ -11010,10 +13794,38 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        69
+        77
       ]
     ],
     "translation": "Indstil en adgangskode for at aktivere login med adgangskode."
+  },
+  "Cz2k5m": {
+    "message": "Set checklist item due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        233
+      ]
+    ],
+    "translation": "Angiv en forfaldsdato for tjeklistepunktet"
+  },
+  "LepgJE": {
+    "message": "Set dates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/CardDueDateModal.tsx",
+        22
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        393
+      ]
+    ],
+    "translation": "Angiv datoer"
   },
   "8AbRER": {
     "message": "Set due date",
@@ -11029,7 +13841,20 @@
         133
       ]
     ],
-    "translation": "Angiv forfaldsdato"
+    "translation": "Angiv forfaldsdato",
+    "obsolete": true
+  },
+  "-9_nz4": {
+    "message": "Set filter",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Filters.tsx",
+        199
+      ]
+    ],
+    "translation": "Vælg filter"
   },
   "2gHjVM": {
     "message": "Set Password",
@@ -11038,11 +13863,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        65
+        73
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        77
+        85
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -11062,10 +13887,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        141
+        150
       ]
     ],
     "translation": "angav forfaldsdatoen"
+  },
+  "9uhBXt": {
+    "message": "set the start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        162
+      ]
+    ],
+    "translation": "angav startdatoen"
   },
   "JjEJSy": {
     "message": "Set up your workspace",
@@ -11102,7 +13939,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        30
+        31
       ]
     ],
     "translation": "Indstillinger | Konto"
@@ -11191,6 +14028,46 @@
     ],
     "translation": "Genveje"
   },
+  "H5GgxJ": {
+    "message": "Show empty values",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        577
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        927
+      ]
+    ],
+    "translation": "Vis tomme værdier"
+  },
+  "6lGV3K": {
+    "message": "Show less",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/CalendarView.tsx",
+        626
+      ]
+    ],
+    "translation": "Vis mindre"
+  },
+  "fMPkxb": {
+    "message": "Show more",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        216
+      ]
+    ],
+    "translation": "Vis mere"
+  },
   "0XmVWH": {
     "message": "Show newest activity first",
     "placeholders": {},
@@ -11201,7 +14078,7 @@
         17
       ]
     ],
-    "translation": ""
+    "translation": "Vis nyeste aktivitet først"
   },
   "EL-7I2": {
     "message": "Show oldest activity first",
@@ -11213,7 +14090,71 @@
         16
       ]
     ],
-    "translation": ""
+    "translation": "Vis ældste aktivitet først"
+  },
+  "dhRDON": {
+    "message": "Show on card front",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        568
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        918
+      ]
+    ],
+    "translation": "Vis på kortets forside"
+  },
+  "1jnGvW": {
+    "message": "Shown on card front",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        469
+      ]
+    ],
+    "translation": "Vises på kortets forside"
+  },
+  "TK5k-d": {
+    "message": "Shown only while the card field is empty. This is not a card value.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        686
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        975
+      ]
+    ],
+    "translation": "Denne værdi vises kun, når feltet på kortet er tomt, og gemmes ikke på kortet."
+  },
+  "uWi2Q-": {
+    "message": "Sidebar",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        83
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        563
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        913
+      ]
+    ],
+    "translation": "Sidepanel"
   },
   "5lWFkC": {
     "message": "Sign in",
@@ -11371,7 +14312,7 @@
         37
       ]
     ],
-    "translation": ""
+    "translation": "Enkle, gennemsigtige priser. Kom gratis i gang med ubegrænsede tavler og kort, og opgrader, når dit team vokser. Ingen skjulte gebyrer eller binding."
   },
   "sBhOFG": {
     "message": "Simple, visual task management that just works. Drag and drop cards, collaborate with your team, and get more done.",
@@ -11385,6 +14326,18 @@
     ],
     "translation": "Enkel, visuel opgavestyring, der bare virker. Træk og slip kort, samarbejd med dit team, og få mere fra hånden.",
     "obsolete": true
+  },
+  "Cj2Gtd": {
+    "message": "Size",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        232
+      ]
+    ],
+    "translation": "Størrelse"
   },
   "zEcnBA": {
     "message": "SLA",
@@ -11453,10 +14406,10 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        329
+        381
       ]
     ],
-    "translation": ""
+    "translation": "Nogle vedhæftede filer kunne ikke uploades"
   },
   "uKMhOo": {
     "message": "Some boards weren't imported",
@@ -11468,7 +14421,7 @@
         415
       ]
     ],
-    "translation": ""
+    "translation": "Nogle tavler blev ikke importeret"
   },
   "CmesPg": {
     "message": "Some of our favourite open source projects.",
@@ -11480,7 +14433,7 @@
         28
       ]
     ],
-    "translation": ""
+    "translation": "Nogle af vores foretrukne open source-projekter."
   },
   "J9-zIR": {
     "message": "Something went wrong during activation. Please try again.",
@@ -11518,7 +14471,7 @@
         49
       ]
     ],
-    "translation": ""
+    "translation": "Noget gik galt."
   },
   "vnS6Rf": {
     "message": "SSO",
@@ -11555,7 +14508,7 @@
         77
       ]
     ],
-    "translation": ""
+    "translation": "Giv os en stjerne på GitHub"
   },
   "veIDCY": {
     "message": "Start 14 day free trial",
@@ -11569,6 +14522,26 @@
     ],
     "translation": "Start 14 dages gratis prøveperiode",
     "obsolete": true
+  },
+  "WAjFYI": {
+    "message": "Start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        680
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        450
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        467
+      ]
+    ],
+    "translation": "Startdato"
   },
   "4-JaWo": {
     "message": "Start free trial",
@@ -11603,6 +14576,18 @@
     ],
     "translation": "Start gratis. Opgrader, efterhånden som dit team vokser. Ingen skjulte gebyrer, ingen binding."
   },
+  "UBj8RW": {
+    "message": "Start timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        468
+      ]
+    ],
+    "translation": "Start timeren"
+  },
   "lUlbS2": {
     "message": "Start your 14-day free trial, cancel anytime.",
     "placeholders": {},
@@ -11613,7 +14598,35 @@
         172
       ]
     ],
-    "translation": ""
+    "translation": "Prøv gratis i 14 dage, og opsig, når du vil."
+  },
+  "IzcP-r": {
+    "message": "Starting this timer will stop the timer on “{0}” and save its elapsed time.",
+    "placeholders": {
+      "0": [
+        "timer.card.title"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        483
+      ]
+    ],
+    "translation": "Hvis du starter denne timer, stoppes timeren på »{0}«, og den registrerede tid gemmes."
+  },
+  "Gwsani": {
+    "message": "Starting this timer will stop the timer on the inaccessible card and save its elapsed time.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        482
+      ]
+    ],
+    "translation": "Hvis du starter denne timer, stoppes timeren på det kort, du ikke har adgang til, og den registrerede tid gemmes."
   },
   "uAQUqI": {
     "message": "Status",
@@ -11626,6 +14639,42 @@
       ]
     ],
     "translation": "Status"
+  },
+  "ygCKqB": {
+    "message": "Stop",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        326
+      ]
+    ],
+    "translation": "Stop"
+  },
+  "hQk1gv": {
+    "message": "Stop and start",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        504
+      ]
+    ],
+    "translation": "Stop og start"
+  },
+  "A_Wt3l": {
+    "message": "Subdued",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CardCoverDisplaySelector.tsx",
+        13
+      ]
+    ],
+    "translation": "Nedtonet"
   },
   "hQRttt": {
     "message": "Submit",
@@ -11649,7 +14698,7 @@
         101
       ]
     ],
-    "translation": ""
+    "translation": "Indsend kommentar"
   },
   "WYDptz": {
     "message": "Subscription Required",
@@ -11795,7 +14844,7 @@
         41
       ]
     ],
-    "translation": ""
+    "translation": "Teamabonnementer starter med en gratis prøveperiode på 14 dage. Du kan til enhver tid skifte abonnement eller opsige."
   },
   "CAL6E9": {
     "message": "Teams",
@@ -11820,11 +14869,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        841
+        1019
       ],
       [
         "src/views/board/index.tsx",
-        878
+        1061
       ]
     ],
     "translation": "Skabelon"
@@ -11884,10 +14933,10 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        121
+        124
       ]
     ],
-    "translation": ""
+    "translation": "Linket til skabelonen er kopieret til udklipsholderen"
   },
   "iTylMl": {
     "message": "Templates",
@@ -11997,6 +15046,18 @@
     ],
     "translation": "Udtalelser"
   },
+  "xeiujy": {
+    "message": "Text",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        55
+      ]
+    ],
+    "translation": "Tekst"
+  },
   "nhMhRr": {
     "message": "Thank you for your feedback!",
     "placeholders": {},
@@ -12029,7 +15090,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        65
+        68
       ]
     ],
     "translation": "Tavlen er blevet arkiveret."
@@ -12057,7 +15118,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        66
+        69
       ]
     ],
     "translation": "Tavlen er fjernet fra arkivet."
@@ -12089,7 +15150,7 @@
         54
       ]
     ],
-    "translation": ""
+    "translation": "Kortet er tilbage på listen {listName}."
   },
   "h94-9K": {
     "message": "The card is now in {listName}.",
@@ -12102,10 +15163,10 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        958
+        1152
       ]
     ],
-    "translation": ""
+    "translation": "Kortet er nu på listen {listName}."
   },
   "kwssev": {
     "message": "The card was created, but {failedCount} of {0} attachments could not be uploaded.",
@@ -12121,10 +15182,10 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        330
+        382
       ]
     ],
-    "translation": ""
+    "translation": "Kortet blev oprettet, men {failedCount} af {0} vedhæftede filer kunne ikke uploades."
   },
   "jlB2RY": {
     "message": "The current password you entered is incorrect.",
@@ -12204,6 +15265,18 @@
     ],
     "translation": "Siden, du leder efter, findes ikke eller er blevet flyttet."
   },
+  "t24lpS": {
+    "message": "The start date must not be after the end date.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        311
+      ]
+    ],
+    "translation": "Startdatoen må ikke ligge efter slutdatoen."
+  },
   "fQCrjt": {
     "message": "The visibility of your board has been set to {0}.",
     "placeholders": {
@@ -12254,7 +15327,7 @@
         61
       ]
     ],
-    "translation": ""
+    "translation": "Medlemmet mister adgangen til denne tavle, men er fortsat medlem af arbejdsområdet."
   },
   "3LDCpD": {
     "message": "This action can't be undone.",
@@ -12296,6 +15369,18 @@
     ],
     "translation": "Denne API-nøgle vises kun én gang. Gem den et sikkert sted."
   },
+  "GShyvJ": {
+    "message": "This board has no custom fields yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        1075
+      ]
+    ],
+    "translation": "Denne tavle har endnu ingen brugerdefinerede felter."
+  },
   "l4asa1": {
     "message": "This board is private or does not exist",
     "placeholders": {},
@@ -12303,7 +15388,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        181
+        208
       ]
     ],
     "translation": "Denne tavle er privat eller findes ikke"
@@ -12327,10 +15412,10 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        423
+        467
       ]
     ],
-    "translation": ""
+    "translation": "Dette kort er arkiveret."
   },
   "mTwGOf": {
     "message": "This invitation link is invalid or has expired.",
@@ -12344,6 +15429,22 @@
     ],
     "translation": "Dette invitationslink er ugyldigt eller udløbet."
   },
+  "io2CUl": {
+    "message": "This local time does not exist on that date. The reminder will be sent at {resolvedLocalTime}.",
+    "placeholders": {
+      "resolvedLocalTime": [
+        "resolvedLocalTime"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        167
+      ]
+    ],
+    "translation": "Det lokale klokkeslæt findes ikke på den valgte dato. Påmindelsen sendes kl. {resolvedLocalTime}."
+  },
   "vlxQFL": {
     "message": "This member's permissions have been reset to their role defaults.",
     "placeholders": {},
@@ -12355,6 +15456,18 @@
       ]
     ],
     "translation": "Dette medlems rettigheder er nulstillet til standardindstillingerne for rollen."
+  },
+  "oW3yYY": {
+    "message": "This month",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        13
+      ]
+    ],
+    "translation": "Denne måned"
   },
   "ROcqIU": {
     "message": "This password reset link is invalid or has expired.",
@@ -12370,7 +15483,19 @@
         130
       ]
     ],
-    "translation": ""
+    "translation": "Linket til nulstilling af adgangskoden er ugyldigt eller udløbet."
+  },
+  "jkA2we": {
+    "message": "This quarter",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        15
+      ]
+    ],
+    "translation": "Dette kvartal"
   },
   "HQVm6e": {
     "message": "This URL has already been taken",
@@ -12395,6 +15520,18 @@
       ]
     ],
     "translation": "Denne URL er reserveret"
+  },
+  "yByRxz": {
+    "message": "This week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        10
+      ]
+    ],
+    "translation": "Denne uge"
   },
   "OAYToL": {
     "message": "This will remove all custom member permissions in this workspace. Members will inherit permissions only from their roles.",
@@ -12480,6 +15617,18 @@
     ],
     "translation": "Dette brugernavn til arbejdsområdet er allerede taget"
   },
+  "xYHlfW": {
+    "message": "This year",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        17
+      ]
+    ],
+    "translation": "Dette år"
+  },
   "pEb95p": {
     "message": "Ticket ID copied to clipboard",
     "placeholders": {},
@@ -12496,6 +15645,158 @@
     ],
     "translation": "Sags-ID kopieret til udklipsholderen"
   },
+  "LhMjLm": {
+    "message": "Time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DateSelector.tsx",
+        248
+      ],
+      [
+        "src/components/DateSelector.tsx",
+        252
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        476
+      ],
+      [
+        "src/views/board/index.tsx",
+        1081
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        128
+      ]
+    ],
+    "translation": "Tid"
+  },
+  "Ebh8y_": {
+    "message": "Time entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        394
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        630
+      ]
+    ],
+    "translation": "Tidsregistreringer"
+  },
+  "5YFXV7": {
+    "message": "Time report",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        175
+      ]
+    ],
+    "translation": "Tidsrapport"
+  },
+  "SMjp8F": {
+    "message": "Time tracking",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/permission-category-label.ts",
+        22
+      ],
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        217
+      ],
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        67
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        392
+      ]
+    ],
+    "translation": "Tidsregistrering"
+  },
+  "EMqDFj": {
+    "message": "Time tracking has been disabled. Existing history is preserved.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        49
+      ]
+    ],
+    "translation": "Tidsregistrering er slået fra. Den eksisterende historik er bevaret."
+  },
+  "Vvl2CI": {
+    "message": "Time tracking is now available on this board.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        48
+      ]
+    ],
+    "translation": "Tidsregistrering er nu tilgængelig på denne tavle."
+  },
+  "zHHNK3": {
+    "message": "Time tracking updated",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        46
+      ]
+    ],
+    "translation": "Tidsregistrering opdateret"
+  },
+  "Mz2JN2": {
+    "message": "Time zone",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        150
+      ]
+    ],
+    "translation": "Tidszone"
+  },
+  "obwKN-": {
+    "message": "Timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        522
+      ]
+    ],
+    "translation": "Timer"
+  },
+  "dMbLQM": {
+    "message": "Timer on an inaccessible card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        305
+      ]
+    ],
+    "translation": "Timer på et kort, du ikke har adgang til"
+  },
   "MHrjPM": {
     "message": "Title",
     "placeholders": {},
@@ -12507,7 +15808,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        200
+        220
       ]
     ],
     "translation": "Titel"
@@ -12524,6 +15825,26 @@
     ],
     "translation": "Titel (valgfrit)",
     "obsolete": true
+  },
+  "_jQctM": {
+    "message": "To",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        274
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        276
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        223
+      ]
+    ],
+    "translation": "Til"
   },
   "Se_UIp": {
     "message": "To Do",
@@ -12547,15 +15868,19 @@
     "comments": [],
     "origin": [
       [
+        "src/utils/timeTrackingLabels.ts",
+        8
+      ],
+      [
         "src/views/board/components/CalendarView.tsx",
-        322
+        454
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
         187
       ]
     ],
-    "translation": ""
+    "translation": "I dag"
   },
   "4gAX8s": {
     "message": "Toggle menu",
@@ -12591,7 +15916,19 @@
         188
       ]
     ],
-    "translation": ""
+    "translation": "I morgen"
+  },
+  "_kXBrK": {
+    "message": "Total time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        318
+      ]
+    ],
+    "translation": "Samlet tid"
   },
   "eEQyz-": {
     "message": "Track all card changes with detailed activity history.",
@@ -12659,7 +15996,7 @@
         370
       ]
     ],
-    "translation": ""
+    "translation": "Trello har travlt lige nu. Prøv at importere {board} igen om et par minutter."
   },
   "DfKGno": {
     "message": "Trello isn't set up on this instance. An administrator needs to set TRELLO_APP_API_KEY and TRELLO_APP_SECRET.",
@@ -12671,7 +16008,7 @@
         170
       ]
     ],
-    "translation": ""
+    "translation": "Trello er ikke konfigureret på denne installation. En administrator skal angive TRELLO_APP_API_KEY og TRELLO_APP_SECRET."
   },
   "HO-uOC": {
     "message": "Triaging",
@@ -12695,7 +16032,7 @@
         67
       ]
     ],
-    "translation": ""
+    "translation": "Bruges af teams med højt tempo verden over"
   },
   "o-JCfN": {
     "message": "Trusted by fast-moving teams<0/>around the world",
@@ -12709,6 +16046,42 @@
     ],
     "translation": "Betroet af teams med højt tempo<0/>over hele verden",
     "obsolete": true
+  },
+  "KDw4GX": {
+    "message": "Try again",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        453
+      ],
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        89
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        361
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        379
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        546
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        612
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        647
+      ]
+    ],
+    "translation": "Prøv igen"
   },
   "cga9uy": {
     "message": "Try Kan free",
@@ -12724,7 +16097,7 @@
         100
       ]
     ],
-    "translation": ""
+    "translation": "Prøv Kan gratis"
   },
   "MeNxi1": {
     "message": "Turn the notes from today's planning call into cards on the Roadmap board.",
@@ -12736,7 +16109,7 @@
         28
       ]
     ],
-    "translation": ""
+    "translation": "Lav noterne fra dagens planlægningsmøde om til kort på tavlen Roadmap."
   },
   "2w3k9n": {
     "message": "Two cards are stuck in review: Billing page and Invite links. Neither has been updated in 3 days.",
@@ -12748,7 +16121,7 @@
         43
       ]
     ],
-    "translation": ""
+    "translation": "To kort venter på gennemgang: Betalingssiden og Invitationslinks. Ingen af dem er blevet opdateret i 3 dage."
   },
   "ghqAiU": {
     "message": "Type / for commands, @ to mention",
@@ -12760,7 +16133,7 @@
         491
       ]
     ],
-    "translation": ""
+    "translation": "Skriv / for kommandoer og @ for at nævne nogen"
   },
   "bZSICm": {
     "message": "Unable to add checklist item",
@@ -12769,7 +16142,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        107
+        113
       ]
     ],
     "translation": "Kunne ikke tilføje punkt på tjeklisten"
@@ -12793,7 +16166,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        251
+        295
       ]
     ],
     "translation": "Kunne ikke tilføje etiket"
@@ -12808,7 +16181,31 @@
         38
       ]
     ],
-    "translation": ""
+    "translation": "Kunne ikke tilføje medlem"
+  },
+  "zvcXZs": {
+    "message": "Unable to add time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        162
+      ]
+    ],
+    "translation": "Kunne ikke tilføje tid"
+  },
+  "887Wwx": {
+    "message": "Unable to clear custom field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        139
+      ]
+    ],
+    "translation": "Kunne ikke rydde det brugerdefinerede felt"
   },
   "LeM5RY": {
     "message": "Unable to clear overrides",
@@ -12845,7 +16242,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        110
+        113
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -12857,11 +16254,11 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        47
+        49
       ],
       [
         "src/views/public/board/index.tsx",
-        92
+        108
       ]
     ],
     "translation": "Kunne ikke kopiere link"
@@ -12873,7 +16270,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        198
+        218
       ]
     ],
     "translation": "Kunne ikke oprette kort"
@@ -12885,10 +16282,22 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        84
+        79
       ]
     ],
     "translation": "Kunne ikke oprette tjekliste"
+  },
+  "tMIe7G": {
+    "message": "Unable to create custom field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        818
+      ]
+    ],
+    "translation": "Kunne ikke oprette det brugerdefinerede felt"
   },
   "TztLaN": {
     "message": "Unable to create list",
@@ -12953,7 +16362,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        76
+        77
       ]
     ],
     "translation": "Kunne ikke slette vedhæftet fil"
@@ -12989,7 +16398,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        109
+        149
       ]
     ],
     "translation": "Kunne ikke slette punkt på tjeklisten"
@@ -13006,6 +16415,18 @@
     ],
     "translation": "Kunne ikke slette kommentar"
   },
+  "Q9E45Q": {
+    "message": "Unable to delete time entry",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        180
+      ]
+    ],
+    "translation": "Kunne ikke slette tidsregistreringen"
+  },
   "23nvb2": {
     "message": "Unable to delete webhook",
     "placeholders": {},
@@ -13017,6 +16438,18 @@
       ]
     ],
     "translation": "Kunne ikke slette webhook"
+  },
+  "4IUsF2": {
+    "message": "Unable to discard timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        201
+      ]
+    ],
+    "translation": "Kunne ikke kassere timeren"
   },
   "Oo4E6p": {
     "message": "Unable to duplicate card",
@@ -13037,10 +16470,10 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        487
+        573
       ]
     ],
-    "translation": ""
+    "translation": "Kunne ikke indlæse aktiviteter"
   },
   "G_cW-p": {
     "message": "Unable to load archived cards.",
@@ -13052,7 +16485,111 @@
         211
       ]
     ],
-    "translation": ""
+    "translation": "Kunne ikke indlæse arkiverede kort."
+  },
+  "-juuJr": {
+    "message": "Unable to load custom fields",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        1056
+      ]
+    ],
+    "translation": "Kunne ikke indlæse brugerdefinerede felter"
+  },
+  "IIaGLD": {
+    "message": "Unable to load members.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        535
+      ]
+    ],
+    "translation": "Kunne ikke indlæse medlemmer."
+  },
+  "ZvZ7_B": {
+    "message": "Unable to load more time entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        116
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        290
+      ]
+    ],
+    "translation": "Kunne ikke indlæse flere tidsregistreringer"
+  },
+  "vsYAKj": {
+    "message": "Unable to load the active timer.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        354
+      ]
+    ],
+    "translation": "Kunne ikke indlæse den aktive timer."
+  },
+  "ka1erB": {
+    "message": "Unable to load the time report.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        440
+      ]
+    ],
+    "translation": "Kunne ikke indlæse tidsrapporten."
+  },
+  "EK8TGG": {
+    "message": "Unable to load time entries.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        605
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        638
+      ]
+    ],
+    "translation": "Kunne ikke indlæse tidsregistreringerne."
+  },
+  "ZfaaiP": {
+    "message": "Unable to load time tracking settings.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        86
+      ]
+    ],
+    "translation": "Kunne ikke indlæse indstillingerne for tidsregistrering."
+  },
+  "563CZw": {
+    "message": "Unable to load time tracking.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        372
+      ]
+    ],
+    "translation": "Kunne ikke indlæse tidsregistrering."
   },
   "d196_6": {
     "message": "Unable to move board",
@@ -13102,7 +16639,7 @@
     "origin": [
       [
         "src/views/card/components/Checklists.tsx",
-        96
+        93
       ]
     ],
     "translation": "Kunne ikke ændre rækkefølgen på tjeklistepunktet"
@@ -13143,6 +16680,30 @@
     ],
     "translation": "Kunne ikke starte betaling"
   },
+  "VyfeA-": {
+    "message": "Unable to start timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        189
+      ]
+    ],
+    "translation": "Kunne ikke starte timeren"
+  },
+  "Je4xFx": {
+    "message": "Unable to stop timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        195
+      ]
+    ],
+    "translation": "Kunne ikke stoppe timeren"
+  },
   "KNK33q": {
     "message": "Unable to test webhook",
     "placeholders": {},
@@ -13166,10 +16727,22 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        84
+        87
       ]
     ],
     "translation": "Kunne ikke opdatere tavle"
+  },
+  "wBhT2m": {
+    "message": "Unable to update board background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        82
+      ]
+    ],
+    "translation": "Kunne ikke opdatere tavlens baggrund"
   },
   "XpcjLO": {
     "message": "Unable to update board URL",
@@ -13206,18 +16779,30 @@
       ],
       [
         "src/views/board/index.tsx",
-        376
+        522
       ],
       [
         "src/views/board/useCardQuickActions.ts",
-        48
+        49
       ],
       [
         "src/views/card/index.tsx",
-        237
+        281
       ]
     ],
     "translation": "Kunne ikke opdatere kort"
+  },
+  "PNvbHM": {
+    "message": "Unable to update card cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        100
+      ]
+    ],
+    "translation": "Kunne ikke opdatere kortets forside"
   },
   "DtXlZq": {
     "message": "Unable to update checklist",
@@ -13238,7 +16823,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        79
+        119
       ]
     ],
     "translation": "Kunne ikke opdatere tjeklistepunkt"
@@ -13255,6 +16840,50 @@
     ],
     "translation": "Kunne ikke opdatere kommentar"
   },
+  "d76KIX": {
+    "message": "Unable to update custom field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        115
+      ]
+    ],
+    "translation": "Kunne ikke opdatere det brugerdefinerede felt"
+  },
+  "ecMXs-": {
+    "message": "Unable to update custom fields",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        388
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        399
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        410
+      ]
+    ],
+    "translation": "Kunne ikke opdatere de brugerdefinerede felter"
+  },
+  "_YgeAA": {
+    "message": "Unable to update dates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        188
+      ]
+    ],
+    "translation": "Kunne ikke opdatere datoerne"
+  },
   "C56tim": {
     "message": "Unable to update due date",
     "placeholders": {},
@@ -13265,7 +16894,24 @@
         78
       ]
     ],
-    "translation": "Kunne ikke opdatere forfaldsdato"
+    "translation": "Kunne ikke opdatere forfaldsdato",
+    "obsolete": true
+  },
+  "DQegn7": {
+    "message": "Unable to update filters",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        160
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        176
+      ]
+    ],
+    "translation": "Kunne ikke opdatere filtrene"
   },
   "delOXn": {
     "message": "Unable to update labels",
@@ -13286,7 +16932,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        311
+        457
       ],
       [
         "src/views/card/components/ListSelector.tsx",
@@ -13339,6 +16985,30 @@
     ],
     "translation": "Kunne ikke opdatere rolle"
   },
+  "cdvzpG": {
+    "message": "Unable to update time entry",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        171
+      ]
+    ],
+    "translation": "Kunne ikke opdatere tidsregistreringen"
+  },
+  "MKM8bX": {
+    "message": "Unable to update time tracking",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        55
+      ]
+    ],
+    "translation": "Kunne ikke opdatere tidsregistrering"
+  },
   "V1o9Jo": {
     "message": "Unable to update webhook",
     "placeholders": {},
@@ -13358,10 +17028,10 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        431
+        475
       ]
     ],
-    "translation": ""
+    "translation": "Fjern fra arkivet"
   },
   "It4_FS": {
     "message": "Unarchive board",
@@ -13370,7 +17040,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        228
       ]
     ],
     "translation": "Fjern tavle fra arkiv"
@@ -13386,10 +17056,22 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        164
+        165
       ]
     ],
-    "translation": ""
+    "translation": "Fjern kort fra arkivet"
+  },
+  "x0vUTB": {
+    "message": "Unarchive this board before enabling time tracking.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        130
+      ]
+    ],
+    "translation": "Fjern denne tavle fra arkivet, før du aktiverer tidsregistrering."
   },
   "h6YW4A": {
     "message": "unarchived the card",
@@ -13398,10 +17080,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        145
+        167
       ]
     ],
-    "translation": ""
+    "translation": "fjernede kortet fra arkivet"
+  },
+  "KfagfW": {
+    "message": "Unassign",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        131
+      ]
+    ],
+    "translation": "Fjern tildeling"
   },
   "E8zYtd": {
     "message": "unassigned <0>{0}</0> from the card",
@@ -13414,10 +17108,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        184
+        206
       ]
     ],
     "translation": "fjernede tildelingen af <0>{0}</0> fra kortet"
+  },
+  "1THFKO": {
+    "message": "unassigned a checklist item",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        157
+      ]
+    ],
+    "translation": "fjernede tildelingen fra et tjeklistepunkt"
   },
   "hAMddS": {
     "message": "unassigned themselves from the card",
@@ -13426,10 +17132,62 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        181
+        203
       ]
     ],
     "translation": "fjernede sin egen tildeling fra kortet"
+  },
+  "SBMyw7": {
+    "message": "Unavailable card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        370
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        492
+      ]
+    ],
+    "translation": "Utilgængeligt kort"
+  },
+  "aGbZ2d": {
+    "message": "Unavailable member",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        368
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        488
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        562
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        667
+      ]
+    ],
+    "translation": "Utilgængeligt medlem"
+  },
+  "BA-tL2": {
+    "message": "Unchecked or not set",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Filters.tsx",
+        256
+      ]
+    ],
+    "translation": "Ikke markeret eller ikke angivet"
   },
   "9Xigls": {
     "message": "Under Review",
@@ -13528,7 +17286,7 @@
         67
       ]
     ],
-    "translation": ""
+    "translation": "Funktioner med ubegrænset brug er omfattet af vores <0>retningslinjer for rimelig brug</0>."
   },
   "86FLn5": {
     "message": "Unlimited file uploads",
@@ -13625,6 +17383,18 @@
     "translation": "Ubegrænset antal pladser og avancerede funktioner til voksende teams.",
     "obsolete": true
   },
+  "8a8jKE": {
+    "message": "Unsupported image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        108
+      ]
+    ],
+    "translation": "Billedet understøttes ikke"
+  },
   "EkH9pt": {
     "message": "Update",
     "placeholders": {},
@@ -13672,10 +17442,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        135
+        144
       ]
     ],
     "translation": "opdaterede et punkt på tjeklisten"
+  },
+  "FoRIo4": {
+    "message": "updated a checklist item due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        154
+      ]
+    ],
+    "translation": "opdaterede forfaldsdatoen for et tjeklistepunkt"
   },
   "tGwwnq": {
     "message": "updated the description",
@@ -13684,7 +17466,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        125
+        134
       ]
     ],
     "translation": "opdaterede beskrivelsen"
@@ -13696,10 +17478,38 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        142
+        151
       ]
     ],
     "translation": "opdaterede forfaldsdatoen"
+  },
+  "-eysZF": {
+    "message": "updated the recurrence schedule",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        160
+      ],
+      [
+        "src/views/card/components/ActivityList.tsx",
+        333
+      ]
+    ],
+    "translation": "opdaterede gentagelsesplanen"
+  },
+  "pA21lt": {
+    "message": "updated the start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        163
+      ]
+    ],
+    "translation": "opdaterede startdatoen"
   },
   "V3MPSQ": {
     "message": "updated the title",
@@ -13708,7 +17518,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        124
+        133
       ]
     ],
     "translation": "opdaterede titlen"
@@ -13724,7 +17534,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        153
+        175
       ]
     ],
     "translation": "opdaterede titlen til <0>{0}</0>"
@@ -13736,7 +17546,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        564
+        847
       ],
       [
         "src/views/members/index.tsx",
@@ -13785,7 +17595,19 @@
         167
       ]
     ],
-    "translation": ""
+    "translation": "Opgrader dit abonnement"
+  },
+  "Qa4Uz-": {
+    "message": "Upload an image or attach one to this card.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        315
+      ]
+    ],
+    "translation": "Upload et billede, eller vedhæft et til dette kort."
   },
   "b3Thhd": {
     "message": "Upload failed",
@@ -13793,11 +17615,51 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        136
+      ],
+      [
         "src/views/card/components/AttachmentUpload.tsx",
-        44
+        35
+      ],
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        151
       ]
     ],
     "translation": "Upload mislykkedes"
+  },
+  "6MxxvO": {
+    "message": "Upload image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        218
+      ],
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        333
+      ]
+    ],
+    "translation": "Upload billede"
+  },
+  "gANddk": {
+    "message": "Uploading…",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        218
+      ],
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        333
+      ]
+    ],
+    "translation": "Uploader…"
   },
   "BBUDfW": {
     "message": "Urgent",
@@ -13943,6 +17805,22 @@
     ],
     "translation": "Brugeren er allerede medlem af dette arbejdsområde"
   },
+  "wMHvYH": {
+    "message": "Value",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        253
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        256
+      ]
+    ],
+    "translation": "Værdi"
+  },
   "vSJd18": {
     "message": "Video",
     "placeholders": {},
@@ -13999,7 +17877,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        150
+        176
       ]
     ],
     "translation": "Kun visning"
@@ -14024,7 +17902,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        184
+        211
       ]
     ],
     "translation": "Se arbejdsområde"
@@ -14098,7 +17976,7 @@
         72
       ]
     ],
-    "translation": ""
+    "translation": "Vi har sendt et link til at nulstille adgangskoden til {emailSentTo}."
   },
   "an6ayw": {
     "message": "Webhook created",
@@ -14182,7 +18060,7 @@
         120
       ]
     ],
-    "translation": ""
+    "translation": "Webhookindstillinger"
   },
   "8iP9oQ": {
     "message": "Webhook test failed",
@@ -14252,6 +18130,18 @@
     ],
     "translation": "Webhooks"
   },
+  "zx4BuL": {
+    "message": "Week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/CalendarView.tsx",
+        433
+      ]
+    ],
+    "translation": "Uge"
+  },
   "xLTZVf": {
     "message": "Week start day",
     "placeholders": {},
@@ -14267,6 +18157,46 @@
       ]
     ],
     "translation": "Ugens startdag"
+  },
+  "bbWQS2": {
+    "message": "Weekdays",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        771
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        358
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        499
+      ]
+    ],
+    "translation": "Hverdage"
+  },
+  "4XSc4l": {
+    "message": "Weekly",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        772
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        360
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        500
+      ]
+    ],
+    "translation": "Ugentligt"
   },
   "9eF5oV": {
     "message": "Welcome back",
@@ -14303,7 +18233,7 @@
         38
       ]
     ],
-    "translation": ""
+    "translation": "Hvad forsinker lanceringen?"
   },
   "3ePd3I": {
     "message": "What's new",
@@ -14319,7 +18249,7 @@
         189
       ]
     ],
-    "translation": ""
+    "translation": "Nyheder"
   },
   "Lxs7di": {
     "message": "What's new: {0}",
@@ -14335,7 +18265,7 @@
         168
       ]
     ],
-    "translation": ""
+    "translation": "Nyheder: {0}"
   },
   "H5G-qG": {
     "message": "What's the difference between Kan and Trello?",
@@ -14385,7 +18315,7 @@
         102
       ]
     ],
-    "translation": ""
+    "translation": "Virker med alle MCP-klienter"
   },
   "pmUArF": {
     "message": "Workspace",
@@ -14402,11 +18332,11 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        122
+        141
       ],
       [
         "src/views/public/boards/index.tsx",
-        77
+        93
       ]
     ],
     "translation": "Arbejdsområde"
@@ -14489,7 +18419,7 @@
         81
       ]
     ],
-    "translation": ""
+    "translation": "Medlem af arbejdsområdet"
   },
   "wtxjAY": {
     "message": "Workspace members",
@@ -14682,7 +18612,7 @@
         47
       ]
     ],
-    "translation": ""
+    "translation": "Ja, Kan er altid gratis til individuel brug."
   },
   "QzTuwK": {
     "message": "Yes, Kan is licensed under AGPL-3.0. You can browse the code or self-host it by following the instructions in our <0>GitHub repo</0>.",
@@ -14694,7 +18624,7 @@
         78
       ]
     ],
-    "translation": ""
+    "translation": "Ja, Kan er udgivet under AGPL-3.0-licensen. Du kan se kildekoden eller selv hoste Kan ved at følge vejledningen i vores <0>GitHub-repo</0>."
   },
   "eZCGbT": {
     "message": "Yes, we offer an forever free plan for individual use. No restrictions, no paywalls, no limits.",
@@ -14709,6 +18639,18 @@
     "translation": "Ja, vi tilbyder et gratis abonnement for altid til individuel brug. Ingen begrænsninger, ingen betalingsmure, ingen grænser.",
     "obsolete": true
   },
+  "y_0uwd": {
+    "message": "Yesterday",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        9
+      ]
+    ],
+    "translation": "I går"
+  },
   "RtlIYB": {
     "message": "You are about to change your password.",
     "placeholders": {},
@@ -14716,7 +18658,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        68
+        76
       ]
     ],
     "translation": "Du er ved at ændre din adgangskode."
@@ -14812,15 +18754,15 @@
       ],
       [
         "src/views/board/index.tsx",
-        912
+        1106
       ],
       [
         "src/views/board/index.tsx",
-        1012
+        1210
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
-        118
+        122
       ],
       [
         "src/views/boards/index.tsx",
@@ -14832,6 +18774,18 @@
       ]
     ],
     "translation": "Du har ikke tilladelse"
+  },
+  "rfdrJY": {
+    "message": "You don't have permission to change this setting.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        136
+      ]
+    ],
+    "translation": "Du har ikke tilladelse til at ændre denne indstilling."
   },
   "p_hk9N": {
     "message": "You have been logged in successfully.",
@@ -14891,7 +18845,7 @@
         252
       ]
     ],
-    "translation": ""
+    "translation": "Du er endnu ikke medlem af denne tavle. Bed en tavleadministrator om at tilføje dig."
   },
   "2SePRT": {
     "message": "You've been invited to join a workspace on kan.bn.",
@@ -14940,7 +18894,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        261
+        264
       ]
     ],
     "translation": "Din konto har allerede en adgangskode. Du kan ændre den under dine kontoindstillinger."
@@ -15000,7 +18954,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentUpload.tsx",
-        39
+        30
       ]
     ],
     "translation": "Din fil er blevet uploadet."
@@ -15089,7 +19043,7 @@
         71
       ]
     ],
-    "translation": ""
+    "translation": "Din adgangskode er blevet nulstillet."
   },
   "EuK5ez": {
     "message": "Your password has been set.",
@@ -15137,7 +19091,7 @@
         89
       ]
     ],
-    "translation": ""
+    "translation": "Dit team planlægger arbejdet, og dine agenter hjælper med at udføre det."
   },
   "CJWDTP": {
     "message": "Your Trello account has been disconnected.",

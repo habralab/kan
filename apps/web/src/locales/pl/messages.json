@@ -34,7 +34,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        212
+        226
       ]
     ],
     "translation": "{0, plural, one {# etykieta} few {# etykiety} many {# etykiet} other {# etykiety}}"
@@ -50,10 +50,48 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        166
+        180
       ]
     ],
     "translation": "{0, plural, one {# lista} few {# listy} many {# list} other {# listy}}"
+  },
+  "VEnTjc": {
+    "message": "{0, plural, one {1 active timer can still be stopped or discarded if time tracking is disabled.} other {{1} active timers can still be stopped or discarded if time tracking is disabled.}}",
+    "placeholders": {
+      "0": [
+        "settings.data.activeTimerCount"
+      ],
+      "1": [
+        "settings.data.activeTimerCount"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        118
+      ]
+    ],
+    "translation": "{0, plural, one {1 aktywny stoper można nadal zatrzymać lub odrzucić po wyłączeniu rejestrowania czasu.} few {{1} aktywne stopery można nadal zatrzymać lub odrzucić po wyłączeniu rejestrowania czasu.} many {{1} aktywnych stoperów można nadal zatrzymać lub odrzucić po wyłączeniu rejestrowania czasu.} other {{1} aktywnego stopera można nadal zatrzymać lub odrzucić po wyłączeniu rejestrowania czasu.}}"
+  },
+  "INSeGm": {
+    "message": "{0, plural, one {1 entry} other {{1} entries}}",
+    "placeholders": {
+      "0": [
+        "group.entryCount"
+      ],
+      "1": [
+        "group.entryCount"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        374
+      ]
+    ],
+    "translation": "{0, plural, one {1 wpis} few {{1} wpisy} many {{1} wpisów} other {{1} wpisu}}"
   },
   "J_hVSQ": {
     "message": "{0}",
@@ -92,7 +130,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        398
       ]
     ],
     "translation": "{0} | {1}"
@@ -127,7 +165,8 @@
         476
       ]
     ],
-    "translation": "{0} kart do wykonania"
+    "translation": "{0} kart do wykonania",
+    "obsolete": true
   },
   "mU-M00": {
     "message": "{0} has been added to your favorites.",
@@ -140,7 +179,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        76
+        79
       ]
     ],
     "translation": "{0} został dodany do ulubionych."
@@ -156,7 +195,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        77
+        80
       ]
     ],
     "translation": "{0} został usunięty z ulubionych."
@@ -172,7 +211,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        555
+        659
       ]
     ],
     "translation": "{0} etykiety"
@@ -188,7 +227,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        869
+        1052
       ]
     ],
     "translation": "{0} nie znaleziono"
@@ -281,7 +320,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        411
+        627
       ]
     ],
     "translation": "+ {overflowCount} więcej"
@@ -330,6 +369,30 @@
     ],
     "translation": "$8/miesiąc"
   },
+  "1t5Pn5": {
+    "message": "1 day before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        122
+      ]
+    ],
+    "translation": "1 dzień wcześniej"
+  },
+  "l3g2XN": {
+    "message": "1 hour before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        120
+      ]
+    ],
+    "translation": "1 godzinę wcześniej"
+  },
   "zMlxCA": {
     "message": "1 user",
     "placeholders": {},
@@ -345,6 +408,18 @@
       ]
     ],
     "translation": "1 użytkownik"
+  },
+  "oRN1Zq": {
+    "message": "10 minutes before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        115
+      ]
+    ],
+    "translation": "10 minut wcześniej"
   },
   "o8adVG": {
     "message": "10mb file uploads",
@@ -395,7 +470,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        568
+        851
       ]
     ],
     "translation": "14-dniowy bezpłatny okres próbny · anuluj w dowolnym momencie"
@@ -420,6 +495,54 @@
     ],
     "translation": "14-dniowy bezpłatny okres próbny, możliwość rezygnacji w dowolnym momencie"
   },
+  "Bxh8FW": {
+    "message": "15 minutes before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        119
+      ]
+    ],
+    "translation": "15 minut wcześniej"
+  },
+  "PqP8GL": {
+    "message": "1h 30m",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        137
+      ]
+    ],
+    "translation": "1 godz. 30 min"
+  },
+  "Gij8ju": {
+    "message": "2 days before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        123
+      ]
+    ],
+    "translation": "2 dni wcześniej"
+  },
+  "yPmBS7": {
+    "message": "2 hours before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        121
+      ]
+    ],
+    "translation": "2 godziny wcześniej"
+  },
   "4obmDr": {
     "message": "404 - Page Not Found | kan.bn",
     "placeholders": {},
@@ -431,6 +554,42 @@
       ]
     ],
     "translation": "404 - Strona nie znaleziona | kan.bn"
+  },
+  "cauGGg": {
+    "message": "5 minutes before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        111
+      ]
+    ],
+    "translation": "5 minut wcześniej"
+  },
+  "kivpVi": {
+    "message": "7 days before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        127
+      ]
+    ],
+    "translation": "7 dni wcześniej"
+  },
+  "UtNgHP": {
+    "message": "A date and optional time.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        74
+      ]
+    ],
+    "translation": "Data i opcjonalna godzina."
   },
   "_rn4RE": {
     "message": "A powerful, flexible kanban app that helps you organise work, track progress, and deliver results—all in one place.",
@@ -444,6 +603,18 @@
     ],
     "translation": "Potężna, elastyczna aplikacja kanban, która pomaga organizować pracę, śledzić postępy i osiągać rezultaty — wszystko w jednym miejscu.",
     "obsolete": true
+  },
+  "BGS7EI": {
+    "message": "A simple checked or unchecked flag.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        76
+      ]
+    ],
+    "translation": "Prosta flaga zaznaczona lub odznaczona."
   },
   "CK1KoJ": {
     "message": "A simpler, faster alternative to Trello.",
@@ -537,8 +708,16 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        37
+      ],
+      [
         "src/views/boards/index.tsx",
         24
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        44
       ],
       [
         "src/views/settings/components/NewWebhookModal.tsx",
@@ -551,6 +730,18 @@
     ],
     "translation": "Aktywna"
   },
+  "l6IDc0": {
+    "message": "Active card members will receive an email.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        179
+      ]
+    ],
+    "translation": "Aktywni członkowie karty otrzymają wiadomość e-mail."
+  },
   "XJOV1Y": {
     "message": "Activity",
     "placeholders": {},
@@ -558,11 +749,15 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        538
+        635
+      ],
+      [
+        "src/views/card/index.tsx",
+        645
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        223
+        249
       ]
     ],
     "translation": "Aktywność"
@@ -590,6 +785,30 @@
       ]
     ],
     "translation": "Dzienniki aktywności"
+  },
+  "q93YxQ": {
+    "message": "Activity tabs",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/index.tsx",
+        637
+      ]
+    ],
+    "translation": "Karty aktywności"
+  },
+  "m16xKo": {
+    "message": "Add",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        280
+      ]
+    ],
+    "translation": "Dodaj"
   },
   "UGCIzB": {
     "message": "Add / edit label",
@@ -623,7 +842,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        158
+        164
       ]
     ],
     "translation": "Dodaj element..."
@@ -647,7 +866,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        507
+        736
       ],
       [
         "src/views/board/components/List.tsx",
@@ -683,7 +902,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentUpload.tsx",
-        116
+        107
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -699,7 +918,7 @@
     "origin": [
       [
         "src/views/card/components/Checklists.tsx",
-        202
+        199
       ]
     ],
     "translation": "Dodaj element listy kontrolnej"
@@ -737,6 +956,18 @@
     "translation": "Dodaj komentarz... (wpisz '/' aby otworzyć polecenia lub '@', aby wspomnieć)",
     "obsolete": true
   },
+  "3kS8Hp": {
+    "message": "Add cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        213
+      ]
+    ],
+    "translation": "Dodaj okładkę"
+  },
   "tsqtLt": {
     "message": "Add description...",
     "placeholders": {},
@@ -769,7 +1000,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        179
+        359
       ]
     ],
     "translation": "Dodaj szczegóły..."
@@ -805,7 +1036,7 @@
       ],
       [
         "src/views/card/components/MemberSelector.tsx",
-        140
+        139
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
@@ -814,6 +1045,22 @@
     ],
     "translation": "Dodaj członka"
   },
+  "MdyqML": {
+    "message": "Add time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        100
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        459
+      ]
+    ],
+    "translation": "Dodaj czas"
+  },
   "pBsoKL": {
     "message": "Add to favorites",
     "placeholders": {},
@@ -821,7 +1068,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        216
+        248
       ]
     ],
     "translation": "Dodaj do ulubionych"
@@ -852,7 +1099,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        101
+        110
       ]
     ],
     "translation": "dodano {0} etykiety: <0>{labelList}</0>"
@@ -876,7 +1123,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        131
+        140
       ]
     ],
     "translation": "dodano checklistę"
@@ -888,7 +1135,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        134
+        143
       ]
     ],
     "translation": "dodano element checklisty"
@@ -900,7 +1147,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        127
+        136
       ]
     ],
     "translation": "dodano etykietę do karty"
@@ -912,7 +1159,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        129
+        138
       ]
     ],
     "translation": "dodano członka do karty"
@@ -924,7 +1171,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        139
+        148
       ]
     ],
     "translation": "dodano załącznik"
@@ -940,7 +1187,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        279
+        301
       ]
     ],
     "translation": "dodano załącznik <0>{0}</0>"
@@ -956,7 +1203,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        209
+        231
       ]
     ],
     "translation": "dodano checklistę <0>{0}</0>"
@@ -972,7 +1219,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        233
+        255
       ]
     ],
     "translation": "dodano element checklisty <0>{0}</0>"
@@ -988,7 +1235,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        193
+        215
       ]
     ],
     "translation": "dodano etykietę <0>{0}</0>"
@@ -1000,7 +1247,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        73
+        76
       ]
     ],
     "translation": "Dodano do ulubionych"
@@ -1116,6 +1363,34 @@
     ],
     "translation": "Zaawansowane zabezpieczenia, zgodność i dedykowane wsparcie dla dużych organizacji."
   },
+  "VNgKZz": {
+    "message": "Advanced settings",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        107
+      ]
+    ],
+    "translation": "Ustawienia zaawansowane"
+  },
+  "NawEr2": {
+    "message": "After",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        195
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        215
+      ]
+    ],
+    "translation": "Po"
+  },
   "HbXHSp": {
     "message": "AI agents",
     "placeholders": {},
@@ -1144,6 +1419,30 @@
     ],
     "translation": "Agenci AI przez MCP"
   },
+  "N40H-G": {
+    "message": "All",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/index.tsx",
+        643
+      ]
+    ],
+    "translation": "Wszystko"
+  },
+  "4upC5z": {
+    "message": "All cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        279
+      ]
+    ],
+    "translation": "Wszystkie karty"
+  },
   "h2ztFt": {
     "message": "All Free features +",
     "placeholders": {},
@@ -1156,6 +1455,30 @@
     ],
     "translation": "Wszystkie funkcje wersji Free +"
   },
+  "zDDU1o": {
+    "message": "All labels",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        299
+      ]
+    ],
+    "translation": "Wszystkie etykiety"
+  },
+  "qe9rVr": {
+    "message": "All lists",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        264
+      ]
+    ],
+    "translation": "Wszystkie listy"
+  },
   "nryrgW": {
     "message": "All member permission overrides have been reset to their role defaults.",
     "placeholders": {},
@@ -1167,6 +1490,18 @@
       ]
     ],
     "translation": "Wszystkie nadpisania uprawnień członków zostały zresetowane do domyślnych ustawień ról."
+  },
+  "RevbX8": {
+    "message": "All members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        243
+      ]
+    ],
+    "translation": "Wszyscy członkowie"
   },
   "p9qpdm": {
     "message": "All of the essentials, none of the bloat.",
@@ -1216,6 +1551,18 @@
       ]
     ],
     "translation": "Wszystkie funkcje wersji Teams +"
+  },
+  "XOJDc9": {
+    "message": "All time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        7
+      ]
+    ],
+    "translation": "Cały okres"
   },
   "Z3krJD": {
     "message": "Allow workspace members to see each other's email addresses",
@@ -1312,6 +1659,18 @@
       ]
     ],
     "translation": "Rocznie"
+  },
+  "Nf0qFI": {
+    "message": "Any text, including numbers.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        70
+      ]
+    ],
+    "translation": "Dowolny tekst, w tym liczby."
   },
   "3bqt9U": {
     "message": "Anyone with this link can join your workspace",
@@ -1425,6 +1784,18 @@
     ],
     "translation": "Kandydaci"
   },
+  "DB8zMK": {
+    "message": "Apply",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        316
+      ]
+    ],
+    "translation": "Zastosuj"
+  },
   "yb_fjw": {
     "message": "Approval",
     "placeholders": {},
@@ -1444,7 +1815,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        228
       ]
     ],
     "translation": "Zarchiwizuj tablicę"
@@ -1460,7 +1831,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        164
+        165
       ]
     ],
     "translation": "Archiwizuj kartę"
@@ -1475,8 +1846,24 @@
         235
       ],
       [
+        "src/views/board/components/custom-fields/custom-field-badges.tsx",
+        92
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        226
+      ],
+      [
         "src/views/boards/index.tsx",
         25
+      ],
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        274
+      ],
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        436
       ]
     ],
     "translation": "Zarchiwizowana"
@@ -1492,7 +1879,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        160
+        163
       ]
     ],
     "translation": "Zarchiwizowane karty"
@@ -1525,6 +1912,18 @@
     ],
     "translation": "Zarchiwizowane listy i karty nie są importowane."
   },
+  "yF2aJL": {
+    "message": "Archived options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        703
+      ]
+    ],
+    "translation": "Zarchiwizowane opcje"
+  },
   "vx_87p": {
     "message": "archived the card",
     "placeholders": {},
@@ -1532,7 +1931,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        144
+        166
       ]
     ],
     "translation": "zarchiwizował(a) kartę"
@@ -1700,10 +2099,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        173
+        195
       ]
     ],
     "translation": "przypisano <0>{0}</0> do karty"
+  },
+  "B8YQwA": {
+    "message": "assigned a checklist item",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        156
+      ]
+    ],
+    "translation": "przypisał element listy kontrolnej"
   },
   "JUce1S": {
     "message": "Assignees",
@@ -1717,6 +2128,30 @@
     ],
     "translation": "Przypisane osoby"
   },
+  "6bmWla": {
+    "message": "At a specific time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        128
+      ]
+    ],
+    "translation": "O określonej godzinie"
+  },
+  "1IVA51": {
+    "message": "At due time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        110
+      ]
+    ],
+    "translation": "W chwili terminu"
+  },
   "N7m8E-": {
     "message": "Attach files",
     "placeholders": {},
@@ -1724,11 +2159,11 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        618
+        809
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        619
+        810
       ]
     ],
     "translation": "Załącz pliki"
@@ -1740,7 +2175,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentUpload.tsx",
-        38
+        29
       ]
     ],
     "translation": "Załącznik przesłany"
@@ -1762,6 +2197,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/components/CheckboxDropdown.tsx",
+        227
+      ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
         285
@@ -1804,6 +2243,22 @@
       ]
     ],
     "translation": "Podstawowy Roadmap"
+  },
+  "EmSrGB": {
+    "message": "Before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        194
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        215
+      ]
+    ],
+    "translation": "Przed"
   },
   "_XCg57": {
     "message": "Best for growing teams that need collaboration",
@@ -1983,7 +2438,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        841
+        1019
       ],
       [
         "src/views/board/members/index.tsx",
@@ -1991,11 +2446,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        398
       ],
       [
         "src/views/public/board/index.tsx",
-        122
+        141
       ]
     ],
     "translation": "Tablica"
@@ -2020,7 +2475,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        62
+        65
       ]
     ],
     "translation": "Tablica zarchiwizowana"
@@ -2056,7 +2511,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        149
+        152
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2100,7 +2555,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        859
+        1042
       ]
     ],
     "translation": "Nazwa tablicy"
@@ -2136,7 +2591,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        178
+        205
       ]
     ],
     "translation": "Nie znaleziono tablicy"
@@ -2148,7 +2603,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        245
+        277
       ]
     ],
     "translation": "Opcje tablicy"
@@ -2172,7 +2627,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        63
+        66
       ]
     ],
     "translation": "Tablica przywrócona z archiwum"
@@ -2208,11 +2663,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        122
+        125
       ],
       [
         "src/views/public/board/index.tsx",
-        87
+        103
       ]
     ],
     "translation": "Adres URL tablicy skopiowany do schowka"
@@ -2305,7 +2760,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        103
+        107
       ]
     ],
     "translation": "Zarchiwizowane tablice pojawią się tutaj."
@@ -2401,6 +2856,22 @@
       ]
     ],
     "translation": "Może dodawać komentarze"
+  },
+  "VPUvtP": {
+    "message": "Can add time entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/members/components/EditMemberPermissionsModal.tsx",
+        163
+      ],
+      [
+        "src/views/settings/components/RolePermissions.tsx",
+        55
+      ]
+    ],
+    "translation": "Może dodawać wpisy czasu"
   },
   "N3380t": {
     "message": "Can create boards",
@@ -2514,6 +2985,22 @@
     ],
     "translation": "Może usuwać listy"
   },
+  "2BD2mA": {
+    "message": "Can delete own time entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/members/components/EditMemberPermissionsModal.tsx",
+        165
+      ],
+      [
+        "src/views/settings/components/RolePermissions.tsx",
+        57
+      ]
+    ],
+    "translation": "Może usuwać własne wpisy czasu"
+  },
   "Cmudpi": {
     "message": "Can delete workspace",
     "placeholders": {},
@@ -2601,6 +3088,22 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
+        170
+      ],
+      [
+        "src/views/settings/components/RolePermissions.tsx",
+        62
+      ]
+    ],
+    "translation": "Może edytować role i uprawnienia członków"
+  },
+  "kImq1u": {
+    "message": "Can edit own time entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/members/components/EditMemberPermissionsModal.tsx",
         164
       ],
       [
@@ -2608,7 +3111,7 @@
         56
       ]
     ],
-    "translation": "Może edytować role i uprawnienia członków"
+    "translation": "Może edytować własne wpisy czasu"
   },
   "iLbjv-": {
     "message": "Can edit workspace",
@@ -2633,14 +3136,30 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        163
+        169
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
-        55
+        61
       ]
     ],
     "translation": "Może zapraszać członków"
+  },
+  "xLuBnq": {
+    "message": "Can manage all time entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/members/components/EditMemberPermissionsModal.tsx",
+        166
+      ],
+      [
+        "src/views/settings/components/RolePermissions.tsx",
+        58
+      ]
+    ],
+    "translation": "Może zarządzać wszystkimi wpisami czasu"
   },
   "qQXocp": {
     "message": "Can manage workspace settings",
@@ -2665,11 +3184,11 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        165
+        171
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
-        57
+        63
       ]
     ],
     "translation": "Może usuwać członków"
@@ -2745,6 +3264,22 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
+        168
+      ],
+      [
+        "src/views/settings/components/RolePermissions.tsx",
+        60
+      ]
+    ],
+    "translation": "Może wyświetlać członków"
+  },
+  "DgC8eZ": {
+    "message": "Can view time entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/members/components/EditMemberPermissionsModal.tsx",
         162
       ],
       [
@@ -2752,7 +3287,7 @@
         54
       ]
     ],
-    "translation": "Może wyświetlać członków"
+    "translation": "Może wyświetlać wpisy czasu"
   },
   "SNfg0e": {
     "message": "Can view workspace",
@@ -2784,6 +3319,22 @@
         169
       ],
       [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        308
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        716
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        749
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        997
+      ],
+      [
         "src/views/board/components/DeleteBoardConfirmation.tsx",
         44
       ],
@@ -2792,12 +3343,20 @@
         95
       ],
       [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        142
+      ],
+      [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
         101
       ],
       [
         "src/views/board/members/components/RemoveBoardMemberConfirmation.tsx",
         66
+      ],
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        283
       ],
       [
         "src/views/card/components/Comment.tsx",
@@ -2814,6 +3373,26 @@
       [
         "src/views/card/components/DeleteCommentConfirmation.tsx",
         62
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        534
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        179
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        491
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        543
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        713
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -2857,10 +3436,10 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        569
+        852
       ]
     ],
-    "translation": ""
+    "translation": "Anuluj w dowolnym momencie"
   },
   "CAjul7": {
     "message": "Cancel anytime.",
@@ -2872,7 +3451,7 @@
         173
       ]
     ],
-    "translation": ""
+    "translation": "Anuluj w dowolnym momencie."
   },
   "kryGs-": {
     "message": "Card",
@@ -2884,8 +3463,20 @@
         230
       ],
       [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        273
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        353
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        471
+      ],
+      [
         "src/views/card/index.tsx",
-        354
+        398
       ]
     ],
     "translation": "Karta"
@@ -2902,6 +3493,30 @@
     ],
     "translation": "Karta zarchiwizowana"
   },
+  "zw1cIi": {
+    "message": "Card cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        195
+      ]
+    ],
+    "translation": "Okładka karty"
+  },
+  "32ptHT": {
+    "message": "Card covers",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AccountSettings.tsx",
+        64
+      ]
+    ],
+    "translation": "Okładki kart"
+  },
   "sU2uWc": {
     "message": "Card duplicated",
     "placeholders": {},
@@ -2909,7 +3524,7 @@
     "origin": [
       [
         "src/views/board/useCardQuickActions.ts",
-        141
+        161
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -2925,7 +3540,7 @@
     "origin": [
       [
         "src/views/board/useCardQuickActions.ts",
-        142
+        162
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -2953,7 +3568,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        957
+        1151
       ]
     ],
     "translation": "Karta została przeniesiona"
@@ -2965,11 +3580,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        417
+        461
       ],
       [
         "src/views/card/index.tsx",
-        479
+        557
       ]
     ],
     "translation": "Nie znaleziono karty"
@@ -2989,7 +3604,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        192
+        193
       ]
     ],
     "translation": "Opcje karty"
@@ -3001,7 +3616,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        412
+        477
       ]
     ],
     "translation": "Tytuł karty"
@@ -3033,7 +3648,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        42
+        44
       ]
     ],
     "translation": "Adres URL karty skopiowany do schowka"
@@ -3046,6 +3661,10 @@
       [
         "src/utils/permission-category-label.ts",
         16
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        323
       ]
     ],
     "translation": "Karty"
@@ -3062,6 +3681,34 @@
     ],
     "translation": "Zarchiwizowane przez Ciebie karty pojawią się tutaj."
   },
+  "sIpTuZ": {
+    "message": "Change background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        151
+      ],
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        185
+      ]
+    ],
+    "translation": "Zmień tło"
+  },
+  "isn2eh": {
+    "message": "Change cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        208
+      ]
+    ],
+    "translation": "Zmień okładkę"
+  },
   "VhMDMg": {
     "message": "Change Password",
     "placeholders": {},
@@ -3069,11 +3716,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        65
+        73
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        77
+        85
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -3093,7 +3740,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        57
+        58
       ]
     ],
     "translation": "Zmień rozmiar czcionki aplikacji."
@@ -3105,10 +3752,22 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        50
+        51
       ]
     ],
     "translation": "Zmień preferencje językowe."
+  },
+  "WfLyB5": {
+    "message": "changed the card cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        165
+      ]
+    ],
+    "translation": "zmienił(a) okładkę karty"
   },
   "gZxH_p": {
     "message": "changed the due date to <0>{formattedDate}</0>",
@@ -3121,14 +3780,30 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        304
+        344
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        318
+        358
       ]
     ],
     "translation": "zmienił termin na <0>{formattedDate}</0>"
+  },
+  "GJZBKx": {
+    "message": "changed the start date to <0>{0}</0>",
+    "placeholders": {
+      "0": [
+        "formatCardDate(toStartDate, { locale: dateLocale })"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        374
+      ]
+    ],
+    "translation": "zmienił datę rozpoczęcia na <0>{0}</0>"
   },
   "CWe7wB": {
     "message": "Changelog",
@@ -3175,6 +3850,50 @@
     ],
     "translation": "Sprawdź swoją skrzynkę odbiorczą"
   },
+  "G1XxbZ": {
+    "message": "Checkbox",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        61
+      ]
+    ],
+    "translation": "Pole wyboru"
+  },
+  "VSGGki": {
+    "message": "Checked",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-badges.tsx",
+        75
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        654
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        255
+      ]
+    ],
+    "translation": "Zaznaczone"
+  },
+  "fnUE2i": {
+    "message": "Checklist item assignee",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        81
+      ]
+    ],
+    "translation": "Osoba przypisana do elementu listy kontrolnej"
+  },
   "GnRmu4": {
     "message": "Checklist name",
     "placeholders": {},
@@ -3182,7 +3901,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        134
+        129
       ]
     ],
     "translation": "Nazwa checklisty"
@@ -3203,6 +3922,42 @@
     ],
     "translation": "Checklisty"
   },
+  "fb0Jyp": {
+    "message": "Choice",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        63
+      ]
+    ],
+    "translation": "Wybór"
+  },
+  "WQ5uca": {
+    "message": "Choose a grouping to export a summary",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        417
+      ]
+    ],
+    "translation": "Wybierz grupowanie, aby wyeksportować podsumowanie"
+  },
+  "jM7ASy": {
+    "message": "Choose a JPEG, PNG, WebP, GIF, or AVIF image.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        109
+      ]
+    ],
+    "translation": "Wybierz obraz JPEG, PNG, WebP, GIF lub AVIF."
+  },
   "zMquA7": {
     "message": "Choose a plan",
     "placeholders": {},
@@ -3214,6 +3969,58 @@
       ]
     ],
     "translation": "Wybierz plan"
+  },
+  "3BFDAP": {
+    "message": "Choose a valid time zone and a reminder no later than the due time.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        340
+      ],
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        174
+      ]
+    ],
+    "translation": "Wybierz prawidłową strefę czasową i przypomnienie najpóźniej w terminie."
+  },
+  "SYb0Ub": {
+    "message": "Choose an image smaller than 50 MB.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        118
+      ]
+    ],
+    "translation": "Wybierz obraz mniejszy niż 50 MB."
+  },
+  "R6XtNF": {
+    "message": "Choose how card covers appear on this device.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AccountSettings.tsx",
+        65
+      ]
+    ],
+    "translation": "Wybierz sposób wyświetlania okładek kart na tym urządzeniu."
+  },
+  "AE6obc": {
+    "message": "Choose one option from a list.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        78
+      ]
+    ],
+    "translation": "Wybierz jedną opcję z listy."
   },
   "5EMoSo": {
     "message": "Choose plan",
@@ -3230,6 +4037,18 @@
       ]
     ],
     "translation": "Wybierz plan"
+  },
+  "xCJdfg": {
+    "message": "Clear",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        298
+      ]
+    ],
+    "translation": "Wyczyść"
   },
   "VHS0aJ": {
     "message": "Clear all custom permissions?",
@@ -3271,6 +4090,30 @@
     ],
     "translation": "Wyczyść niestandardowe uprawnienia"
   },
+  "UAzNjT": {
+    "message": "Clear date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        274
+      ]
+    ],
+    "translation": "Wyczyść datę"
+  },
+  "0Czky2": {
+    "message": "Clear dates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        524
+      ]
+    ],
+    "translation": "Wyczyść daty"
+  },
   "u8JHrO": {
     "message": "Clear filters",
     "placeholders": {},
@@ -3278,11 +4121,11 @@
     "origin": [
       [
         "src/components/CheckboxDropdown.tsx",
-        224
+        256
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
-        114
+        118
       ]
     ],
     "translation": "Wyczyść filtry"
@@ -3314,15 +4157,31 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        269
+        272
       ],
       [
         "src/components/WhatsNew.tsx",
         116
       ],
       [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        156
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        1043
+      ],
+      [
         "src/views/board/components/NewCardForm.tsx",
-        423
+        488
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        181
+      ],
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        73
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -3330,15 +4189,15 @@
       ],
       [
         "src/views/card/index.tsx",
-        408
+        452
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        184
+        190
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        135
+        143
       ],
       [
         "src/views/settings/components/NewApiKeyModal.tsx",
@@ -3395,6 +4254,18 @@
     ],
     "translation": "Współpraca"
   },
+  "xHwgs0": {
+    "message": "Colours",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        177
+      ]
+    ],
+    "translation": "Kolory"
+  },
   "AUYALh": {
     "message": "Coming soon",
     "placeholders": {},
@@ -3407,6 +4278,22 @@
     ],
     "translation": "Wkrótce dostępne",
     "obsolete": true
+  },
+  "NBdIgR": {
+    "message": "Comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        478
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        166
+      ]
+    ],
+    "translation": "Komentarz"
   },
   "dYbQ1T": {
     "message": "Comment options",
@@ -3428,6 +4315,10 @@
       [
         "src/utils/permission-category-label.ts",
         18
+      ],
+      [
+        "src/views/card/index.tsx",
+        644
       ],
       [
         "src/views/home/components/Features.tsx",
@@ -3458,6 +4349,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/Filters.tsx",
+        180
+      ],
+      [
         "src/views/boards/components/TemplateBoards.tsx",
         101
       ]
@@ -3484,7 +4379,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        136
+        145
       ]
     ],
     "translation": "ukończono element listy kontrolnej"
@@ -3500,10 +4395,50 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        250
+        272
       ]
     ],
     "translation": "ukończono element listy kontrolnej <0>{0}</0>"
+  },
+  "B2oUbk": {
+    "message": "completed this occurrence",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        161
+      ]
+    ],
+    "translation": "ukończył(a) to wystąpienie"
+  },
+  "faXEMy": {
+    "message": "completed this occurrence and moved the due date to <0>{formattedDate}</0>",
+    "placeholders": {
+      "formattedDate": [
+        "formattedDate"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        325
+      ]
+    ],
+    "translation": "ukończył(a) to powtórzenie i przesunął/przesunęła termin wykonania na <0>{formattedDate}</0>"
+  },
+  "d2CzhT": {
+    "message": "Completion",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Filters.tsx",
+        336
+      ]
+    ],
+    "translation": "Ukończenie"
   },
   "tOZp9v": {
     "message": "Configurable user roles and permissions",
@@ -3712,6 +4647,22 @@
     ],
     "translation": "Skontaktuj się z nami"
   },
+  "_5mghO": {
+    "message": "Contains",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        187
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        205
+      ]
+    ],
+    "translation": "Zawiera"
+  },
   "AX4ktp": {
     "message": "Content Creation",
     "placeholders": {},
@@ -3823,7 +4774,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        133
+        136
       ]
     ],
     "translation": "Kopiuj link do tablicy"
@@ -3903,7 +4854,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        140
+        143
       ]
     ],
     "translation": "Skopiuj link publiczny"
@@ -3936,6 +4887,18 @@
     ],
     "translation": "Funkcje podstawowe"
   },
+  "IF7RiR": {
+    "message": "Cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/index.tsx",
+        175
+      ]
+    ],
+    "translation": "Okładka"
+  },
   "b9XOHo": {
     "message": "Create {0}",
     "placeholders": {
@@ -3963,7 +4926,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        650
+        841
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -3991,7 +4954,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        661
+        852
       ]
     ],
     "translation": "Utwórz kartę"
@@ -4003,10 +4966,22 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        151
+        146
       ]
     ],
     "translation": "Utwórz checklistę"
+  },
+  "A3eIjV": {
+    "message": "Create field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        1004
+      ]
+    ],
+    "translation": "Utwórz pole"
   },
   "zKY5xi": {
     "message": "Create invite link",
@@ -4059,7 +5034,7 @@
     "origin": [
       [
         "src/components/CheckboxDropdown.tsx",
-        130
+        144
       ]
     ],
     "translation": "Utwórz nowy"
@@ -4075,7 +5050,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        127
+        131
       ],
       [
         "src/views/boards/index.tsx",
@@ -4083,6 +5058,18 @@
       ]
     ],
     "translation": "Utwórz nową {0}"
+  },
+  "mlqmxU": {
+    "message": "Create new field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        839
+      ]
+    ],
+    "translation": "Utwórz nowe pole"
   },
   "okpxfB": {
     "message": "Create new key",
@@ -4107,7 +5094,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        517
+        621
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -4123,11 +5110,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        160
+        187
       ],
       [
         "src/views/board/index.tsx",
-        1023
+        1221
       ]
     ],
     "translation": "Utwórz nową listę"
@@ -4167,7 +5154,7 @@
       ],
       [
         "src/components/WorkspaceMenu.tsx",
-        199
+        194
       ]
     ],
     "translation": "Utwórz workspace"
@@ -4191,7 +5178,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        123
+        132
       ]
     ],
     "translation": "utworzył(a) kartę"
@@ -4294,6 +5281,34 @@
     "translation": "Własna domena",
     "obsolete": true
   },
+  "oPwQt4": {
+    "message": "Custom fields",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        201
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        1037
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        345
+      ],
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        526
+      ],
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        382
+      ]
+    ],
+    "translation": "Pola niestandardowe"
+  },
   "2M84k3": {
     "message": "Custom permissions",
     "placeholders": {},
@@ -4305,6 +5320,18 @@
       ]
     ],
     "translation": "Niestandardowe uprawnienia"
+  },
+  "ioxL7D": {
+    "message": "Custom range",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        200
+      ]
+    ],
+    "translation": "Niestandardowy zakres"
   },
   "UirJfL": {
     "message": "Custom SLA",
@@ -4414,6 +5441,26 @@
     ],
     "translation": "Obsługa klienta"
   },
+  "U0sC6H": {
+    "message": "Daily",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        770
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        356
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        498
+      ]
+    ],
+    "translation": "Codziennie"
+  },
   "pvnfJD": {
     "message": "Dark",
     "placeholders": {},
@@ -4429,6 +5476,26 @@
       ]
     ],
     "translation": "Ciemny"
+  },
+  "mYGY3B": {
+    "message": "Date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        59
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        469
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        153
+      ]
+    ],
+    "translation": "Data"
   },
   "cp1rsD": {
     "message": "Deactivate invite link",
@@ -4467,6 +5534,18 @@
     "translation": "Domyślna nazwa użytkownika",
     "obsolete": true
   },
+  "TlEEts": {
+    "message": "Default value",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        599
+      ]
+    ],
+    "translation": "Wartość domyślna"
+  },
   "cnGeoo": {
     "message": "Delete",
     "placeholders": {},
@@ -4485,6 +5564,10 @@
         52
       ],
       [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        726
+      ],
+      [
         "src/views/board/components/DeleteBoardConfirmation.tsx",
         51
       ],
@@ -4499,6 +5582,14 @@
       [
         "src/views/card/components/DeleteCommentConfirmation.tsx",
         69
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        697
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        725
       ],
       [
         "src/views/settings/components/DeleteWebhookConfirmation.tsx",
@@ -4518,11 +5609,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        84
+        92
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        92
+        100
       ],
       [
         "src/views/settings/components/DeleteAccountConfirmation.tsx",
@@ -4538,7 +5629,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        227
+        259
       ]
     ],
     "translation": "Usuń tablicę"
@@ -4558,7 +5649,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        177
+        178
       ]
     ],
     "translation": "Usuń kartę"
@@ -4570,10 +5661,26 @@
     "origin": [
       [
         "src/views/card/components/Checklists.tsx",
-        193
+        190
       ]
     ],
     "translation": "Usuń listę kontrolną"
+  },
+  "G6Dacx": {
+    "message": "Delete checklist item “{0}”",
+    "placeholders": {
+      "0": [
+        "item.title"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        379
+      ]
+    ],
+    "translation": "Usuń element listy kontrolnej „{0}”"
   },
   "njJFtc": {
     "message": "Delete comment",
@@ -4586,6 +5693,18 @@
       ]
     ],
     "translation": "Usuń komentarz"
+  },
+  "x2p4_4": {
+    "message": "Delete field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        738
+      ]
+    ],
+    "translation": "Usuń pole"
   },
   "lYT7pQ": {
     "message": "Delete list",
@@ -4606,10 +5725,34 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        227
+        259
       ]
     ],
     "translation": "Usuń szablon"
+  },
+  "2Xn0EE": {
+    "message": "Delete this field? It will be removed from the board and all cards.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        709
+      ]
+    ],
+    "translation": "Usunąć to pole? Zostanie usunięte z tablicy i wszystkich kart."
+  },
+  "AmfkGS": {
+    "message": "Delete this time entry?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        706
+      ]
+    ],
+    "translation": "Usunąć ten wpis czasu?"
   },
   "snMaH4": {
     "message": "Delete webhook",
@@ -4650,7 +5793,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        133
+        142
       ]
     ],
     "translation": "usunięto checklistę"
@@ -4662,7 +5805,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        138
+        147
       ]
     ],
     "translation": "usunięto element checklisty"
@@ -4678,7 +5821,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        225
+        247
       ]
     ],
     "translation": "usunięto checklistę <0>{0}</0>"
@@ -4694,10 +5837,26 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        268
+        290
       ]
     ],
     "translation": "usunięto element checklisty <0>{0}</0>"
+  },
+  "Nu4oKW": {
+    "message": "Description",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        587
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        937
+      ]
+    ],
+    "translation": "Opis"
   },
   "f8fH8W": {
     "message": "Design",
@@ -4722,6 +5881,30 @@
       ]
     ],
     "translation": "Docelowy obszar roboczy"
+  },
+  "sGi_t4": {
+    "message": "Detected from your browser and saved with this card.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        161
+      ]
+    ],
+    "translation": "Wykryto w przeglądarce i zapisano na tej karcie."
+  },
+  "bzSI52": {
+    "message": "Discard",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        335
+      ]
+    ],
+    "translation": "Odrzuć"
   },
   "Odv3J6": {
     "message": "Disconnect GitHub",
@@ -4790,7 +5973,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        37
+        38
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -4934,6 +6117,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/CardDueDateModal.tsx",
+        49
+      ],
+      [
         "src/views/boards/components/TemplateBoards.tsx",
         17
       ],
@@ -4967,7 +6154,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        144
+        145
       ]
     ],
     "translation": "Pobieranie nie powiodło się"
@@ -4983,15 +6170,23 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        190
+        329
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        572
+        715
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        426
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        428
       ],
       [
         "src/views/card/index.tsx",
-        147
+        157
       ]
     ],
     "translation": "Termin wykonania"
@@ -5003,7 +6198,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        141
+        166
       ]
     ],
     "translation": "Termin w przyszłym miesiącu"
@@ -5015,7 +6210,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        136
+        161
       ]
     ],
     "translation": "Termin w przyszłym tygodniu"
@@ -5027,7 +6222,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        126
+        151
       ]
     ],
     "translation": "Termin dzisiaj"
@@ -5039,7 +6234,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        131
+        156
       ]
     ],
     "translation": "Termin jutro"
@@ -5096,6 +6291,10 @@
         42
       ],
       [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        688
+      ],
+      [
         "src/views/settings/components/WebhookList.tsx",
         124
       ]
@@ -5113,7 +6312,7 @@
     "origin": [
       [
         "src/components/CheckboxDropdown.tsx",
-        108
+        121
       ]
     ],
     "translation": "Edytuj {0}"
@@ -5125,7 +6324,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        187
+        208
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
@@ -5133,6 +6332,18 @@
       ]
     ],
     "translation": "Edytuj URL tablicy"
+  },
+  "PGd4fd": {
+    "message": "Edit checklist item due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        232
+      ]
+    ],
+    "translation": "Edytuj termin elementu listy"
   },
   "rF8SEQ": {
     "message": "Edit comment",
@@ -5169,7 +6380,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        174
+        180
       ],
       [
         "src/views/members/index.tsx",
@@ -5177,6 +6388,18 @@
       ]
     ],
     "translation": "Edytuj uprawnienia"
+  },
+  "CtkaqE": {
+    "message": "Edit time entry",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        100
+      ]
+    ],
+    "translation": "Edytuj wpis czasu"
   },
   "fW5sSv": {
     "message": "Edit webhook",
@@ -5249,7 +6472,7 @@
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        40
+        41
       ]
     ],
     "translation": "E-mail"
@@ -5278,6 +6501,18 @@
     ],
     "translation": "Powiadomienia e-mail o wzmiankach"
   },
+  "mcNDOZ": {
+    "message": "Email reminder",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        79
+      ]
+    ],
+    "translation": "Przypomnienie e-mail"
+  },
   "IqjpYe": {
     "message": "Email visibility",
     "placeholders": {},
@@ -5293,6 +6528,22 @@
       ]
     ],
     "translation": "Widoczność e-maila"
+  },
+  "WY7Cmx": {
+    "message": "Enable time tracking",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        97
+      ],
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        106
+      ]
+    ],
+    "translation": "Włącz rejestrowanie czasu"
   },
   "bFREhu": {
     "message": "End of list",
@@ -5351,6 +6602,18 @@
     ],
     "translation": "Wprowadź własny tytuł"
   },
+  "vJiLfv": {
+    "message": "Enter a duration such as 2h, 90m, or 1:30.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        148
+      ]
+    ],
+    "translation": "Wprowadź czas trwania, na przykład 2h, 90m lub 1:30."
+  },
   "dDyAXD": {
     "message": "Enter a new password",
     "placeholders": {},
@@ -5362,6 +6625,34 @@
       ]
     ],
     "translation": "Wprowadź nowe hasło"
+  },
+  "GkEcAu": {
+    "message": "Enter a single number.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        72
+      ]
+    ],
+    "translation": "Wpisz jedną liczbę."
+  },
+  "gXN54C": {
+    "message": "Enter a valid number.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        612
+      ],
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        233
+      ]
+    ],
+    "translation": "Wpisz prawidłową liczbę."
   },
   "rQRXo8": {
     "message": "Enter new secret to update",
@@ -5466,6 +6757,34 @@
       ]
     ],
     "translation": "Enterprise"
+  },
+  "ef6vAZ": {
+    "message": "Entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        321
+      ]
+    ],
+    "translation": "Wpisy"
+  },
+  "f9yJNM": {
+    "message": "Equals",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        190
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        209
+      ]
+    ],
+    "translation": "Równa się"
   },
   "SlfejT": {
     "message": "Error",
@@ -5763,6 +7082,22 @@
     "translation": "Wszystko, czego potrzebujesz, za darmo na zawsze. Nielimitowane tablice, nielimitowane listy, nielimitowane karty. Możesz uaktualnić w dowolnym momencie.",
     "obsolete": true
   },
+  "pjqgie": {
+    "message": "Example or expected format",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        681
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        970
+      ]
+    ],
+    "translation": "Przykład lub oczekiwany format"
+  },
   "t-R8-P": {
     "message": "Execution",
     "placeholders": {},
@@ -5774,6 +7109,54 @@
       ]
     ],
     "translation": "Wykonanie"
+  },
+  "AoQvBa": {
+    "message": "Explain how this field should be used",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        592
+      ]
+    ],
+    "translation": "Wyjaśnij, jak należy używać tego pola"
+  },
+  "WoSfea": {
+    "message": "Export entries CSV",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        404
+      ]
+    ],
+    "translation": "Eksportuj wpisy do CSV"
+  },
+  "85rIwg": {
+    "message": "Export full CSV",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        429
+      ]
+    ],
+    "translation": "Eksportuj pełny plik CSV"
+  },
+  "o7dpgY": {
+    "message": "Export summary CSV",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        420
+      ]
+    ],
+    "translation": "Eksportuj podsumowanie CSV"
   },
   "GwNIE2": {
     "message": "Extended Roadmap",
@@ -5910,10 +7293,26 @@
     "origin": [
       [
         "src/views/card/components/AttachmentUpload.tsx",
-        45
+        36
+      ],
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        152
       ]
     ],
     "translation": "Nie udało się przesłać załącznika. Spróbuj ponownie."
+  },
+  "MnzgwU": {
+    "message": "Failed to upload the board background. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        137
+      ]
+    ],
+    "translation": "Nie udało się przesłać tła tablicy. Spróbuj ponownie."
   },
   "_lDBHm": {
     "message": "FAQ",
@@ -6027,6 +7426,46 @@
     ],
     "translation": "Opinia została wysłana"
   },
+  "YZsaTf": {
+    "message": "Field description (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        942
+      ]
+    ],
+    "translation": "Opis pola (opcjonalnie)"
+  },
+  "nrXDdR": {
+    "message": "Field name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        544
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        873
+      ]
+    ],
+    "translation": "Nazwa pola"
+  },
+  "zXgopL": {
+    "message": "Field type",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        883
+      ]
+    ],
+    "translation": "Typ pola"
+  },
   "F6m23G": {
     "message": "File uploads",
     "placeholders": {},
@@ -6046,10 +7485,26 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        237
+        428
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        433
       ]
     ],
     "translation": "Filtruj"
+  },
+  "wP7Cju": {
+    "message": "Filter by value",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        222
+      ]
+    ],
+    "translation": "Filtruj według wartości"
   },
   "cSev-j": {
     "message": "Filters",
@@ -6107,7 +7562,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        56
+        57
       ]
     ],
     "translation": "Rozmiar czcionki"
@@ -6238,6 +7693,38 @@
     "translation": "Darmowe, na zawsze",
     "obsolete": true
   },
+  "ejVYRQ": {
+    "message": "From",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        253
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        256
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        211
+      ]
+    ],
+    "translation": "Od"
+  },
+  "g2Tj8R": {
+    "message": "Full",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        244
+      ]
+    ],
+    "translation": "Pełna"
+  },
   "6uBU1F": {
     "message": "Full API access",
     "placeholders": {},
@@ -6342,7 +7829,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        104
+        108
       ]
     ],
     "translation": "Rozpocznij, tworząc nowy {0}"
@@ -6354,7 +7841,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1005
+        1203
       ]
     ],
     "translation": "Rozpocznij, tworząc nową listę"
@@ -6606,6 +8093,18 @@
     ],
     "translation": "Google SSO + SAML"
   },
+  "ALoP4W": {
+    "message": "Group by",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        341
+      ]
+    ],
+    "translation": "Grupuj według"
+  },
   "O1wAlQ": {
     "message": "Guest",
     "placeholders": {},
@@ -6669,6 +8168,18 @@
       ]
     ],
     "translation": "Nagłówek 3"
+  },
+  "D-zLDD": {
+    "message": "Hidden",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CardCoverDisplaySelector.tsx",
+        14
+      ]
+    ],
+    "translation": "Ukryte"
   },
   "CB_NpV": {
     "message": "High Priority",
@@ -6894,11 +8405,51 @@
     ],
     "translation": "Pomysły na ulepszenie tej strony..."
   },
+  "kH-aRv": {
+    "message": "Image attachment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        287
+      ]
+    ],
+    "translation": "Załącznik graficzny"
+  },
+  "4HhvKN": {
+    "message": "Image is too large",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        117
+      ]
+    ],
+    "translation": "Obraz jest zbyt duży"
+  },
+  "an5hVd": {
+    "message": "Images",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        274
+      ]
+    ],
+    "translation": "Obrazy"
+  },
   "l3s5ri": {
     "message": "Import",
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        524
+      ],
       [
         "src/views/boards/index.tsx",
         76
@@ -6966,6 +8517,22 @@
     ],
     "translation": "Ważne"
   },
+  "zawWn4": {
+    "message": "Imported colour",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        165
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-colour-picker.tsx",
+        33
+      ]
+    ],
+    "translation": "Zaimportowany kolor"
+  },
   "xMn-V9": {
     "message": "Importing from Trello",
     "placeholders": {},
@@ -7010,10 +8577,26 @@
     "origin": [
       [
         "src/components/CommandPallette.tsx",
-        152
+        197
       ]
     ],
     "translation": "w"
+  },
+  "15Qqe2": {
+    "message": "In {0}",
+    "placeholders": {
+      "0": [
+        "boardScope.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        130
+      ]
+    ],
+    "translation": "W {0}"
   },
   "WbTDwg": {
     "message": "In Progress",
@@ -7055,6 +8638,18 @@
     ],
     "translation": "Nieaktywny"
   },
+  "mtGDyy": {
+    "message": "Incomplete",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Filters.tsx",
+        185
+      ]
+    ],
+    "translation": "Nieukończona"
+  },
   "6mbe4b": {
     "message": "Individuals",
     "placeholders": {},
@@ -7067,6 +8662,22 @@
     ],
     "translation": "Osoby",
     "obsolete": true
+  },
+  "5xOefm": {
+    "message": "Input hint",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        676
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        965
+      ]
+    ],
+    "translation": "Podpowiedź w polu"
   },
   "nbfdhU": {
     "message": "Integrations",
@@ -7127,6 +8738,18 @@
       ]
     ],
     "translation": "Nieprawidłowe zaproszenie"
+  },
+  "LAwBuJ": {
+    "message": "Invalid reminder time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        339
+      ]
+    ],
+    "translation": "Nieprawidłowa godzina przypomnienia"
   },
   "MFKlMB": {
     "message": "Invite",
@@ -7219,6 +8842,22 @@
       ]
     ],
     "translation": "Zaproś członka"
+  },
+  "Dn4OyV": {
+    "message": "Invited",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        36
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        43
+      ]
+    ],
+    "translation": "Zaproszony"
   },
   "M2zwdn": {
     "message": "Inviting members requires a Team or Pro plan. You'll be redirected to upgrade your workspace.",
@@ -7440,6 +9079,18 @@
     ],
     "translation": "Skróty klawiaturowe"
   },
+  "87a_t_": {
+    "message": "Label",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        293
+      ]
+    ],
+    "translation": "Etykieta"
+  },
   "h8DugX": {
     "message": "Labels",
     "placeholders": {},
@@ -7447,7 +9098,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        182
+        196
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7455,11 +9106,15 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        172
+        311
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        521
+        625
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        473
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -7475,7 +9130,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        127
+        137
       ]
     ],
     "translation": "Etykiety"
@@ -7511,7 +9166,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        49
+        50
       ]
     ],
     "translation": "Język"
@@ -7527,6 +9182,66 @@
       ]
     ],
     "translation": "Duży"
+  },
+  "vfe90m": {
+    "message": "Last 14 days",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        12
+      ]
+    ],
+    "translation": "Ostatnie 14 dni"
+  },
+  "rTwgPH": {
+    "message": "Last month",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        14
+      ]
+    ],
+    "translation": "Poprzedni miesiąc"
+  },
+  "xSn9Fa": {
+    "message": "Last quarter",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        16
+      ]
+    ],
+    "translation": "Poprzedni kwartał"
+  },
+  "j9tmna": {
+    "message": "Last week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        11
+      ]
+    ],
+    "translation": "Poprzedni tydzień"
+  },
+  "ayy6IJ": {
+    "message": "Last year",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        18
+      ]
+    ],
+    "translation": "Poprzedni rok"
   },
   "8Is1ih": {
     "message": "Launch offer",
@@ -7688,7 +9403,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        106
+        109
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7700,11 +9415,11 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        40
+        42
       ],
       [
         "src/views/public/board/index.tsx",
-        85
+        101
       ]
     ],
     "translation": "Link skopiowany"
@@ -7719,8 +9434,20 @@
         234
       ],
       [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        255
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        354
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        472
+      ],
+      [
         "src/views/card/index.tsx",
-        118
+        128
       ]
     ],
     "translation": "Lista"
@@ -7764,7 +9491,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        181
+        320
       ],
       [
         "src/views/board/components/ViewToggle.tsx",
@@ -7781,6 +9508,14 @@
       [
         "src/views/board/archived/index.tsx",
         255
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        549
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        742
       ]
     ],
     "translation": "Wczytaj więcej"
@@ -7792,7 +9527,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        662
+        748
       ]
     ],
     "translation": "Załaduj więcej aktywności"
@@ -7804,7 +9539,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        192
+        198
       ]
     ],
     "translation": "Ładowanie uprawnień..."
@@ -7815,8 +9550,12 @@
     "comments": [],
     "origin": [
       [
+        "src/components/CommandPallette.tsx",
+        216
+      ],
+      [
         "src/views/card/components/ActivityList.tsx",
-        662
+        748
       ]
     ],
     "translation": "Ładowanie..."
@@ -7894,6 +9633,26 @@
     ],
     "translation": "magic link"
   },
+  "Ch2KQj": {
+    "message": "Main panel",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        83
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        564
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        914
+      ]
+    ],
+    "translation": "Panel główny"
+  },
   "DbZgsJ": {
     "message": "Make template",
     "placeholders": {},
@@ -7901,10 +9660,22 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        171
+        174
       ]
     ],
     "translation": "Utwórz szablon"
+  },
+  "BQuR-c": {
+    "message": "Manage custom fields",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        390
+      ]
+    ],
+    "translation": "Zarządzaj polami niestandardowymi"
   },
   "hB02vO": {
     "message": "Manage members",
@@ -7923,6 +9694,90 @@
     "translation": "Zarządzaj członkami",
     "obsolete": true
   },
+  "BWTzAb": {
+    "message": "Manual",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        525
+      ]
+    ],
+    "translation": "Ręcznie"
+  },
+  "xl0pkC": {
+    "message": "Mark “{0}” complete",
+    "placeholders": {
+      "0": [
+        "item.title"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        339
+      ]
+    ],
+    "translation": "Oznacz „{0}” jako ukończone"
+  },
+  "tpGPKX": {
+    "message": "Mark “{0}” incomplete",
+    "placeholders": {
+      "0": [
+        "item.title"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        338
+      ]
+    ],
+    "translation": "Oznacz „{0}” jako nieukończone"
+  },
+  "p2sp9h": {
+    "message": "Mark card as complete",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Card.tsx",
+        241
+      ],
+      [
+        "src/views/board/components/Card.tsx",
+        244
+      ],
+      [
+        "src/views/card/index.tsx",
+        520
+      ]
+    ],
+    "translation": "Oznacz kartę jako ukończoną"
+  },
+  "Y87wQu": {
+    "message": "Mark card as incomplete",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Card.tsx",
+        241
+      ],
+      [
+        "src/views/board/components/Card.tsx",
+        244
+      ],
+      [
+        "src/views/card/index.tsx",
+        519
+      ]
+    ],
+    "translation": "Oznacz kartę jako nieukończoną"
+  },
   "IDvohQ": {
     "message": "marked a checklist item as incomplete",
     "placeholders": {},
@@ -7930,7 +9785,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        137
+        146
       ]
     ],
     "translation": "oznaczył(a) element listy kontrolnej jako nieukończony"
@@ -7946,10 +9801,34 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        259
+        281
       ]
     ],
     "translation": "oznaczył(a) element listy kontrolnej <0>{0}</0> jako nieukończony"
+  },
+  "sQKPzt": {
+    "message": "marked the card as complete",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        158
+      ]
+    ],
+    "translation": "oznaczył kartę jako ukończoną"
+  },
+  "383Sst": {
+    "message": "marked the card as incomplete",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        159
+      ]
+    ],
+    "translation": "oznaczył kartę jako nieukończoną"
   },
   "vo2a-a": {
     "message": "Marketing",
@@ -8025,6 +9904,18 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        235
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        352
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        470
+      ],
+      [
         "src/views/board/members/index.tsx",
         171
       ],
@@ -8034,11 +9925,15 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        54
+        59
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        87
+        96
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        105
       ],
       [
         "src/views/members/index.tsx",
@@ -8094,11 +9989,19 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        163
+        302
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        479
+        579
+      ],
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        583
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        322
       ],
       [
         "src/views/card/components/MemberSelector.tsx",
@@ -8106,7 +10009,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        137
+        147
       ],
       [
         "src/views/members/index.tsx",
@@ -8135,6 +10038,18 @@
     ],
     "translation": "Członkowie | {0}"
   },
+  "bNv3ig": {
+    "message": "Members can add time entries and run timers on cards. Disabling this feature keeps existing history.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        100
+      ]
+    ],
+    "translation": "Członkowie mogą dodawać wpisy czasu i uruchamiać stopery na kartach. Wyłączenie tej funkcji zachowuje istniejącą historię."
+  },
   "_bZzdR": {
     "message": "Mentions",
     "placeholders": {},
@@ -8146,6 +10061,18 @@
       ]
     ],
     "translation": "Wzmianki"
+  },
+  "fiPesM": {
+    "message": "Method",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        474
+      ]
+    ],
+    "translation": "Metoda"
   },
   "hty0d5": {
     "message": "Monday",
@@ -8159,11 +10086,35 @@
     ],
     "translation": "Poniedziałek"
   },
+  "HajiZl": {
+    "message": "Month",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/CalendarView.tsx",
+        433
+      ]
+    ],
+    "translation": "Miesiąc"
+  },
   "-8Nek_": {
     "message": "Monthly",
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        773
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        362
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        501
+      ],
       [
         "src/views/onboarding/select-plan/index.tsx",
         80
@@ -8211,6 +10162,54 @@
     ],
     "translation": "Przenieś tablicę do innego obszaru roboczego"
   },
+  "rOdFNG": {
+    "message": "Move field down",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        494
+      ]
+    ],
+    "translation": "Przenieś pole w dół"
+  },
+  "Yls4DD": {
+    "message": "Move field up",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        478
+      ]
+    ],
+    "translation": "Przenieś pole w górę"
+  },
+  "EyDEs6": {
+    "message": "Move option down",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        188
+      ]
+    ],
+    "translation": "Przenieś opcję w dół"
+  },
+  "vL4DgO": {
+    "message": "Move option up",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        178
+      ]
+    ],
+    "translation": "Przenieś opcję w górę"
+  },
   "mcfB2A": {
     "message": "Move to",
     "placeholders": {},
@@ -8256,7 +10255,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        207
+        239
       ]
     ],
     "translation": "Przenieś do obszaru roboczego"
@@ -8287,7 +10286,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        161
+        183
       ]
     ],
     "translation": "przeniósł(-ęła) kartę z <0>{0}</0> do<1>{1}</1>"
@@ -8299,7 +10298,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        126
+        135
       ]
     ],
     "translation": "przeniósł(-ęła) kartę do innej listy"
@@ -8368,6 +10367,22 @@
     ],
     "translation": "Potrzebujesz pomocy?"
   },
+  "qqeAJM": {
+    "message": "Never",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        769
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        497
+      ]
+    ],
+    "translation": "Nigdy"
+  },
   "PSXKxs": {
     "message": "Never lose track of what's due",
     "placeholders": {},
@@ -8375,7 +10390,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        558
+        841
       ]
     ],
     "translation": "Nigdy nie trać z oczu tego, co wymaga wykonania"
@@ -8431,7 +10446,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        407
+        472
       ]
     ],
     "translation": "Nowa karta"
@@ -8443,7 +10458,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        118
+        113
       ]
     ],
     "translation": "Nowa lista kontrolna"
@@ -8495,10 +10510,22 @@
       ],
       [
         "src/views/board/index.tsx",
-        925
+        1119
       ]
     ],
     "translation": "Nowa lista"
+  },
+  "CwwBeU": {
+    "message": "New option",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        262
+      ]
+    ],
+    "translation": "Nowa opcja"
   },
   "-MdEsf": {
     "message": "New password is required",
@@ -8603,7 +10630,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        327
+        459
       ]
     ],
     "translation": "Następny miesiąc"
@@ -8626,6 +10653,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/CalendarView.tsx",
+        459
+      ],
+      [
         "src/views/board/components/CardContextMenu.tsx",
         190
       ]
@@ -8643,7 +10674,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        98
+        102
       ]
     ],
     "translation": "Brak {0}"
@@ -8655,7 +10686,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        97
+        101
       ]
     ],
     "translation": "Brak zarchiwizowanych tablic"
@@ -8703,7 +10734,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        95
+        99
       ]
     ],
     "translation": "Brak tablic pasujących do tych etykiet"
@@ -8718,7 +10749,36 @@
         513
       ]
     ],
-    "translation": "Brak kart do wykonania"
+    "translation": "Brak kart do wykonania",
+    "obsolete": true
+  },
+  "pjukd6": {
+    "message": "No cards scheduled",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/CalendarView.tsx",
+        742
+      ]
+    ],
+    "translation": "Brak zaplanowanych kart"
+  },
+  "07xRBp": {
+    "message": "No colour",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-colour-picker.tsx",
+        31
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-colour-picker.tsx",
+        38
+      ]
+    ],
+    "translation": "Bez koloru"
   },
   "OpNhRn": {
     "message": "No credit card required",
@@ -8740,10 +10800,30 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        146
+        171
       ]
     ],
     "translation": "Brak dat"
+  },
+  "xJne3c": {
+    "message": "No default",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        609
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        636
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        653
+      ]
+    ],
+    "translation": "Brak wartości domyślnej"
   },
   "sY2lzr": {
     "message": "No download URL available for this attachment.",
@@ -8752,10 +10832,22 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        145
+        146
       ]
     ],
     "translation": "Brak dostępnego adresu URL do pobrania tego załącznika."
+  },
+  "dNhH8G": {
+    "message": "No grouping",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        351
+      ]
+    ],
+    "translation": "Bez grupowania"
   },
   "dejGov": {
     "message": "No items",
@@ -8764,7 +10856,7 @@
     "origin": [
       [
         "src/components/CheckboxDropdown.tsx",
-        124
+        138
       ]
     ],
     "translation": "Brak elementów"
@@ -8801,7 +10893,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1001
+        1199
       ]
     ],
     "translation": "Brak list"
@@ -8813,7 +10905,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1006
+        1204
       ]
     ],
     "translation": "Nie utworzono jeszcze żadnych list"
@@ -8830,6 +10922,54 @@
     ],
     "translation": "Brak pasujących kart"
   },
+  "UwvrGq": {
+    "message": "No members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/MemberPicker.tsx",
+        136
+      ]
+    ],
+    "translation": "Brak członków"
+  },
+  "S4cMBI": {
+    "message": "No members available.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        167
+      ]
+    ],
+    "translation": "Brak dostępnych członków."
+  },
+  "FK5_sf": {
+    "message": "No members found",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/MemberPicker.tsx",
+        136
+      ]
+    ],
+    "translation": "Nie znaleziono członków"
+  },
+  "12wKrZ": {
+    "message": "No members found.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        166
+      ]
+    ],
+    "translation": "Nie znaleziono członków."
+  },
   "i30J2U": {
     "message": "No projects found",
     "placeholders": {},
@@ -8842,6 +10982,18 @@
     ],
     "translation": "Nie znaleziono projektów"
   },
+  "k98Jr9": {
+    "message": "No reminder will be sent for this occurrence because the reminder time has passed.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        178
+      ]
+    ],
+    "translation": "Przypomnienie dla tego terminu nie zostanie wysłane, ponieważ czas przypomnienia już minął."
+  },
   "ERpq2P": {
     "message": "No results found for \"{debouncedQuery}\".",
     "placeholders": {
@@ -8853,7 +11005,7 @@
     "origin": [
       [
         "src/components/CommandPallette.tsx",
-        168
+        226
       ]
     ],
     "translation": "Nie znaleziono wyników dla „{debouncedQuery}”."
@@ -8865,10 +11017,46 @@
     "origin": [
       [
         "src/views/settings/components/RolePermissions.tsx",
-        131
+        137
       ]
     ],
     "translation": "Nie znaleziono jeszcze żadnych ról dla tego workspace'a."
+  },
+  "q9gKtl": {
+    "message": "No section",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        669
+      ]
+    ],
+    "translation": "Bez sekcji"
+  },
+  "3M_nm-": {
+    "message": "No time entries match these filters.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        462
+      ]
+    ],
+    "translation": "Żadne wpisy czasu nie pasują do tych filtrów."
+  },
+  "L2Mlhd": {
+    "message": "No time has been logged on this card yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        654
+      ]
+    ],
+    "translation": "Na tej karcie nie zarejestrowano jeszcze czasu."
   },
   "TX0bT7": {
     "message": "No webhooks configured. Add a webhook to receive notifications.",
@@ -8881,6 +11069,58 @@
       ]
     ],
     "translation": "Brak skonfigurowanych webhooków. Dodaj webhook, aby otrzymywać powiadomienia."
+  },
+  "EdQY6l": {
+    "message": "None",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        109
+      ]
+    ],
+    "translation": "Brak"
+  },
+  "CsekCi": {
+    "message": "Normal",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        244
+      ]
+    ],
+    "translation": "Normalna"
+  },
+  "MTqQMG": {
+    "message": "Not set",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-draft-input.tsx",
+        94
+      ],
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        269
+      ]
+    ],
+    "translation": "Nie ustawiono"
+  },
+  "HptUxX": {
+    "message": "Number",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        57
+      ]
+    ],
+    "translation": "Liczba"
   },
   "9h7RDh": {
     "message": "Offer",
@@ -8949,7 +11189,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        85
+        93
       ]
     ],
     "translation": "Po usunięciu konta nie będzie można tego cofnąć. Tej operacji nie da się odwrócić."
@@ -8978,6 +11218,34 @@
     ],
     "translation": "Jedna z Twoich tablic"
   },
+  "qUP8x5": {
+    "message": "Open a field to edit its settings.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        1038
+      ]
+    ],
+    "translation": "Otwórz pole, aby edytować jego ustawienia."
+  },
+  "dg1gDd": {
+    "message": "Open card {0}",
+    "placeholders": {
+      "0": [
+        "card.title"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/SortableCard.tsx",
+        80
+      ]
+    ],
+    "translation": "Otwórz kartę {0}"
+  },
   "69b7aE": {
     "message": "Open command menu",
     "placeholders": {},
@@ -8985,7 +11253,7 @@
     "origin": [
       [
         "src/components/WorkspaceMenu.tsx",
-        71
+        49
       ]
     ],
     "translation": "Otwórz menu poleceń"
@@ -9063,6 +11331,58 @@
     "translation": "Przyjaciele Open Source",
     "obsolete": true
   },
+  "tgPwON": {
+    "message": "Operator",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        233
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        235
+      ]
+    ],
+    "translation": "Operator"
+  },
+  "7KcJ0c": {
+    "message": "Option colour",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-colour-picker.tsx",
+        47
+      ]
+    ],
+    "translation": "Kolor opcji"
+  },
+  "I7idB7": {
+    "message": "Option name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        165
+      ]
+    ],
+    "translation": "Nazwa opcji"
+  },
+  "0zpgxV": {
+    "message": "Options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        232
+      ]
+    ],
+    "translation": "Opcje"
+  },
   "BzEFor": {
     "message": "or",
     "placeholders": {},
@@ -9123,7 +11443,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        121
+        146
       ]
     ],
     "translation": "Zaległe"
@@ -9184,7 +11504,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        259
+        262
       ]
     ],
     "translation": "Hasło już ustawione"
@@ -9284,7 +11604,15 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        90
+        115
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        34
+      ],
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        38
       ],
       [
         "src/views/card/components/Comment.tsx",
@@ -9293,6 +11621,10 @@
       [
         "src/views/card/components/memberOptions.tsx",
         56
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        41
       ],
       [
         "src/views/members/index.tsx",
@@ -9365,6 +11697,22 @@
     ],
     "translation": "Idealne dla małych i rozwijających się zespołów, które chcą współpracować."
   },
+  "NtQvjo": {
+    "message": "Period",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        190
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        404
+      ]
+    ],
+    "translation": "Okres"
+  },
   "TH3Irz": {
     "message": "Permission",
     "placeholders": {},
@@ -9372,7 +11720,7 @@
     "origin": [
       [
         "src/views/settings/components/RolePermissions.tsx",
-        140
+        146
       ]
     ],
     "translation": "Uprawnienie"
@@ -9451,7 +11799,7 @@
         176
       ]
     ],
-    "translation": ""
+    "translation": "Wybierz plan, aby rozpocząć."
   },
   "Oi-J-N": {
     "message": "Pick a plan to get started. All paid plans include a 14-day free trial.",
@@ -9464,6 +11812,22 @@
       ]
     ],
     "translation": "Wybierz plan, aby rozpocząć. Wszystkie płatne plany zawierają 14-dniowy bezpłatny okres próbny."
+  },
+  "MFTZK8": {
+    "message": "Placement",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        554
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        904
+      ]
+    ],
+    "translation": "Umiejscowienie"
   },
   "GdgCoi": {
     "message": "Plan",
@@ -9631,20 +11995,48 @@
         116
       ],
       [
-        "src/components/WorkspaceMenu.tsx",
-        49
-      ],
-      [
         "src/hooks/useCardArchive.ts",
         31
       ],
       [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        83
+      ],
+      [
         "src/views/board/components/BoardDropdown.tsx",
-        85
+        88
+      ],
+      [
+        "src/views/board/components/CardDueDateModal.tsx",
+        40
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        161
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        177
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        389
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        400
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        411
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        819
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        201
+        221
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -9664,11 +12056,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        312
+        458
       ],
       [
         "src/views/board/index.tsx",
-        377
+        523
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -9684,7 +12076,7 @@
       ],
       [
         "src/views/board/useCardQuickActions.ts",
-        49
+        50
       ],
       [
         "src/views/boards/components/ImportBoardsForm.tsx",
@@ -9696,19 +12088,23 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        488
+        574
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        77
+        78
+      ],
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        101
       ],
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        80
+        120
       ],
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        110
+        150
       ],
       [
         "src/views/card/components/ChecklistNameInput.tsx",
@@ -9716,11 +12112,19 @@
       ],
       [
         "src/views/card/components/Checklists.tsx",
-        97
+        94
       ],
       [
         "src/views/card/components/Comment.tsx",
         92
+      ],
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        116
+      ],
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        140
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -9736,7 +12140,7 @@
       ],
       [
         "src/views/card/components/DueDateSelector.tsx",
-        79
+        189
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -9752,11 +12156,11 @@
       ],
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        85
+        80
       ],
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        108
+        114
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
@@ -9764,11 +12168,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        238
+        282
       ],
       [
         "src/views/card/index.tsx",
-        252
+        296
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -9860,11 +12264,15 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        111
+        114
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
         179
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        117
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -9879,12 +12287,16 @@
         106
       ],
       [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        291
+      ],
+      [
         "src/views/public/board/CardModal.tsx",
-        49
+        51
       ],
       [
         "src/views/public/board/index.tsx",
-        94
+        110
       ]
     ],
     "translation": "Spróbuj ponownie."
@@ -9909,10 +12321,22 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        310
+        441
       ]
     ],
     "translation": "Poprzedni miesiąc"
+  },
+  "mmShHA": {
+    "message": "Previous week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/CalendarView.tsx",
+        441
+      ]
+    ],
+    "translation": "Poprzedni tydzień"
   },
   "aHCEmh": {
     "message": "Pricing",
@@ -10046,10 +12470,22 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        34
+        35
       ]
     ],
     "translation": "Zdjęcie profilowe"
+  },
+  "OQlTMJ": {
+    "message": "Prominent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CardCoverDisplaySelector.tsx",
+        12
+      ]
+    ],
+    "translation": "Wyróżnione"
   },
   "7d1a0d": {
     "message": "Public",
@@ -10070,7 +12506,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        128
+        131
       ]
     ],
     "translation": "Publiczny adres URL tablicy został skopiowany do schowka"
@@ -10124,6 +12560,22 @@
     ],
     "translation": "Szybka wygrana"
   },
+  "6jAi8c": {
+    "message": "Range",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        191
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        196
+      ]
+    ],
+    "translation": "Zakres"
+  },
   "vtWnZd": {
     "message": "Read the docs →",
     "placeholders": {},
@@ -10176,6 +12628,18 @@
     ],
     "translation": "Pamiętasz hasło? <0><1>Zaloguj się</1></0>"
   },
+  "tLd30g": {
+    "message": "Reminder date and time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        133
+      ]
+    ],
+    "translation": "Data i godzina przypomnienia"
+  },
   "qlAIQ1": {
     "message": "Remote",
     "placeholders": {},
@@ -10204,6 +12668,30 @@
     ],
     "translation": "Usuń"
   },
+  "ylbfBl": {
+    "message": "Remove background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        230
+      ]
+    ],
+    "translation": "Usuń tło"
+  },
+  "xhcj8E": {
+    "message": "Remove cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        342
+      ]
+    ],
+    "translation": "Usuń okładkę"
+  },
   "WliI9l": {
     "message": "Remove due date",
     "placeholders": {},
@@ -10227,7 +12715,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        637
+        828
       ]
     ],
     "translation": "Usuń plik"
@@ -10251,7 +12739,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        216
+        248
       ]
     ],
     "translation": "Usuń z ulubionych"
@@ -10268,6 +12756,42 @@
     ],
     "translation": "Usuń członka"
   },
+  "00Lxnh": {
+    "message": "Remove option",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        198
+      ]
+    ],
+    "translation": "Usuń opcję"
+  },
+  "eps54V": {
+    "message": "Removed",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        35
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        497
+      ],
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        40
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        42
+      ]
+    ],
+    "translation": "Usunięty"
+  },
   "BZkYSt": {
     "message": "removed {0} labels: <0>{labelList}</0>",
     "placeholders": {
@@ -10282,10 +12806,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        115
+        124
       ]
     ],
     "translation": "usunięto {0} etykiety: <0>{labelList}</0>"
+  },
+  "TQm_4p": {
+    "message": "removed a checklist item due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        155
+      ]
+    ],
+    "translation": "usunął termin elementu listy kontrolnej"
   },
   "kQwvU8": {
     "message": "removed a label from the card",
@@ -10294,7 +12830,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        128
+        137
       ]
     ],
     "translation": "usunięto etykietę z karty"
@@ -10306,7 +12842,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        130
+        139
       ]
     ],
     "translation": "usunięto członka z karty"
@@ -10318,7 +12854,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        140
+        149
       ]
     ],
     "translation": "usunięto załącznik"
@@ -10334,7 +12870,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        289
+        311
       ]
     ],
     "translation": "usunięto załącznik <0>{0}</0>"
@@ -10346,7 +12882,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        74
+        77
       ]
     ],
     "translation": "Usunięto z ulubionych"
@@ -10362,7 +12898,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        201
+        223
       ]
     ],
     "translation": "usunięto etykietę <0>{0}</0>"
@@ -10374,14 +12910,30 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        143
+        152
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        325
+        365
       ]
     ],
     "translation": "usunięto termin"
+  },
+  "4kgcyZ": {
+    "message": "removed the start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        164
+      ],
+      [
+        "src/views/card/components/ActivityList.tsx",
+        384
+      ]
+    ],
+    "translation": "usunął datę rozpoczęcia"
   },
   "NypLoL": {
     "message": "renamed a checklist",
@@ -10390,7 +12942,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        132
+        141
       ]
     ],
     "translation": "zmieniono nazwę checklisty"
@@ -10406,7 +12958,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        217
+        239
       ]
     ],
     "translation": "zmieniono nazwę checklisty <0>{0}</0>"
@@ -10422,10 +12974,30 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        241
+        263
       ]
     ],
     "translation": "zmieniono nazwę elementu checklisty na <0>{0}</0>"
+  },
+  "BwWIp2": {
+    "message": "Repeat",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        753
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        483
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        485
+      ]
+    ],
+    "translation": "Powtarzaj"
   },
   "Yx0Ud8": {
     "message": "Requested",
@@ -10486,7 +13058,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        256
+        262
       ]
     ],
     "translation": "Przywróć domyślne uprawnienia roli"
@@ -10609,6 +13181,30 @@
     "translation": "Uruchom na własnej infrastrukturze",
     "obsolete": true
   },
+  "RiQMUh": {
+    "message": "Running",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Card.tsx",
+        385
+      ]
+    ],
+    "translation": "Uruchomiony"
+  },
+  "ZQyeYU": {
+    "message": "Running on this card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        307
+      ]
+    ],
+    "translation": "Uruchomiony na tej karcie"
+  },
   "YEOVrT": {
     "message": "SAML SSO",
     "placeholders": {},
@@ -10643,8 +13239,28 @@
         177
       ],
       [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        757
+      ],
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        156
+      ],
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        291
+      ],
+      [
         "src/views/card/components/Comment.tsx",
         210
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        543
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        187
       ],
       [
         "src/views/settings/components/Avatar.tsx",
@@ -10689,6 +13305,22 @@
     ],
     "translation": "Oszczędzaj czas dzięki szablonom tablic do wielokrotnego użytku."
   },
+  "SnYrvp": {
+    "message": "Scheduled items: {0}",
+    "placeholders": {
+      "0": [
+        "day.cards.length + day.checklistItems.length"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/CalendarView.tsx",
+        699
+      ]
+    ],
+    "translation": "Zaplanowane elementy: {0}"
+  },
   "cOh-MI": {
     "message": "Screening",
     "placeholders": {},
@@ -10708,10 +13340,22 @@
     "origin": [
       [
         "src/components/WorkspaceMenu.tsx",
-        142
+        126
       ]
     ],
     "translation": "Szukaj"
+  },
+  "SiekAu": {
+    "message": "Search all boards in this workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        128
+      ]
+    ],
+    "translation": "Przeszukaj wszystkie tablice w tym obszarze roboczym"
   },
   "09RshS": {
     "message": "Search archived cards",
@@ -10737,6 +13381,18 @@
     ],
     "translation": "Szukaj w zarchiwizowanych kartach..."
   },
+  "cQCXo5": {
+    "message": "Search boards and cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        96
+      ]
+    ],
+    "translation": "Szukaj tablic i kart"
+  },
   "SkCNhl": {
     "message": "Search boards and cards...",
     "placeholders": {},
@@ -10744,10 +13400,74 @@
     "origin": [
       [
         "src/components/CommandPallette.tsx",
-        81
+        91
       ]
     ],
     "translation": "Wyszukaj tablice i karty..."
+  },
+  "AjPHW5": {
+    "message": "Search cards on this board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        95
+      ]
+    ],
+    "translation": "Szukaj kart na tej tablicy"
+  },
+  "aW4ks1": {
+    "message": "Search cards on this board...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        90
+      ]
+    ],
+    "translation": "Szukaj kart na tej tablicy..."
+  },
+  "-UfRfW": {
+    "message": "Search in {0}",
+    "placeholders": {
+      "0": [
+        "boardScope.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        142
+      ]
+    ],
+    "translation": "Szukaj w {0}"
+  },
+  "AaDUlx": {
+    "message": "Search members",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/MemberPicker.tsx",
+        81
+      ],
+      [
+        "src/components/MemberPicker.tsx",
+        82
+      ],
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        109
+      ],
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        112
+      ]
+    ],
+    "translation": "Szukaj członków"
   },
   "66Jmqh": {
     "message": "Seat limit reached",
@@ -10801,6 +13521,34 @@
     ],
     "translation": "Sekret nie może przekraczać 512 znaków"
   },
+  "BhZ5PL": {
+    "message": "Section",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        664
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        953
+      ]
+    ],
+    "translation": "Sekcja"
+  },
+  "1IoHLw": {
+    "message": "Section name (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        958
+      ]
+    ],
+    "translation": "Nazwa sekcji (opcjonalnie)"
+  },
   "a3LDKx": {
     "message": "Security",
     "placeholders": {},
@@ -10820,7 +13568,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        561
+        844
       ]
     ],
     "translation": "Zobacz wszystkie swoje karty w ciągu miesiąca, a następnie przeciągnij i upuść, aby zmienić termin. Dostępne w płatnych planach."
@@ -10887,6 +13635,10 @@
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
         89
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        113
       ]
     ],
     "translation": "Wybierz członka"
@@ -10976,7 +13728,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        170
+        192
       ]
     ],
     "translation": "samodzielnie przypisał(a) kartę"
@@ -11069,6 +13821,42 @@
     ],
     "translation": "Starszy"
   },
+  "UfyEy0": {
+    "message": "set a checklist item due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        153
+      ]
+    ],
+    "translation": "ustawił termin elementu listy kontrolnej"
+  },
+  "MX2GW9": {
+    "message": "Set a due date to enable email reminders.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        172
+      ]
+    ],
+    "translation": "Ustaw termin, aby włączyć przypomnienia e-mail."
+  },
+  "pF5GIx": {
+    "message": "Set a due time to use relative reminders.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        176
+      ]
+    ],
+    "translation": "Ustaw godzinę terminu, aby używać przypomnień względnych."
+  },
   "-DlsTY": {
     "message": "Set a new password",
     "placeholders": {},
@@ -11088,10 +13876,38 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        69
+        77
       ]
     ],
     "translation": "Ustaw hasło, aby włączyć logowanie za pomocą hasła."
+  },
+  "Cz2k5m": {
+    "message": "Set checklist item due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        233
+      ]
+    ],
+    "translation": "Ustaw termin elementu listy"
+  },
+  "LepgJE": {
+    "message": "Set dates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/CardDueDateModal.tsx",
+        22
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        393
+      ]
+    ],
+    "translation": "Ustaw daty"
   },
   "8AbRER": {
     "message": "Set due date",
@@ -11107,7 +13923,20 @@
         133
       ]
     ],
-    "translation": "Ustaw termin"
+    "translation": "Ustaw termin",
+    "obsolete": true
+  },
+  "-9_nz4": {
+    "message": "Set filter",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Filters.tsx",
+        199
+      ]
+    ],
+    "translation": "Ustaw filtr"
   },
   "2gHjVM": {
     "message": "Set Password",
@@ -11116,11 +13945,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        65
+        73
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        77
+        85
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -11140,10 +13969,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        141
+        150
       ]
     ],
     "translation": "ustaw termin"
+  },
+  "9uhBXt": {
+    "message": "set the start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        162
+      ]
+    ],
+    "translation": "ustawił(a) datę rozpoczęcia"
   },
   "JjEJSy": {
     "message": "Set up your workspace",
@@ -11180,7 +14021,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        30
+        31
       ]
     ],
     "translation": "Ustawienia | Konto"
@@ -11269,6 +14110,46 @@
     ],
     "translation": "Skróty klawiaturowe"
   },
+  "H5GgxJ": {
+    "message": "Show empty values",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        577
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        927
+      ]
+    ],
+    "translation": "Pokaż puste"
+  },
+  "6lGV3K": {
+    "message": "Show less",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/CalendarView.tsx",
+        626
+      ]
+    ],
+    "translation": "Pokaż mniej"
+  },
+  "fMPkxb": {
+    "message": "Show more",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        216
+      ]
+    ],
+    "translation": "Pokaż więcej"
+  },
   "0XmVWH": {
     "message": "Show newest activity first",
     "placeholders": {},
@@ -11292,6 +14173,70 @@
       ]
     ],
     "translation": "Najpierw pokaż najstarszą aktywność"
+  },
+  "dhRDON": {
+    "message": "Show on card front",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        568
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        918
+      ]
+    ],
+    "translation": "Pokaż na przodzie karty"
+  },
+  "1jnGvW": {
+    "message": "Shown on card front",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        469
+      ]
+    ],
+    "translation": "Widoczne na karcie"
+  },
+  "TK5k-d": {
+    "message": "Shown only while the card field is empty. This is not a card value.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        686
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        975
+      ]
+    ],
+    "translation": "Wyświetlane tylko wtedy, gdy pole karty jest puste. To nie jest wartość karty."
+  },
+  "uWi2Q-": {
+    "message": "Sidebar",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        83
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        563
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        913
+      ]
+    ],
+    "translation": "Panel boczny"
   },
   "5lWFkC": {
     "message": "Sign in",
@@ -11464,6 +14409,18 @@
     "translation": "Proste, wizualne zarządzanie zadaniami, które po prostu działa. Przeciągaj i upuszczaj karty, współpracuj z zespołem i osiągaj więcej.",
     "obsolete": true
   },
+  "Cj2Gtd": {
+    "message": "Size",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        232
+      ]
+    ],
+    "translation": "Rozmiar"
+  },
   "zEcnBA": {
     "message": "SLA",
     "placeholders": {},
@@ -11531,7 +14488,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        329
+        381
       ]
     ],
     "translation": "Nie udało się przesłać niektórych załączników"
@@ -11648,6 +14605,26 @@
     "translation": "Rozpocznij 14-dniowy bezpłatny okres próbny",
     "obsolete": true
   },
+  "WAjFYI": {
+    "message": "Start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        680
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        450
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        467
+      ]
+    ],
+    "translation": "Data rozpoczęcia"
+  },
   "4-JaWo": {
     "message": "Start free trial",
     "placeholders": {},
@@ -11681,6 +14658,18 @@
     ],
     "translation": "Zacznij za darmo. Rozwijaj się wraz z zespołem. Bez ukrytych opłat, bez umów."
   },
+  "UBj8RW": {
+    "message": "Start timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        468
+      ]
+    ],
+    "translation": "Uruchom stoper"
+  },
   "lUlbS2": {
     "message": "Start your 14-day free trial, cancel anytime.",
     "placeholders": {},
@@ -11693,6 +14682,34 @@
     ],
     "translation": "Rozpocznij 14-dniowy bezpłatny okres próbny, anuluj w dowolnym momencie."
   },
+  "IzcP-r": {
+    "message": "Starting this timer will stop the timer on “{0}” and save its elapsed time.",
+    "placeholders": {
+      "0": [
+        "timer.card.title"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        483
+      ]
+    ],
+    "translation": "Uruchomienie tego stopera zatrzyma stoper na karcie „{0}” i zapisze zmierzony czas."
+  },
+  "Gwsani": {
+    "message": "Starting this timer will stop the timer on the inaccessible card and save its elapsed time.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        482
+      ]
+    ],
+    "translation": "Uruchomienie tego stopera zatrzyma stoper na niedostępnej karcie i zapisze zmierzony czas."
+  },
   "uAQUqI": {
     "message": "Status",
     "placeholders": {},
@@ -11704,6 +14721,42 @@
       ]
     ],
     "translation": "Status"
+  },
+  "ygCKqB": {
+    "message": "Stop",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        326
+      ]
+    ],
+    "translation": "Zatrzymaj"
+  },
+  "hQk1gv": {
+    "message": "Stop and start",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        504
+      ]
+    ],
+    "translation": "Zatrzymaj i uruchom"
+  },
+  "A_Wt3l": {
+    "message": "Subdued",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CardCoverDisplaySelector.tsx",
+        13
+      ]
+    ],
+    "translation": "Przygaszone"
   },
   "hQRttt": {
     "message": "Submit",
@@ -11898,11 +14951,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        841
+        1019
       ],
       [
         "src/views/board/index.tsx",
-        878
+        1061
       ]
     ],
     "translation": "Szablon"
@@ -11962,7 +15015,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        121
+        124
       ]
     ],
     "translation": "Adres URL szablonu skopiowany do schowka"
@@ -12075,6 +15128,18 @@
     ],
     "translation": "Referencje"
   },
+  "xeiujy": {
+    "message": "Text",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        55
+      ]
+    ],
+    "translation": "Tekst"
+  },
   "nhMhRr": {
     "message": "Thank you for your feedback!",
     "placeholders": {},
@@ -12107,7 +15172,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        65
+        68
       ]
     ],
     "translation": "Tablica została zarchiwizowana."
@@ -12135,7 +15200,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        66
+        69
       ]
     ],
     "translation": "Tablica została przywrócona z archiwum."
@@ -12180,7 +15245,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        958
+        1152
       ]
     ],
     "translation": "Karta znajduje się teraz na liście {listName}."
@@ -12199,7 +15264,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        330
+        382
       ]
     ],
     "translation": "Karta została utworzona, ale nie udało się przesłać {failedCount} z {0} załączników."
@@ -12281,6 +15346,18 @@
       ]
     ],
     "translation": "Strona, której szukasz, nie istnieje lub została przeniesiona."
+  },
+  "t24lpS": {
+    "message": "The start date must not be after the end date.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        311
+      ]
+    ],
+    "translation": "Data początkowa nie może być późniejsza niż data końcowa."
   },
   "fQCrjt": {
     "message": "The visibility of your board has been set to {0}.",
@@ -12374,6 +15451,18 @@
     ],
     "translation": "Ten klucz API zostanie wyświetlony tylko raz. Zapisz go w bezpiecznym miejscu."
   },
+  "GShyvJ": {
+    "message": "This board has no custom fields yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        1075
+      ]
+    ],
+    "translation": "Ta tablica nie ma jeszcze pól niestandardowych."
+  },
   "l4asa1": {
     "message": "This board is private or does not exist",
     "placeholders": {},
@@ -12381,7 +15470,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        181
+        208
       ]
     ],
     "translation": "Ta tablica jest prywatna lub nie istnieje"
@@ -12405,7 +15494,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        423
+        467
       ]
     ],
     "translation": "Ta karta jest zarchiwizowana."
@@ -12422,6 +15511,22 @@
     ],
     "translation": "Ten link z zaproszeniem jest nieprawidłowy lub wygasł."
   },
+  "io2CUl": {
+    "message": "This local time does not exist on that date. The reminder will be sent at {resolvedLocalTime}.",
+    "placeholders": {
+      "resolvedLocalTime": [
+        "resolvedLocalTime"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        167
+      ]
+    ],
+    "translation": "Ta lokalna godzina nie istnieje w tym dniu. Przypomnienie zostanie wysłane o {resolvedLocalTime}."
+  },
   "vlxQFL": {
     "message": "This member's permissions have been reset to their role defaults.",
     "placeholders": {},
@@ -12433,6 +15538,18 @@
       ]
     ],
     "translation": "Uprawnienia tego członka zostały zresetowane do domyślnych dla jego roli."
+  },
+  "oW3yYY": {
+    "message": "This month",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        13
+      ]
+    ],
+    "translation": "Ten miesiąc"
   },
   "ROcqIU": {
     "message": "This password reset link is invalid or has expired.",
@@ -12449,6 +15566,18 @@
       ]
     ],
     "translation": "Ten link do resetowania hasła jest nieprawidłowy lub wygasł."
+  },
+  "jkA2we": {
+    "message": "This quarter",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        15
+      ]
+    ],
+    "translation": "Ten kwartał"
   },
   "HQVm6e": {
     "message": "This URL has already been taken",
@@ -12473,6 +15602,18 @@
       ]
     ],
     "translation": "Ten adres URL jest zarezerwowany"
+  },
+  "yByRxz": {
+    "message": "This week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        10
+      ]
+    ],
+    "translation": "Ten tydzień"
   },
   "OAYToL": {
     "message": "This will remove all custom member permissions in this workspace. Members will inherit permissions only from their roles.",
@@ -12558,6 +15699,18 @@
     ],
     "translation": "Ta nazwa użytkownika workspace jest już zajęta"
   },
+  "xYHlfW": {
+    "message": "This year",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        17
+      ]
+    ],
+    "translation": "Ten rok"
+  },
   "pEb95p": {
     "message": "Ticket ID copied to clipboard",
     "placeholders": {},
@@ -12574,6 +15727,158 @@
     ],
     "translation": "ID zgłoszenia skopiowane do schowka"
   },
+  "LhMjLm": {
+    "message": "Time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DateSelector.tsx",
+        248
+      ],
+      [
+        "src/components/DateSelector.tsx",
+        252
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        476
+      ],
+      [
+        "src/views/board/index.tsx",
+        1081
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeEntryForm.tsx",
+        128
+      ]
+    ],
+    "translation": "Czas"
+  },
+  "Ebh8y_": {
+    "message": "Time entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        394
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        630
+      ]
+    ],
+    "translation": "Wpisy czasu"
+  },
+  "5YFXV7": {
+    "message": "Time report",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        175
+      ]
+    ],
+    "translation": "Raport czasu"
+  },
+  "SMjp8F": {
+    "message": "Time tracking",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/permission-category-label.ts",
+        22
+      ],
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        217
+      ],
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        67
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        392
+      ]
+    ],
+    "translation": "Rejestrowanie czasu"
+  },
+  "EMqDFj": {
+    "message": "Time tracking has been disabled. Existing history is preserved.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        49
+      ]
+    ],
+    "translation": "Rejestrowanie czasu zostało wyłączone. Istniejąca historia została zachowana."
+  },
+  "Vvl2CI": {
+    "message": "Time tracking is now available on this board.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        48
+      ]
+    ],
+    "translation": "Rejestrowanie czasu jest teraz dostępne na tej tablicy."
+  },
+  "zHHNK3": {
+    "message": "Time tracking updated",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        46
+      ]
+    ],
+    "translation": "Zaktualizowano rejestrowanie czasu"
+  },
+  "Mz2JN2": {
+    "message": "Time zone",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelect.tsx",
+        150
+      ]
+    ],
+    "translation": "Strefa czasowa"
+  },
+  "obwKN-": {
+    "message": "Timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        522
+      ]
+    ],
+    "translation": "Stoper"
+  },
+  "dMbLQM": {
+    "message": "Timer on an inaccessible card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        305
+      ]
+    ],
+    "translation": "Stoper na niedostępnej karcie"
+  },
   "MHrjPM": {
     "message": "Title",
     "placeholders": {},
@@ -12585,7 +15890,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        200
+        220
       ]
     ],
     "translation": "Tytuł"
@@ -12602,6 +15907,26 @@
     ],
     "translation": "Tytuł (opcjonalnie)",
     "obsolete": true
+  },
+  "_jQctM": {
+    "message": "To",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        274
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        276
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        223
+      ]
+    ],
+    "translation": "Do"
   },
   "Se_UIp": {
     "message": "To Do",
@@ -12625,8 +15950,12 @@
     "comments": [],
     "origin": [
       [
+        "src/utils/timeTrackingLabels.ts",
+        8
+      ],
+      [
         "src/views/board/components/CalendarView.tsx",
-        322
+        454
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -12670,6 +15999,18 @@
       ]
     ],
     "translation": "Jutro"
+  },
+  "_kXBrK": {
+    "message": "Total time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        318
+      ]
+    ],
+    "translation": "Łączny czas"
   },
   "eEQyz-": {
     "message": "Track all card changes with detailed activity history.",
@@ -12749,7 +16090,7 @@
         170
       ]
     ],
-    "translation": ""
+    "translation": "Trello nie jest skonfigurowane w tej instancji. Administrator musi ustawić TRELLO_APP_API_KEY i TRELLO_APP_SECRET."
   },
   "HO-uOC": {
     "message": "Triaging",
@@ -12787,6 +16128,42 @@
     ],
     "translation": "Zaufany przez dynamiczne zespoły<0/>na całym świecie",
     "obsolete": true
+  },
+  "KDw4GX": {
+    "message": "Try again",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        453
+      ],
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        89
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        361
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        379
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        546
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        612
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        647
+      ]
+    ],
+    "translation": "Spróbuj ponownie"
   },
   "cga9uy": {
     "message": "Try Kan free",
@@ -12847,7 +16224,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        107
+        113
       ]
     ],
     "translation": "Nie można dodać elementu listy kontrolnej"
@@ -12871,7 +16248,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        251
+        295
       ]
     ],
     "translation": "Nie można dodać etykiety"
@@ -12887,6 +16264,30 @@
       ]
     ],
     "translation": "Nie można dodać członka"
+  },
+  "zvcXZs": {
+    "message": "Unable to add time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        162
+      ]
+    ],
+    "translation": "Nie udało się dodać czasu"
+  },
+  "887Wwx": {
+    "message": "Unable to clear custom field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        139
+      ]
+    ],
+    "translation": "Nie udało się wyczyścić pola niestandardowego"
   },
   "LeM5RY": {
     "message": "Unable to clear overrides",
@@ -12923,7 +16324,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        110
+        113
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -12935,11 +16336,11 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        47
+        49
       ],
       [
         "src/views/public/board/index.tsx",
-        92
+        108
       ]
     ],
     "translation": "Nie można skopiować linku"
@@ -12951,7 +16352,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        198
+        218
       ]
     ],
     "translation": "Nie można utworzyć karty"
@@ -12963,10 +16364,22 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        84
+        79
       ]
     ],
     "translation": "Nie można utworzyć listy kontrolnej"
+  },
+  "tMIe7G": {
+    "message": "Unable to create custom field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        818
+      ]
+    ],
+    "translation": "Nie udało się utworzyć pola niestandardowego"
   },
   "TztLaN": {
     "message": "Unable to create list",
@@ -13031,7 +16444,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        76
+        77
       ]
     ],
     "translation": "Nie można usunąć załącznika"
@@ -13067,7 +16480,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        109
+        149
       ]
     ],
     "translation": "Nie można usunąć elementu listy kontrolnej"
@@ -13084,6 +16497,18 @@
     ],
     "translation": "Nie można usunąć komentarza"
   },
+  "Q9E45Q": {
+    "message": "Unable to delete time entry",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        180
+      ]
+    ],
+    "translation": "Nie udało się usunąć wpisu czasu"
+  },
   "23nvb2": {
     "message": "Unable to delete webhook",
     "placeholders": {},
@@ -13095,6 +16520,18 @@
       ]
     ],
     "translation": "Nie można usunąć webhooka"
+  },
+  "4IUsF2": {
+    "message": "Unable to discard timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        201
+      ]
+    ],
+    "translation": "Nie udało się odrzucić stopera"
   },
   "Oo4E6p": {
     "message": "Unable to duplicate card",
@@ -13115,7 +16552,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        487
+        573
       ]
     ],
     "translation": "Nie udało się załadować aktywności"
@@ -13131,6 +16568,110 @@
       ]
     ],
     "translation": "Nie można załadować zarchiwizowanych kart."
+  },
+  "-juuJr": {
+    "message": "Unable to load custom fields",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        1056
+      ]
+    ],
+    "translation": "Nie udało się wczytać pól niestandardowych"
+  },
+  "IIaGLD": {
+    "message": "Unable to load members.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        535
+      ]
+    ],
+    "translation": "Nie udało się wczytać członków."
+  },
+  "ZvZ7_B": {
+    "message": "Unable to load more time entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        116
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        290
+      ]
+    ],
+    "translation": "Nie udało się wczytać kolejnych wpisów czasu"
+  },
+  "vsYAKj": {
+    "message": "Unable to load the active timer.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        354
+      ]
+    ],
+    "translation": "Nie udało się wczytać aktywnego stopera."
+  },
+  "ka1erB": {
+    "message": "Unable to load the time report.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        440
+      ]
+    ],
+    "translation": "Nie udało się wczytać raportu czasu."
+  },
+  "EK8TGG": {
+    "message": "Unable to load time entries.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        605
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        638
+      ]
+    ],
+    "translation": "Nie udało się wczytać wpisów czasu."
+  },
+  "ZfaaiP": {
+    "message": "Unable to load time tracking settings.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        86
+      ]
+    ],
+    "translation": "Nie udało się wczytać ustawień rejestrowania czasu."
+  },
+  "563CZw": {
+    "message": "Unable to load time tracking.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        372
+      ]
+    ],
+    "translation": "Nie udało się wczytać rejestrowania czasu."
   },
   "d196_6": {
     "message": "Unable to move board",
@@ -13180,7 +16721,7 @@
     "origin": [
       [
         "src/views/card/components/Checklists.tsx",
-        96
+        93
       ]
     ],
     "translation": "Nie można zmienić kolejności elementu listy kontrolnej"
@@ -13221,6 +16762,30 @@
     ],
     "translation": "Nie można rozpocząć procesu płatności"
   },
+  "VyfeA-": {
+    "message": "Unable to start timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        189
+      ]
+    ],
+    "translation": "Nie udało się uruchomić stopera"
+  },
+  "Je4xFx": {
+    "message": "Unable to stop timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        195
+      ]
+    ],
+    "translation": "Nie udało się zatrzymać stopera"
+  },
   "KNK33q": {
     "message": "Unable to test webhook",
     "placeholders": {},
@@ -13244,10 +16809,22 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        84
+        87
       ]
     ],
     "translation": "Nie można zaktualizować tablicy"
+  },
+  "wBhT2m": {
+    "message": "Unable to update board background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        82
+      ]
+    ],
+    "translation": "Nie udało się zaktualizować tła tablicy"
   },
   "XpcjLO": {
     "message": "Unable to update board URL",
@@ -13284,18 +16861,30 @@
       ],
       [
         "src/views/board/index.tsx",
-        376
+        522
       ],
       [
         "src/views/board/useCardQuickActions.ts",
-        48
+        49
       ],
       [
         "src/views/card/index.tsx",
-        237
+        281
       ]
     ],
     "translation": "Nie można zaktualizować karty"
+  },
+  "PNvbHM": {
+    "message": "Unable to update card cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        100
+      ]
+    ],
+    "translation": "Nie udało się zaktualizować okładki karty"
   },
   "DtXlZq": {
     "message": "Unable to update checklist",
@@ -13316,7 +16905,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        79
+        119
       ]
     ],
     "translation": "Nie można zaktualizować elementu listy kontrolnej"
@@ -13333,6 +16922,50 @@
     ],
     "translation": "Nie można zaktualizować komentarza"
   },
+  "d76KIX": {
+    "message": "Unable to update custom field",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/custom-fields/custom-fields.tsx",
+        115
+      ]
+    ],
+    "translation": "Nie udało się zaktualizować pola niestandardowego"
+  },
+  "ecMXs-": {
+    "message": "Unable to update custom fields",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        388
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        399
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-manager.tsx",
+        410
+      ]
+    ],
+    "translation": "Nie udało się zaktualizować pól niestandardowych"
+  },
+  "_YgeAA": {
+    "message": "Unable to update dates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        188
+      ]
+    ],
+    "translation": "Nie udało się zaktualizować dat"
+  },
   "C56tim": {
     "message": "Unable to update due date",
     "placeholders": {},
@@ -13343,7 +16976,24 @@
         78
       ]
     ],
-    "translation": "Nie można zaktualizować terminu"
+    "translation": "Nie można zaktualizować terminu",
+    "obsolete": true
+  },
+  "DQegn7": {
+    "message": "Unable to update filters",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        160
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        176
+      ]
+    ],
+    "translation": "Nie udało się zaktualizować filtrów"
   },
   "delOXn": {
     "message": "Unable to update labels",
@@ -13364,7 +17014,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        311
+        457
       ],
       [
         "src/views/card/components/ListSelector.tsx",
@@ -13417,6 +17067,30 @@
     ],
     "translation": "Nie można zaktualizować roli"
   },
+  "cdvzpG": {
+    "message": "Unable to update time entry",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        171
+      ]
+    ],
+    "translation": "Nie udało się zaktualizować wpisu czasu"
+  },
+  "MKM8bX": {
+    "message": "Unable to update time tracking",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        55
+      ]
+    ],
+    "translation": "Nie udało się zaktualizować rejestrowania czasu"
+  },
   "V1o9Jo": {
     "message": "Unable to update webhook",
     "placeholders": {},
@@ -13436,7 +17110,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        431
+        475
       ]
     ],
     "translation": "Przywróć z archiwum"
@@ -13448,7 +17122,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        228
       ]
     ],
     "translation": "Przywróć tablicę z archiwum"
@@ -13464,10 +17138,22 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        164
+        165
       ]
     ],
     "translation": "Przywróć kartę z archiwum"
+  },
+  "x0vUTB": {
+    "message": "Unarchive this board before enabling time tracking.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        130
+      ]
+    ],
+    "translation": "Przywróć tę tablicę z archiwum przed włączeniem rejestrowania czasu."
   },
   "h6YW4A": {
     "message": "unarchived the card",
@@ -13476,10 +17162,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        145
+        167
       ]
     ],
     "translation": "przywrócił(a) kartę z archiwum"
+  },
+  "KfagfW": {
+    "message": "Unassign",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemAssignee.tsx",
+        131
+      ]
+    ],
+    "translation": "Usuń przypisanie"
   },
   "E8zYtd": {
     "message": "unassigned <0>{0}</0> from the card",
@@ -13492,10 +17190,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        184
+        206
       ]
     ],
     "translation": "<0>{0}</0> został(a) odpięty(a) od karty"
+  },
+  "1THFKO": {
+    "message": "unassigned a checklist item",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        157
+      ]
+    ],
+    "translation": "usunął przypisanie elementu listy kontrolnej"
   },
   "hAMddS": {
     "message": "unassigned themselves from the card",
@@ -13504,10 +17214,62 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        181
+        203
       ]
     ],
     "translation": "Użytkownik odpiął się od karty"
+  },
+  "SBMyw7": {
+    "message": "Unavailable card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        370
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        492
+      ]
+    ],
+    "translation": "Niedostępna karta"
+  },
+  "aGbZ2d": {
+    "message": "Unavailable member",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        368
+      ],
+      [
+        "src/views/board/components/TimeTrackingReportModal.tsx",
+        488
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        562
+      ],
+      [
+        "src/views/card/components/TimeTracking/TimeTrackingCardSection.tsx",
+        667
+      ]
+    ],
+    "translation": "Niedostępny członek"
+  },
+  "BA-tL2": {
+    "message": "Unchecked or not set",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/Filters.tsx",
+        256
+      ]
+    ],
+    "translation": "Niezaznaczone lub nieustawione"
   },
   "9Xigls": {
     "message": "Under Review",
@@ -13720,6 +17482,18 @@
     "translation": "Anuluj subskrypcję",
     "obsolete": true
   },
+  "8a8jKE": {
+    "message": "Unsupported image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        108
+      ]
+    ],
+    "translation": "Nieobsługiwany obraz"
+  },
   "EkH9pt": {
     "message": "Update",
     "placeholders": {},
@@ -13767,10 +17541,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        135
+        144
       ]
     ],
     "translation": "zaktualizowano element listy kontrolnej"
+  },
+  "FoRIo4": {
+    "message": "updated a checklist item due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        154
+      ]
+    ],
+    "translation": "zmienił termin elementu listy kontrolnej"
   },
   "tGwwnq": {
     "message": "updated the description",
@@ -13779,7 +17565,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        125
+        134
       ]
     ],
     "translation": "zaktualizowano opis"
@@ -13791,10 +17577,38 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        142
+        151
       ]
     ],
     "translation": "zaktualizowano termin"
+  },
+  "-eysZF": {
+    "message": "updated the recurrence schedule",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        160
+      ],
+      [
+        "src/views/card/components/ActivityList.tsx",
+        333
+      ]
+    ],
+    "translation": "zaktualizował(a) harmonogram powtarzania"
+  },
+  "pA21lt": {
+    "message": "updated the start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        163
+      ]
+    ],
+    "translation": "zmienił(a) datę rozpoczęcia"
   },
   "V3MPSQ": {
     "message": "updated the title",
@@ -13803,7 +17617,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        124
+        133
       ]
     ],
     "translation": "zaktualizowano tytuł"
@@ -13819,7 +17633,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        153
+        175
       ]
     ],
     "translation": "zaktualizowano tytuł na <0>{0}</0>"
@@ -13831,7 +17645,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        564
+        847
       ],
       [
         "src/views/members/index.tsx",
@@ -13882,17 +17696,69 @@
     ],
     "translation": "Ulepsz swój plan"
   },
+  "Qa4Uz-": {
+    "message": "Upload an image or attach one to this card.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        315
+      ]
+    ],
+    "translation": "Prześlij obraz lub dołącz go do tej karty."
+  },
   "b3Thhd": {
     "message": "Upload failed",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        136
+      ],
+      [
         "src/views/card/components/AttachmentUpload.tsx",
-        44
+        35
+      ],
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        151
       ]
     ],
     "translation": "Przesyłanie nie powiodło się"
+  },
+  "6MxxvO": {
+    "message": "Upload image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        218
+      ],
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        333
+      ]
+    ],
+    "translation": "Prześlij obraz"
+  },
+  "gANddk": {
+    "message": "Uploading…",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardBackgroundForm.tsx",
+        218
+      ],
+      [
+        "src/views/card/components/CardCoverSelector.tsx",
+        333
+      ]
+    ],
+    "translation": "Przesyłanie…"
   },
   "BBUDfW": {
     "message": "Urgent",
@@ -14038,6 +17904,22 @@
     ],
     "translation": "Użytkownik jest już członkiem tego workspace"
   },
+  "wMHvYH": {
+    "message": "Value",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        253
+      ],
+      [
+        "src/views/board/components/custom-fields/custom-field-filter-panel.tsx",
+        256
+      ]
+    ],
+    "translation": "Wartość"
+  },
   "vSJd18": {
     "message": "Video",
     "placeholders": {},
@@ -14094,7 +17976,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        150
+        176
       ]
     ],
     "translation": "Tylko podgląd"
@@ -14119,7 +18001,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        184
+        211
       ]
     ],
     "translation": "Zobacz przestrzeń roboczą"
@@ -14360,6 +18242,18 @@
     ],
     "translation": "Webhooki"
   },
+  "zx4BuL": {
+    "message": "Week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/CalendarView.tsx",
+        433
+      ]
+    ],
+    "translation": "Tydzień"
+  },
   "xLTZVf": {
     "message": "Week start day",
     "placeholders": {},
@@ -14375,6 +18269,46 @@
       ]
     ],
     "translation": "Pierwszy dzień tygodnia"
+  },
+  "bbWQS2": {
+    "message": "Weekdays",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        771
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        358
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        499
+      ]
+    ],
+    "translation": "Dni robocze"
+  },
+  "4XSc4l": {
+    "message": "Weekly",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        772
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        360
+      ],
+      [
+        "src/views/card/components/DueDateSelector.tsx",
+        500
+      ]
+    ],
+    "translation": "Co tydzień"
   },
   "9eF5oV": {
     "message": "Welcome back",
@@ -14510,11 +18444,11 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        122
+        141
       ],
       [
         "src/views/public/boards/index.tsx",
-        77
+        93
       ]
     ],
     "translation": "Przestrzeń robocza"
@@ -14830,6 +18764,18 @@
     "translation": "Tak, oferujemy wiecznie darmowy plan do użytku indywidualnego. Bez ograniczeń, bez paywalla, bez limitów.",
     "obsolete": true
   },
+  "y_0uwd": {
+    "message": "Yesterday",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/timeTrackingLabels.ts",
+        9
+      ]
+    ],
+    "translation": "Wczoraj"
+  },
   "RtlIYB": {
     "message": "You are about to change your password.",
     "placeholders": {},
@@ -14837,7 +18783,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        68
+        76
       ]
     ],
     "translation": "Zaraz zmienisz swoje hasło."
@@ -14933,15 +18879,15 @@
       ],
       [
         "src/views/board/index.tsx",
-        912
+        1106
       ],
       [
         "src/views/board/index.tsx",
-        1012
+        1210
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
-        118
+        122
       ],
       [
         "src/views/boards/index.tsx",
@@ -14953,6 +18899,18 @@
       ]
     ],
     "translation": "Nie masz uprawnień"
+  },
+  "rfdrJY": {
+    "message": "You don't have permission to change this setting.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TimeTrackingSettingsForm.tsx",
+        136
+      ]
+    ],
+    "translation": "Nie masz uprawnień do zmiany tego ustawienia."
   },
   "p_hk9N": {
     "message": "You have been logged in successfully.",
@@ -15087,7 +19045,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        261
+        264
       ]
     ],
     "translation": "Twoje konto ma już ustawione hasło. Możesz je zmienić w ustawieniach konta."
@@ -15147,7 +19105,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentUpload.tsx",
-        39
+        30
       ]
     ],
     "translation": "Twój plik został pomyślnie przesłany."

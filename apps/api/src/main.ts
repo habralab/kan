@@ -50,7 +50,9 @@ async function bootstrap() {
   await app.startAllMicroservices();
 
   const port = process.env.API_PORT ?? 4000;
-  await app.listen(port);
+  const host = process.env.API_HOST;
+  if (host) await app.listen(port, host);
+  else await app.listen(port);
   createLogger("api").info({ port }, "API server running");
 }
 

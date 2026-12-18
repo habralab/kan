@@ -40,6 +40,7 @@ services:
       - DISABLE_REALTIME_UPDATES=${DISABLE_REALTIME_UPDATES}
       - WEBHOOK_ALLOW_PRIVATE_IPS=${WEBHOOK_ALLOW_PRIVATE_IPS}
       - KAN_API_URL=${KAN_API_URL}
+      - API_HOST=${API_HOST}
 
       # Logging (optional - debug, info, warn, error; defaults to debug in dev, info in prod)
       - LOG_LEVEL=${LOG_LEVEL}

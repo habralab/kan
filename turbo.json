@@ -131,6 +131,7 @@
     "SUBSCRIBER_API_URL",
     "SUBSCRIBER_API_KEY",
     "PORT",
+    "API_HOST",
     "API_PORT",
     "CORS_ORIGIN",
     "NEXT_PUBLIC_BASE_URL",

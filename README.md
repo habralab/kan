@@ -119,6 +119,7 @@ At minimum, you'll need:
 
 | Variable               | Description                   | Example                                  |
 | ----------------------- | ------------------------------ | ----------------------------------------- |
+| `API_HOST` | Optional Nest API bind address. Set to `127.0.0.1` for a native deployment with a local web proxy. |
 | `POSTGRES_URL`          | PostgreSQL connection URL      | `postgres://kan:pass@postgres:5432/kan_db`  |
 | `NEXT_PUBLIC_BASE_URL`  | Base URL of your installation  | `http://localhost:3000`                   |
 | `BETTER_AUTH_SECRET`    | Auth encryption secret         | Random 32+ char string                    |

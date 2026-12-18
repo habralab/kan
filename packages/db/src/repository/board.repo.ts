@@ -237,14 +237,12 @@ async function cardPublicIdsMatchingLabelsOrMembers(
     .where(
       and(
         isNull(cards.deletedAt),
-        or(
-          filters.labels.length > 0
-            ? inArray(labels.publicId, filters.labels)
-            : undefined,
-          filters.members.length > 0
-            ? inArray(workspaceMembers.publicId, filters.members)
-            : undefined,
-        ),
+        filters.labels.length > 0
+          ? inArray(labels.publicId, filters.labels)
+          : undefined,
+        filters.members.length > 0
+          ? inArray(workspaceMembers.publicId, filters.members)
+          : undefined,
       ),
     );
 

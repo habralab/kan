@@ -55,6 +55,7 @@ import {
 import MemberSelector from "./components/MemberSelector";
 import { NewChecklistForm } from "./components/NewChecklistForm";
 import NewCommentForm from "./components/NewCommentForm";
+import { TimeTrackingCardSectionLoader } from "./components/TimeTracking/TimeTrackingCardSectionLoader";
 
 interface FormValues {
   cardId: string;
@@ -507,6 +508,13 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                       </div>
                     </form>
                   </div>
+                  {!isTemplate && boardId && (
+                    <TimeTrackingCardSectionLoader
+                      key={cardId}
+                      cardPublicId={cardId}
+                      boardPublicId={boardId}
+                    />
+                  )}
                   <Checklists
                     checklists={card.checklists}
                     cardPublicId={cardId}

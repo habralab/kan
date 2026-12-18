@@ -5,6 +5,7 @@ import type {
   DragStartEvent,
   UniqueIdentifier,
 } from "@dnd-kit/core";
+import dynamic from "next/dynamic";
 import { useParams } from "next/navigation";
 import { useRouter } from "next/router";
 import {
@@ -27,6 +28,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useForm } from "react-hook-form";
 import {
+  HiOutlineClock,
   HiOutlinePlusSmall,
   HiOutlineRectangleStack,
   HiOutlineSquare3Stack3D,
@@ -34,6 +36,9 @@ import {
 
 import {
   useGetBoard,
+  useTimeTrackingGetActiveTimer,
+  useTimeTrackingGetBoardCardTotals,
+  useTimeTrackingGetSettings,
   useUpdateBoard,
   useUpdateList,
 } from "@kan/api-client/hooks";
@@ -65,6 +70,7 @@ import { getApiErrorStatus } from "~/utils/apiError";
 import { useBoardCache } from "~/utils/boardCache";
 import { updateCardFromInput } from "~/utils/cardMutations";
 import { formatToArray, isPlaceholderPublicId } from "~/utils/helpers";
+import { useTimeTrackingChanges } from "~/utils/timeTrackingQueries";
 import { BoardLabelsModal } from "~/views/boards/components/BoardLabels";
 import { DeleteCardConfirmation } from "~/views/card/components/DeleteCardConfirmation";
 import { findCardInList } from "./boardUpdates";
@@ -88,6 +94,17 @@ import VisibilityButton from "./components/VisibilityButton";
 import { createBoardCollisionDetection } from "./dnd/collision";
 import { selectResolvedBoard } from "./resolveBoard";
 import { useCardQuickActions } from "./useCardQuickActions";
+
+const TimeTrackingReportModal = dynamic(() =>
+  import("./components/TimeTrackingReportModal").then(
+    (module) => module.TimeTrackingReportModal,
+  ),
+);
+const TimeTrackingSettingsForm = dynamic(() =>
+  import("./components/TimeTrackingSettingsForm").then(
+    (module) => module.TimeTrackingSettingsForm,
+  ),
+);
 
 interface UpdateBoardInput {
   boardPublicId: string;
@@ -133,6 +150,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     canEditCard,
     canEditBoard,
     canCreateCard,
+    hasPermission,
   } = usePermissions();
 
   const boardId = params?.boardId
@@ -245,6 +263,48 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
       select: selectResolvedBoard,
     },
   });
+
+  const { data: timeTrackingSettings } = useTimeTrackingGetSettings(
+    boardId ?? "",
+    {
+      query: {
+        enabled: !!boardId && !isTemplate,
+        select: (result) => result.data,
+      },
+    },
+  );
+  const canViewTimeReport =
+    !isTemplate &&
+    !!boardId &&
+    timeTrackingSettings?.enabled === true &&
+    hasPermission("worklog:view");
+  const { data: timeTrackingCardTotals } = useTimeTrackingGetBoardCardTotals(
+    boardId ?? "",
+    { query: { enabled: canViewTimeReport, select: (result) => result.data } },
+  );
+  const { data: activeTimer } = useTimeTrackingGetActiveTimer({
+    query: { enabled: !isTemplate, select: (result) => result.data },
+  });
+  const timeTrackingTotalsByCard = useMemo(
+    () =>
+      new Map(
+        canViewTimeReport
+          ? timeTrackingCardTotals?.map((total) => [
+              total.cardPublicId,
+              total.totalSeconds,
+            ])
+          : undefined,
+      ),
+    [canViewTimeReport, timeTrackingCardTotals],
+  );
+  const runningCardPublicId =
+    !isTemplate &&
+    activeTimer &&
+    !activeTimer.inaccessible &&
+    activeTimer.board.publicId === boardId
+      ? activeTimer.card.publicId
+      : null;
+  useTimeTrackingChanges();
 
   useEffect(() => {
     if (router.isReady && boardId && !isQueryLoading) {
@@ -786,6 +846,26 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
           <MoveBoardForm boardPublicId={boardId ?? ""} />
         </Modal>
 
+        {!isTemplate &&
+          boardId &&
+          isOpen &&
+          modalContentType === "TIME_TRACKING_SETTINGS" && (
+            <Modal modalSize="sm" isVisible>
+              <TimeTrackingSettingsForm
+                key={boardId}
+                boardPublicId={boardId}
+                isArchived={boardData?.isArchived ?? false}
+              />
+            </Modal>
+          )}
+
+        {!isTemplate &&
+          boardId &&
+          isOpen &&
+          modalContentType === "TIME_TRACKING_REPORT" && (
+            <TimeTrackingReportModal key={boardId} boardPublicId={boardId} />
+          )}
+
         <Modal
           modalSize="sm"
           isVisible={isOpen && modalContentType === "CREATE_TEMPLATE"}
@@ -888,6 +968,16 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                   isLoading={!boardData}
                   isAdmin={workspace.role === "admin"}
                 />
+                {canViewTimeReport && (
+                  <Button
+                    iconLeft={<HiOutlineClock />}
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => openModal("TIME_TRACKING_REPORT")}
+                  >
+                    {t`Time`}
+                  </Button>
+                )}
                 {boardData && (
                   <>
                     <ViewToggle view={view} onChange={handleViewChange} />
@@ -1059,6 +1149,10 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                                 canEditCard={!!canEditCard}
                                 freezeHeight={dragCardsByList !== null}
                                 getCardHref={getCardHref}
+                                timeTrackingTotalsByCard={
+                                  timeTrackingTotalsByCard
+                                }
+                                runningCardPublicId={runningCardPublicId}
                               />
                             </List>
                           ))}
@@ -1079,6 +1173,12 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                               <CardPreview
                                 card={activeCard}
                                 cardPrefix={boardData.workspace.cardPrefix}
+                                timeTrackingTotalSeconds={timeTrackingTotalsByCard.get(
+                                  activeCard.publicId,
+                                )}
+                                isTimerRunning={
+                                  runningCardPublicId === activeCard.publicId
+                                }
                               />
                             </div>
                           ) : null}

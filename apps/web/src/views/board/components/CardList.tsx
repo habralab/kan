@@ -18,6 +18,8 @@ interface CardListProps {
   canEditCard: boolean;
   freezeHeight: boolean;
   getCardHref: (cardPublicId: string) => string;
+  timeTrackingTotalsByCard: ReadonlyMap<string, number>;
+  runningCardPublicId: string | null;
 }
 
 export default function CardList({
@@ -27,6 +29,8 @@ export default function CardList({
   canEditCard,
   freezeHeight,
   getCardHref,
+  timeTrackingTotalsByCard,
+  runningCardPublicId,
 }: CardListProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
@@ -88,6 +92,10 @@ export default function CardList({
               cardPrefix={cardPrefix}
               cardHref={getCardHref(card.publicId)}
               canEditCard={canEditCard}
+              timeTrackingTotalSeconds={timeTrackingTotalsByCard.get(
+                card.publicId,
+              )}
+              isTimerRunning={runningCardPublicId === card.publicId}
             />
           ))}
         </SortableContext>

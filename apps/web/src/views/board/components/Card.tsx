@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
+import { t } from "@lingui/core/macro";
 import { format, isBefore, isSameYear, startOfDay } from "date-fns";
 import { HiOutlinePaperClip } from "react-icons/hi";
 import {
   HiBars3BottomLeft,
   HiChatBubbleLeft,
   HiOutlineClock,
+  HiOutlinePlayCircle,
 } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
 
@@ -14,6 +16,7 @@ import CircularProgress from "~/components/CircularProgress";
 import LabelIcon from "~/components/LabelIcon";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { getAvatarUrl } from "~/utils/helpers";
+import { formatDuration } from "~/utils/timeTracking";
 
 const Card = ({
   title,
@@ -26,6 +29,8 @@ const Card = ({
   comments,
   attachments,
   dueDate: dueDateIso,
+  timeTrackingTotalSeconds,
+  isTimerRunning,
 }: {
   title: string;
   ticketNumber?: string | null;
@@ -58,6 +63,8 @@ const Card = ({
   comments: { publicId: string }[];
   attachments: { publicId: string }[];
   dueDate?: string | null;
+  timeTrackingTotalSeconds?: number;
+  isTimerRunning?: boolean;
 }) => {
   const { dateLocale } = useLocalisation();
   const dueDate = dueDateIso ? new Date(dueDateIso) : null;
@@ -102,7 +109,9 @@ const Card = ({
       cardSummary.hasDescription ||
       cardSummary.hasComments ||
       hasDueDate ||
-      cardSummary.attachmentCount > 0 ? (
+      cardSummary.attachmentCount > 0 ||
+      timeTrackingTotalSeconds ||
+      isTimerRunning ? (
         <div className="mt-2 flex flex-col justify-end">
           <div className="space-x-0.5">
             {labels.map((label, index) => (
@@ -145,6 +154,20 @@ const Card = ({
               {cardSummary.attachmentCount > 0 && (
                 <div className="flex items-center gap-1 text-light-800 dark:text-dark-800">
                   <HiOutlinePaperClip className="h-4 w-4" />
+                </div>
+              )}
+              {timeTrackingTotalSeconds ? (
+                <div className="flex items-center gap-1 text-light-800 dark:text-dark-800">
+                  <HiOutlineClock className="h-4 w-4" />
+                  <span className="text-[11px]">
+                    {formatDuration(timeTrackingTotalSeconds)}
+                  </span>
+                </div>
+              ) : null}
+              {isTimerRunning && (
+                <div className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
+                  <HiOutlinePlayCircle className="h-4 w-4" />
+                  <span className="text-[11px]">{t`Running`}</span>
                 </div>
               )}
             </div>

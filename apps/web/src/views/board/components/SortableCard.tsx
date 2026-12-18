@@ -12,6 +12,8 @@ interface SortableCardProps {
   cardPrefix: string;
   cardHref: string;
   canEditCard: boolean;
+  timeTrackingTotalSeconds?: number;
+  isTimerRunning: boolean;
 }
 
 export default function SortableCard({
@@ -20,6 +22,8 @@ export default function SortableCard({
   cardPrefix,
   cardHref,
   canEditCard,
+  timeTrackingTotalSeconds,
+  isTimerRunning,
 }: SortableCardProps) {
   const isPlaceholder = card.publicId.startsWith("PLACEHOLDER");
 
@@ -62,7 +66,12 @@ export default function SortableCard({
       {...attributes}
       {...listeners}
     >
-      <CardPreview card={card} cardPrefix={cardPrefix} />
+      <CardPreview
+        card={card}
+        cardPrefix={cardPrefix}
+        timeTrackingTotalSeconds={timeTrackingTotalSeconds}
+        isTimerRunning={isTimerRunning}
+      />
     </Link>
   );
 }

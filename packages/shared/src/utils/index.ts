@@ -5,6 +5,7 @@ export * from "./subscriptions";
 export * from "./workspacePlans";
 export * from "./dueDateFilters";
 export * from "./s3";
+export * from "./attachment-read";
 export * from "./mentions";
 export * from "./sanitize";
 

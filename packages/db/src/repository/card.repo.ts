@@ -31,7 +31,14 @@ import {
 } from "@kan/db/schema";
 import { generateUID } from "@kan/shared/utils";
 
+import type { CustomFieldValueInput } from "./custom-field.repo";
 import type { DbTransaction, Siblings, Slot } from "./position";
+import {
+  applyInitialCardValues,
+  copyActiveCardValues,
+  CustomFieldRepositoryError,
+  moveCardValuesToBoard,
+} from "./custom-field.repo";
 import { afterCursor, toPage } from "./pagination";
 import { neighbours as siblingNeighbours } from "./position";
 
@@ -74,9 +81,34 @@ export const create = async (
     workspaceId: number;
     position: "start" | "end" | Slot;
     dueDate?: Date | null;
+    customFieldValues?: {
+      fieldPublicId: string;
+      value: CustomFieldValueInput | null;
+    }[];
+    copyCustomFieldsFrom?: { cardPublicId: string; boardId: number };
   },
 ) => {
   return db.transaction(async (tx) => {
+    if (cardInput.copyCustomFieldsFrom) {
+      // Match the card-before-list lock order used by card moves. Verify the
+      // source still belongs to the board that the caller authorized.
+      const [source] = await tx
+        .select({ id: cards.id })
+        .from(cards)
+        .innerJoin(lists, eq(cards.listId, lists.id))
+        .where(
+          and(
+            eq(cards.publicId, cardInput.copyCustomFieldsFrom.cardPublicId),
+            eq(lists.boardId, cardInput.copyCustomFieldsFrom.boardId),
+            isNull(cards.deletedAt),
+            isNull(lists.deletedAt),
+          ),
+        )
+        .limit(1)
+        .for("share", { of: cards });
+      if (!source) throw new CustomFieldRepositoryError("CARD_NOT_FOUND");
+    }
+
     const slot =
       cardInput.position === "start"
         ? { index: 0 }
@@ -125,6 +157,20 @@ export const create = async (
       type: "card.created",
       createdBy: cardInput.createdBy,
     });
+
+    if (cardInput.copyCustomFieldsFrom) {
+      await copyActiveCardValues(tx, {
+        sourceCardPublicId: cardInput.copyCustomFieldsFrom.cardPublicId,
+        targetCardId: result[0].id,
+        actorUserId: cardInput.createdBy,
+      });
+    } else {
+      await applyInitialCardValues(tx, {
+        cardId: result[0].id,
+        actorUserId: cardInput.createdBy,
+        values: cardInput.customFieldValues ?? [],
+      });
+    }
 
     return result[0];
   });
@@ -669,6 +715,7 @@ export const reorder = async (
     slot: Slot;
     cardId: number;
     updates?: CardFieldUpdates;
+    actorUserId?: string;
   },
 ) => {
   return db.transaction(async (tx) => {
@@ -684,6 +731,7 @@ export const reorder = async (
 
     const listId = args.newListId ?? card.listId;
 
+    let targetBoardId: number | undefined;
     if (args.newListId !== undefined) {
       const moveLists = await tx
         .select({
@@ -715,7 +763,19 @@ export const reorder = async (
           .limit(1);
 
         if (blocker) throw new CardMoveBlockedByTimeTrackingError();
+        targetBoardId = target.boardId;
       }
+    }
+
+    const position = generateKeyBetween(
+      ...(await neighbours(tx, listId, args.slot, card.id)),
+    );
+    if (targetBoardId !== undefined) {
+      await moveCardValuesToBoard(tx, {
+        cardId: card.id,
+        targetBoardId,
+        actorUserId: args.actorUserId ?? null,
+      });
     }
 
     await tx
@@ -724,9 +784,7 @@ export const reorder = async (
         ...args.updates,
         ...(args.updates && { updatedAt: new Date() }),
         listId,
-        position: generateKeyBetween(
-          ...(await neighbours(tx, listId, args.slot, card.id)),
-        ),
+        position,
       })
       .where(eq(cards.id, card.id));
 

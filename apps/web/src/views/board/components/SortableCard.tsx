@@ -4,6 +4,7 @@ import { CSS } from "@dnd-kit/utilities";
 
 import type { CardDragData } from "../dnd/types";
 import type { BoardCard } from "../types";
+import type { BoardDetail } from "~/utils/boardCache";
 import CardPreview from "./CardPreview";
 
 interface SortableCardProps {
@@ -14,6 +15,7 @@ interface SortableCardProps {
   canEditCard: boolean;
   timeTrackingTotalSeconds?: number;
   isTimerRunning: boolean;
+  customFields: BoardDetail["customFields"];
 }
 
 export default function SortableCard({
@@ -24,6 +26,7 @@ export default function SortableCard({
   canEditCard,
   timeTrackingTotalSeconds,
   isTimerRunning,
+  customFields,
 }: SortableCardProps) {
   const isPlaceholder = card.publicId.startsWith("PLACEHOLDER");
 
@@ -71,6 +74,7 @@ export default function SortableCard({
         cardPrefix={cardPrefix}
         timeTrackingTotalSeconds={timeTrackingTotalSeconds}
         isTimerRunning={isTimerRunning}
+        customFields={customFields}
       />
     </Link>
   );

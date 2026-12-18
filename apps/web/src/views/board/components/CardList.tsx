@@ -7,6 +7,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import type { ListBodyDragData } from "../dnd/types";
 import type { BoardCard } from "../types";
+import type { BoardDetail } from "~/utils/boardCache";
 import { isPlaceholderPublicId } from "~/utils/helpers";
 import { getListBodyId } from "../dnd/ids";
 import SortableCard from "./SortableCard";
@@ -20,6 +21,7 @@ interface CardListProps {
   getCardHref: (cardPublicId: string) => string;
   timeTrackingTotalsByCard: ReadonlyMap<string, number>;
   runningCardPublicId: string | null;
+  customFields: BoardDetail["customFields"];
 }
 
 export default function CardList({
@@ -31,6 +33,7 @@ export default function CardList({
   getCardHref,
   timeTrackingTotalsByCard,
   runningCardPublicId,
+  customFields,
 }: CardListProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
@@ -96,6 +99,7 @@ export default function CardList({
                 card.publicId,
               )}
               isTimerRunning={runningCardPublicId === card.publicId}
+              customFields={customFields}
             />
           ))}
         </SortableContext>

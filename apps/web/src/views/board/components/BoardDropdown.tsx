@@ -9,6 +9,7 @@ import {
   HiOutlineInboxStack,
   HiOutlineLink,
   HiOutlineStar,
+  HiOutlineTableCells,
   HiOutlineTag,
   HiOutlineTrash,
   HiOutlineUserGroup,
@@ -183,6 +184,13 @@ export default function BoardDropdown({
             label: t`Labels`,
             action: () => openModal("BOARD_LABELS"),
             icon: <HiOutlineTag className="h-[16px] w-[16px] text-dark-900" />,
+          },
+          {
+            label: t`Custom fields`,
+            action: () => openModal("CUSTOM_FIELDS"),
+            icon: (
+              <HiOutlineTableCells className="h-[16px] w-[16px] text-dark-900" />
+            ),
           },
           {
             label: t`Edit board URL`,

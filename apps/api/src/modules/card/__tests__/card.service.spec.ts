@@ -5,6 +5,7 @@ import * as cardRepo from "@kan/db/repository/card.repo";
 import { CardLabelBoardError } from "@kan/db/repository/card.repo";
 import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
 import * as cardCommentRepo from "@kan/db/repository/cardComment.repo";
+import * as customFieldRepo from "@kan/db/repository/custom-field.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
 import { InvalidCursorError } from "@kan/db/repository/pagination";
@@ -45,6 +46,7 @@ const cardDetail = {
   publicId: "card_1234567",
   dueDate: new Date("2026-03-01T00:00:00.000Z"),
   attachments: [],
+  list: { board: { publicId: "board_123456" } },
   members: [{ publicId: "member_1234", email: "ann@example.com" }],
 };
 
@@ -59,6 +61,10 @@ beforeEach(() => {
     "assertCanDelete",
   ] as const)
     vi.spyOn(permissions, fn).mockResolvedValue(undefined);
+  vi.spyOn(customFieldRepo, "getBoardProjection").mockResolvedValue({
+    definitions: [],
+    valuesByCardPublicId: {},
+  });
   vi.spyOn(permissions, "canSeeMemberEmails").mockResolvedValue(true);
   vi.spyOn(permissions, "filterBoardAssignable").mockImplementation(((
     _db: unknown,

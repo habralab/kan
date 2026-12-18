@@ -1,4 +1,5 @@
 import type { BoardCard } from "../types";
+import type { BoardDetail } from "~/utils/boardCache";
 import Card from "./Card";
 
 interface CardPreviewProps {
@@ -6,6 +7,7 @@ interface CardPreviewProps {
   cardPrefix: string;
   timeTrackingTotalSeconds?: number;
   isTimerRunning?: boolean;
+  customFields: BoardDetail["customFields"];
 }
 
 export default function CardPreview({
@@ -13,6 +15,7 @@ export default function CardPreview({
   cardPrefix,
   timeTrackingTotalSeconds,
   isTimerRunning,
+  customFields,
 }: CardPreviewProps) {
   return (
     <Card
@@ -30,6 +33,8 @@ export default function CardPreview({
       dueDate={card.dueDate ?? null}
       timeTrackingTotalSeconds={timeTrackingTotalSeconds}
       isTimerRunning={isTimerRunning}
+      customFields={customFields}
+      customFieldValues={card.customFieldValues}
     />
   );
 }

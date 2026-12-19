@@ -48,7 +48,7 @@ test(
     await expect(other.getByText("Second card")).toBeVisible(LIVE);
 
     const stream = streaming(other);
-    await other.getByText("First card").click();
+    await new BoardPage(other).cardLink("First card").click();
     await other.waitForURL(/\/cards\//);
     await stream;
     await expect(other.locator("#title")).toHaveValue("First card");
@@ -72,7 +72,7 @@ test(
   async ({ page, browser }) => {
     const { board, context, other } = await openBoardTwice(page, browser);
     const stream = streaming(other);
-    await other.getByText("First card").click();
+    await new BoardPage(other).cardLink("First card").click();
     await other.waitForURL(/\/cards\//);
     await stream;
     const title = other.locator("#title");
@@ -121,10 +121,7 @@ test(
     await expect(name).toHaveValue("Half typed na");
 
     // A card being dragged.
-    const box = await other
-      .locator("[data-card-id]")
-      .filter({ hasText: "First card" })
-      .boundingBox();
+    const box = await new BoardPage(other).cardLink("First card").boundingBox();
     if (!box) throw new Error("Card isn't visible");
     await other.mouse.move(box.x + 40, box.y + 15);
     await other.mouse.down();
@@ -138,7 +135,7 @@ test(
 
     // A description being typed.
     const stream = streaming(other);
-    await other.getByText("First card").click();
+    await new BoardPage(other).cardLink("First card").click();
     await other.waitForURL(/\/cards\//);
     await stream;
     const description = other

@@ -57,7 +57,7 @@ export class BoardPage {
   }
 
   async openCard(title: string) {
-    await this.page.getByText(title, { exact: true }).click();
+    await this.cardLink(title).click();
     await this.page.waitForURL(/\/cards\/[^/]+$/);
     await this.page
       .getByRole("button", { name: "Card options", exact: true })
@@ -162,10 +162,24 @@ export class BoardPage {
     await moved;
   }
 
+  cardLink(cardTitle: string) {
+    const cardLinks = this.page.locator("[data-card-id]");
+    return cardLinks
+      .and(
+        this.page.getByRole("link", {
+          name: `Open card ${cardTitle}`,
+          exact: true,
+        }),
+      )
+      .or(
+        cardLinks.filter({
+          has: this.page.getByText(cardTitle, { exact: true }),
+        }),
+      );
+  }
+
   async openCardMenu(cardTitle: string) {
-    await this.page
-      .locator("[data-card-id]")
-      .filter({ hasText: cardTitle })
+    await this.cardLink(cardTitle)
       .filter({ visible: true })
       .first()
       // Cards that can't be dragged are marked disabled.

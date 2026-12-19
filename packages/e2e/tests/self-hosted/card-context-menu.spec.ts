@@ -96,9 +96,7 @@ test(
     const boardUrl = page.url().split("?")[0];
     await page.goto(`${boardUrl}?labels=${labelPublicId}`);
     await toggleUrgent("Quick card", "DELETE");
-    await expect(
-      page.locator("[data-card-id]").filter({ hasText: "Quick card" }),
-    ).toHaveCount(0);
+    await expect(board.cardLink("Quick card")).toHaveCount(0);
     await expect(
       page.getByRole("menuitemcheckbox", { name: "Urgent" }),
     ).not.toBeChecked();
@@ -119,9 +117,7 @@ test(
     await board.openCardMenu("Quick card");
     await page.getByRole("menuitem", { name: "Delete card" }).click();
     await page.getByRole("button", { name: "Delete", exact: true }).click();
-    await expect(
-      page.locator("[data-card-id]").filter({ hasText: "Quick card" }),
-    ).toHaveCount(0);
+    await expect(board.cardLink("Quick card")).toHaveCount(0);
   },
 );
 

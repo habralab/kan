@@ -26,6 +26,8 @@ import {
   assertPermission,
   canSeeMemberEmails,
   filterBoardAssignable,
+  hasBoardAccess,
+  hasPermission,
   isWorkspaceAdmin,
   withoutEmails,
 } from "@kan/server/utils/permissions";
@@ -363,10 +365,16 @@ export class BoardService {
     );
     const bucket = process.env.NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME;
     if (!bucket) return urls;
+    const includeArchived =
+      !!input.userId &&
+      (await hasPermission(db, input.userId, board.workspaceId, "card:view")) &&
+      (board.visibility !== "public" ||
+        (await hasBoardAccess(db, input.userId, board)));
     const attachments =
       await cardAttachmentRepo.getSelectedCoverAttachmentsByBoardPublicId(db, {
         boardPublicId: input.boardPublicId,
         attachmentPublicIds,
+        includeArchived,
       });
     const selected = new Set(attachments.map(({ publicId }) => publicId));
 

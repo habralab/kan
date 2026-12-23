@@ -3,9 +3,17 @@ import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
+import * as cardAttachmentRepo from "@kan/db/repository/cardAttachment.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
-import { boards, cards, cardsToLabels, labels, lists } from "@kan/db/schema";
+import {
+  boards,
+  cardAttachments,
+  cards,
+  cardsToLabels,
+  labels,
+  lists,
+} from "@kan/db/schema";
 
 import type { TestDbClient } from "./test-db";
 import { createTestDb, seedTestData } from "./test-db";
@@ -127,6 +135,43 @@ describe("card archive", () => {
     expect(
       publicBoard!.lists.flatMap((list) => list.cards.map((c) => c.title)),
     ).toEqual(["b", "c"]);
+  });
+
+  it("returns an archived card's cover only when archived covers are included", async () => {
+    const attachmentPublicId = "attachcover0";
+    await db.insert(cardAttachments).values({
+      publicId: attachmentPublicId,
+      cardId: cardIds[0]!,
+      filename: "cover.png",
+      originalFilename: "cover.png",
+      contentType: "image/png",
+      size: 1024,
+      s3Key: "workspace/card/cover.png",
+      createdBy: userId,
+    });
+    await cardRepo.updateCover(db, {
+      cardPublicId: "cardaaaaaaaa",
+      coverColourCode: null,
+      coverAttachmentPublicId: attachmentPublicId,
+      coverSize: "normal",
+      createdBy: userId,
+    });
+
+    const select = (includeArchived: boolean) =>
+      cardAttachmentRepo.getSelectedCoverAttachmentsByBoardPublicId(db, {
+        boardPublicId: "board1234567",
+        attachmentPublicIds: [attachmentPublicId],
+        includeArchived,
+      });
+
+    await expect(select(false)).resolves.toEqual([
+      { publicId: attachmentPublicId },
+    ]);
+    expect(await archive(0)).toBe(true);
+    await expect(select(false)).resolves.toEqual([]);
+    await expect(select(true)).resolves.toEqual([
+      { publicId: attachmentPublicId },
+    ]);
   });
 
   it("gives filtered cards their place in the whole list", async () => {

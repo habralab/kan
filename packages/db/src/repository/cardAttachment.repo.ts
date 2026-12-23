@@ -196,7 +196,11 @@ export const updateContentType = async (
 
 export const getSelectedCoverAttachmentsByBoardPublicId = async (
   db: dbClient,
-  args: { boardPublicId: string; attachmentPublicIds: string[] },
+  args: {
+    boardPublicId: string;
+    attachmentPublicIds: string[];
+    includeArchived: boolean;
+  },
 ) => {
   if (args.attachmentPublicIds.length === 0) return [];
 
@@ -222,6 +226,7 @@ export const getSelectedCoverAttachmentsByBoardPublicId = async (
         isNull(workspaces.deletedAt),
         isNull(lists.deletedAt),
         isNull(cards.deletedAt),
+        args.includeArchived ? undefined : isNull(cards.archivedAt),
         isNull(cardAttachments.deletedAt),
         inArray(cardAttachments.publicId, args.attachmentPublicIds),
       ),

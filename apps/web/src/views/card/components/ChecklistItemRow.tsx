@@ -253,6 +253,7 @@ export default function ChecklistItemRow({
               >
                 <DateSelector
                   selectedDate={pendingDate ?? undefined}
+                  clearDateLabel={null}
                   onDateSelect={(date) => setPendingDate(date ?? null)}
                   weekStartsOn={workspace.weekStartDay}
                   showTime

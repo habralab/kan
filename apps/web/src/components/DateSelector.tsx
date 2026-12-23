@@ -25,6 +25,7 @@ interface DateSelectorCalendarProps {
   timeEnabled?: boolean;
   defaultTime?: string;
   allowDateClear?: boolean;
+  clearDateLabel?: string | null;
   className?: string;
 }
 
@@ -55,6 +56,7 @@ export const DateSelectorCalendar = ({
   timeEnabled = false,
   defaultTime = "18:00",
   allowDateClear = true,
+  clearDateLabel = t`Remove due date`,
   className,
 }: DateSelectorCalendarProps) => {
   const [currentMonth, setCurrentMonth] = useState(() => {
@@ -194,7 +196,7 @@ export const DateSelectorCalendar = ({
           </button>
         ))}
       </div>
-      {allowDateClear && selectedDate && onDateSelect && (
+      {allowDateClear && selectedDate && onDateSelect && clearDateLabel && (
         <button
           type="button"
           onClick={(e) => {
@@ -203,7 +205,7 @@ export const DateSelectorCalendar = ({
           }}
           className="mt-3 w-full rounded-md px-2 py-1.5 text-xs font-medium text-light-900 hover:bg-light-200 dark:text-dark-950 dark:hover:bg-dark-200"
         >
-          {t`Remove due date`}
+          {clearDateLabel}
         </button>
       )}
     </div>

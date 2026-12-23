@@ -688,6 +688,7 @@ export function NewCardForm({
                 <div className="absolute top-full left-0 z-20 mt-2 rounded-md border border-light-200 bg-light-50 shadow-lg dark:border-dark-200 dark:bg-dark-100">
                   <DateSelector
                     selectedDate={startDate ?? undefined}
+                    clearDateLabel={t`Clear date`}
                     onDateSelect={(date) => setValue("startDate", date ?? null)}
                     weekStartsOn={workspace.weekStartDay}
                   />

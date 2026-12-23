@@ -194,7 +194,7 @@ export const DateSelectorCalendar = ({
           </button>
         ))}
       </div>
-      {selectedDate && onDateSelect && (
+      {allowDateClear && selectedDate && onDateSelect && (
         <button
           type="button"
           onClick={(e) => {
